@@ -22,7 +22,7 @@ environment:
   flutter: '>=3.3.0'
 
 dependencies:
-  flutter_rust_bridge: 2.13.0
+  flutter_rust_bridge: ^2.13.0
 
 dev_dependencies:
   flutter:
