@@ -1,69 +1,97 @@
 // ignore_for_file: public_member_api_docs
 import 'dart:typed_data';
-
-import 'package:quantum_crypto/src/core/enums/slh_dsa_algorithm.dart';
-import 'package:quantum_crypto/src/core/interfaces/slh_dsa_service.dart';
-import 'package:quantum_crypto/src/core/models/key_pair.dart';
-
+import '../../core/enums/slh_dsa_algorithm.dart';
+import '../../core/enums/hash_algorithm.dart';
+import '../../core/interfaces/slh_dsa_service.dart';
+import '../../core/models/key_pair.dart';
+import '../../core/models/signature_options.dart';
+import '../../core/models/signature_metadata.dart';
 import '../../rust/api/slh_dsa_api.dart' as rust_api;
+import 'api_conversions.dart';
 
-/// Adapter between the Dart facade and generated Rust bindings.
+/// Adapter between the signature service and the Rust capability traits.
 final class SlhDsaServiceImpl implements SlhDsaService {
-  /// Creates an internal instance of [SlhDsaServiceImpl].
   const SlhDsaServiceImpl();
-
+  @override
+  Future<SignatureMetadata> metadata(SlhDsaAlgorithm algorithm) async =>
+      signatureMetadata(
+          await rust_api.slhDsaMetadata(algorithm: algorithm.rust));
   @override
   Future<PqcKeyPair> generateKeyPair(SlhDsaAlgorithm algorithm) async {
-    final rustAlgorithm = _mapToRustAlgorithm(algorithm);
-    final dto = await rust_api.generateSlhDsaKeypair(algorithm: rustAlgorithm);
-
-    return PqcKeyPair(
-      publicKey: dto.publicKey,
-      secretKey: dto.secretKey,
-    );
+    final dto = await rust_api.generateSlhDsaKeypair(algorithm: algorithm.rust);
+    return PqcKeyPair(publicKey: dto.publicKey, secretKey: dto.secretKey);
   }
 
   @override
-  Future<Uint8List> sign({
-    required SlhDsaAlgorithm algorithm,
-    required Uint8List message,
-    required Uint8List secretKey,
-  }) async {
-    final rustAlgorithm = _mapToRustAlgorithm(algorithm);
-    final signatureBytes = await rust_api.slhDsaSign(
-      algorithm: rustAlgorithm,
-      message: message,
-      secretKey: secretKey,
-    );
-
-    return signatureBytes;
+  Future<PqcKeyPair> generateKeyPairFromSeed(
+      {required SlhDsaAlgorithm algorithm, required Uint8List seed}) async {
+    final dto = await rust_api.slhDsaKeypairFromSeed(
+        algorithm: algorithm.rust, seed: seed);
+    return PqcKeyPair(publicKey: dto.publicKey, secretKey: dto.secretKey);
   }
 
   @override
-  Future<bool> verify({
-    required SlhDsaAlgorithm algorithm,
-    required Uint8List message,
-    required Uint8List signature,
-    required Uint8List publicKey,
-  }) async {
-    final rustAlgorithm = _mapToRustAlgorithm(algorithm);
-    return await rust_api.slhDsaVerify(
-      algorithm: rustAlgorithm,
-      message: message,
-      signature: signature,
-      publicKey: publicKey,
-    );
+  Future<Uint8List> publicKeyFromSecret(
+          {required SlhDsaAlgorithm algorithm, required Uint8List secretKey}) =>
+      rust_api.slhDsaPublicKey(algorithm: algorithm.rust, secretKey: secretKey);
+  @override
+  Future<Uint8List> sign(
+      {required SlhDsaAlgorithm algorithm,
+      required Uint8List message,
+      required Uint8List secretKey,
+      SignatureOptions? options}) {
+    final selected = options ?? SignatureOptions();
+    return rust_api.slhDsaSignWithOptions(
+        algorithm: algorithm.rust,
+        message: message,
+        secretKey: secretKey,
+        context: selected.context,
+        randomness: selected.randomness.rust);
   }
 
-  rust_api.TargetSlhDsaAlgorithm _mapToRustAlgorithm(
-      SlhDsaAlgorithm algorithm) {
-    return switch (algorithm) {
-      SlhDsaAlgorithm.slhDsaSha2_128f =>
-        rust_api.TargetSlhDsaAlgorithm.slhDsaSha2128F,
-      SlhDsaAlgorithm.slhDsaSha2_192f =>
-        rust_api.TargetSlhDsaAlgorithm.slhDsaSha2192F,
-      SlhDsaAlgorithm.slhDsaSha2_256f =>
-        rust_api.TargetSlhDsaAlgorithm.slhDsaSha2256F,
-    };
+  @override
+  Future<bool> verify(
+          {required SlhDsaAlgorithm algorithm,
+          required Uint8List message,
+          required Uint8List signature,
+          required Uint8List publicKey,
+          Uint8List? context}) =>
+      rust_api.slhDsaVerifyWithContext(
+          algorithm: algorithm.rust,
+          message: message,
+          signature: signature,
+          publicKey: publicKey,
+          context: context ?? Uint8List(0));
+  @override
+  Future<Uint8List> signPrehashed(
+      {required SlhDsaAlgorithm algorithm,
+      required Uint8List digest,
+      required HashAlgorithm hash,
+      required Uint8List secretKey,
+      SignatureOptions? options}) {
+    final selected = options ?? SignatureOptions();
+    return rust_api.slhDsaSignPrehashed(
+        algorithm: algorithm.rust,
+        digest: digest,
+        hash: hash.rust,
+        secretKey: secretKey,
+        context: selected.context,
+        randomness: selected.randomness.rust);
   }
+
+  @override
+  Future<bool> verifyPrehashed(
+          {required SlhDsaAlgorithm algorithm,
+          required Uint8List digest,
+          required HashAlgorithm hash,
+          required Uint8List signature,
+          required Uint8List publicKey,
+          Uint8List? context}) =>
+      rust_api.slhDsaVerifyPrehashed(
+          algorithm: algorithm.rust,
+          digest: digest,
+          hash: hash.rust,
+          signature: signature,
+          publicKey: publicKey,
+          context: context ?? Uint8List(0));
 }

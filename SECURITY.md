@@ -1,23 +1,13 @@
 # Security policy
 
-Quantum-Crypto 0.0.3 is a Dev Preview, not independently audited or FIPS validated.
-Only the current development version receives fixes; older formats have known
-security limitations. Read [threat model](doc/threat-model.md) and
-[migration guidance](doc/migration-0.0.3.md) before upgrading.
+Security fixes target the current 0.1.x release line. Upgrade guidance is in the
+[0.1.0 migration guide](doc/migration-0.1.0.md); supported behavior and verification
+results are recorded in the [threat model](doc/threat-model.md) and
+[verification record](doc/security-verification.md).
 
 ## Reporting a vulnerability
 
-Email **mostafasensei106@gmail.com** (the maintainer contact already listed by
-this project). Include affected versions/commit, impact, a minimal reproduction
-and proposed mitigations if available. Do not include production private keys,
-seeds or other people's sensitive data. Please report privately before opening
-an issue containing exploit details.
-
-The maintainer can coordinate reproduction, remediation and disclosure with the
-reporter. No response-time SLA, bug bounty, encrypted mailbox or guaranteed
-remediation date is currently offered. Coordinate publication timing directly;
-this policy does not impose a legal restriction on research.
-
-Known limitations and verification gaps are tracked in
-[security verification](doc/security-verification.md). Passing tests or dependency
-scans does not constitute a security audit.
+Email **mostafasensei106@gmail.com** with the affected version/commit, impact,
+and a minimal reproduction. Exclude real private keys, seeds and unrelated
+personal data. Please coordinate disclosure privately before publishing exploit
+details. The maintainer coordinates reproduction, fixes and disclosure timing.

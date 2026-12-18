@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:quantum_crypto/quantum_crypto.dart';
 
-/// Runs the ten 0.0.3 demonstrations after QuantumCrypto.init().
+/// Runs the ten release demonstrations after QuantumCrypto.init().
 /// Throws on unexpected acceptance, unexpected errors or a failed round trip.
 /// These observations are not a security audit or conformance certification.
 Future<int> runSecurityChecks({void Function(String) writeLog = log}) async {
@@ -207,7 +207,7 @@ Future<int> runSecurityChecks({void Function(String) writeLog = log}) async {
       recipientX25519PublicKey: x25519PublicKey,
       associatedData: context,
     );
-    await check('Secure Messaging v2 Context Tampering', () async {
+    await check('Secure Messaging v3 Context Tampering', () async {
       _requireEqual(
         await hybrid.decryptAndVerify(
           package: package,

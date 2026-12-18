@@ -1,122 +1,133 @@
-# Security verification  0.0.3
+# Security verification  0.1.0
 
-This is a local engineering verification record, not an independent audit.
-The release remains Dev Preview. Do not interpret a checked engineering task
-as an assurance that the library is production-ready.
+This record separates public-adapter tests, backend conformance, dependency
+checks and platform execution. Results apply to the tested source snapshot and
+configuration. Reproduction commands and retained evidence are listed below.
 
-## Local results (2026-11-26)
+## Requirements and implementation
 
-- Rust: 21 tests passed, including the vector suites and property tests.
-- Flutter/FFI: 22 tests passed, including a benchmark smoke run (3 warmups,
-  5 timed iterations). Smoke timings are not published performance measurements.
-- Flutter analysis and Rust Clippy with warnings denied passed.
-- Native release library and Linux example debug build succeeded.
-- Parser fuzz smoke test completed 2,701,390 executions in 31 seconds without
-  findings in the first unsandboxed run. The final unsandboxed run completed
-  2,774,759 executions in 31 seconds successfully after the final parser changes.
-  An intervening sandboxed run failed at LeakSanitizer shutdown because ptrace
-  was restricted; it was rerun outside the sandbox without disabling sanitizers.
-- Raw RustSec audit failed on the two upstream advisories listed below; local
-  mitigations passed their regression/vector checks. Six maintenance warnings remain.
-- macOS, Windows, Android and iOS CI/device runs were not executed locally.
+| Requirement | Control and verification |
+| --- | --- |
+| Maintained PQ backends | Pinned `fips203` 0.5.0, `fips204` 0.5.1, `fips205` 0.5.0; `pqcrypto` and `paste` removed from both Cargo lockfiles |
+| Final-standard signatures | Detached ML-DSA; all 12 SLH-DSA variants; canonical seed sizes and algorithm metadata; ACVP/Wycheproof/SLotH suites |
+| Signature domain separation | Context length 0–255; distinct ordinary/prehash encodings; typed digest identifiers and fixed digest lengths |
+| Reproducible key generation | Canonical algorithm seeds; native HKDF child-key domain binds algorithm, context and index; prior derivation domains retained |
+| Native secret policy | Usage/export restrictions on every operation, inherited child export policy, synchronized disposal and alias invalidation |
+| Import consistency | Key decoding, recovered-public-key binding and deterministic ML-DSA signing self-check; malformed-input regression tests in debug/release |
+| Ciphertext integrity | STREAM-v2 header/order/final authentication; hybrid-v2 key binding and low-order X25519 rejection; message-v3 transcript and AAD binding |
+| Resource handling | Plaintext/hash/encoding limits, checked framing sizes, bounded contexts, zeroizing project-owned secret buffers and recoverable RNG errors |
+| Supply-chain checks | Both locks scanned with RustSec warnings denied; backend source/features checked; bridge runtime/codegen pinned together; CI actions pinned by commit |
+
+The updated audit also identified RUSTSEC-2026-0620 in the old
+`curve25519-dalek` 4.1.3 dependency. X25519 now uses `x25519-dalek` 3.0.0 and
+patched `curve25519-dalek` 5.1.0. See the
+[RustSec advisory](https://rustsec.org/advisories/RUSTSEC-2026-0620.html). The earlier ML-KEM/ML-DSA advisories disappear
+with replacement of the affected backends; they are not suppressed.
+
+The ML-DSA backend contains debug assertions that compare secret polynomial
+state. Its dependency-specific dev/test profile disables those assertions,
+matching release arithmetic; public import checks return errors instead. Native
+import tests exercise malformed private input without exposing assertion dumps.
+
+## Backend conformance
+
+The runner downloads archives from the exact commits embedded in the published
+backend packages, checks SHA-256, and uses separately committed test locks.
+Internal ACVP hooks are confined to these isolated upstream test projects and
+rejected by the runtime dependency policy. All listed parameter sets run without
+smoke-mode or feature exclusions.
+
+| Backend | NIST ACVP | Additional suites |
+| --- | --- | --- |
+| ML-KEM, all 3 sets | keyGen 75; encapDecap 165; encapDecap-tr1 195 | Wycheproof: keygen_seed 300; encaps 795; decaps_from_seed 603; semi-expanded decaps 27 |
+| ML-DSA, all 3 sets | keyGen 75; sigGen 360; sigGen-tr1 720; sigVer 180 | Wycheproof: verify 631; sign_noseed 220; sign_seed 287 |
+| SLH-DSA, all 12 sets | keyGen 120; sigGen 624; sigVer 504 | SLotH: 12 parameter-set KAT tests, ten records per set |
+
+Wycheproof totals include expected malformed-length rejection checks (ML-KEM:
+192; ML-DSA: 36). Upstream fixed-array tests distinguish these from cryptographic
+calls, and report no omitted parameter sets. These suites exercise the backends;
+our Rust/Flutter tests independently cover adapter dispatch, byte encodings,
+contexts, digest identifiers, key policies and FFI. Selected committed vectors
+provide additional adapter regression coverage; see [provenance](../rust/tests/vectors/README.md).
+
+Pinned backend commits:
+
+- fips203: `5564559d13accac0a428adc496186d072aa61c58`
+- fips204: `b7d86472455be1cd6209fc4f403f8690e1c38225`
+- fips205: `9199add82e2b647c908e416c4c7ece2c92112ae2`
+
+## Local execution record
+
+The final machine-readable evidence manifest is generated by
+`tools/record_verification.py`. It records source fingerprints, tool versions,
+checks, test counts, fuzz duration/executions and log hashes. Logs and package
+validation artifacts are retained under `build/release-verification/`.
+
+Local validation passed **26 Rust tests**, **35 Flutter/FFI tests**, Clippy with
+warnings denied, Flutter analysis, independent OpenSSL decoding,
+backend conformance, dependency scans, parser/authenticated-path/signature fuzzing,
+Linux builds and an Android emulator runtime test. Source fingerprints, final counts and
+measurement results are recorded in the [evidence manifest](verification-0.1.0.json).
+
+OpenSSL comparison independently decodes AES-256-GCM, ChaCha20-Poly1305 and their
+STREAM-v2 formats, including empty and multi-segment payloads, HKDF and header
+AAD. XChaCha20-Poly1305 is covered by regression/property tests and device checks.
+
+Package validation checks pub's actual file manifest, required Cargo/cargokit
+inputs and absence of binary/cache payloads, then builds a fresh Linux consumer
+from those files alone. The FRB exact-version warning is deliberate: its runtime
+requires the codegen and runtime versions to match. Dirty-working-tree warnings
+are recorded during local preparation. Other package warnings fail the checker.
+No package or GitHub release is published by these tools.
+
+## Platform and release gates
+
+| Platform | Local evidence / remaining execution |
+| --- | --- |
+| Linux x64 | Native release build, Rust/Flutter tests, example build and clean package-consumer build |
+| Android x64 | Emulator tour and profile frame collection passed: 266 frames; measurement details are in the benchmark record |
+| Android ARM64 | Local release APK build passed (14.8 MB); physical-device execution is separate |
+| macOS / Windows | Native tests, FFI tests and example-build jobs defined; final candidate runner results pending |
+| iOS | Simulator runtime/frame checks and build defined; final candidate runner result pending |
+
+The workflow pins the Flutter revision and Rust toolchain, runs full conformance
+jobs, and preserves fuzz logs/corpora/crashes as artifacts. Pull requests use
+60-second fuzz smoke checks; scheduled/manual campaigns use one hour per target.
+Remote CI results must be linked to the final candidate commit before declaring
+all platform gates complete. No remote workflow was submitted during local work.
+
+Independent third-party audit, physical-device measurements and formal FIPS
+module validation are not part of this release's engineering acceptance criteria.
+No such audit or certification is claimed. Remaining application responsibilities
+and memory/nonce budgets are documented once in the [threat model](threat-model.md).
 
 ## Reproduction
 
 ```sh
-cargo test --locked --manifest-path rust/Cargo.toml
-cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+flutter pub get
+(cd cargokit/build_tool && dart pub get)
 python3 tools/check_dependency_policy.py
+cargo test --locked --release --manifest-path rust/Cargo.toml
+cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
 cargo build --locked --release --manifest-path rust/Cargo.toml
 flutter analyze --no-pub
-flutter test --no-pub test/native_keys_test.dart test/hybrid_kem_test.dart test/hash_aead_kdf_test.dart test/ml_dsa_test.dart test/ml_kem_test.dart test/slh_dsa_test.dart
+flutter test --no-pub --exclude-tags benchmark
+python3 tools/run_conformance.py
+cargo audit --deny warnings --file rust/Cargo.lock
+cargo audit --deny warnings --file rust/fuzz/Cargo.lock
+python3 tools/check_release_package.py --build-consumer
 ```
 
-Linux Rust tests also call Python 3 and system OpenSSL libcrypto for independent
-AES-GCM/ChaCha20-Poly1305 AEAD and STREAM-v2 decoding. This reference checks
-empty and multi-segment data, header AAD and HKDF derivation. XChaCha has regression
-and property tests but is not covered by that OpenSSL comparison.
-
-The vector suites use four NIST AES-256-GCM cases, 72 selected NIST ACVP ML-KEM
-cases, 57 selected Wycheproof ML-DSA verification cases and RFC 5869 case 1.
-See [vector provenance](../rust/tests/vectors/README.md). They are subsets,
-not complete NIST algorithm-validation or Wycheproof runs. Property tests exercise
-random stream sizes/chunk sizes and malformed inputs (256 cases per property
-by default). Protocol tampering and native lifecycle tests complement vectors.
-
-Parser fuzzing:
+Use Python 3.12+ for the verification tools; Linux interoperability also requires
+OpenSSL `libcrypto`. Install cargo-audit 0.23.0 and cargo-fuzz 0.13.2 with `--locked`.
+Fuzz with nightly-2026-12-11 and sanitizers enabled:
 
 ```sh
-cargo install cargo-fuzz --version 0.13.2 --locked
 cd rust
-cargo +nightly fuzz run parsers -- -max_total_time=60 -max_len=8192
+cargo +nightly-2026-12-11 fuzz run parsers -- -max_total_time=3600 -max_len=8192
+cargo +nightly-2026-12-11 fuzz run authenticated -- -max_total_time=3600 -max_len=8192
+cargo +nightly-2026-12-11 fuzz run signatures -- -max_total_time=900 -max_len=8192
 ```
 
-Fuzzes STREAM headers/framing, signed-payload lengths, hex and Base64. Seed valid
-streams to extend authenticated-path coverage in sustained campaigns. Negative
-cryptographic-path coverage also comes from explicit authenticated-stream tests.
-A short run is smoke coverage, not evidence that every parser state was explored.
-
-## Dependency findings and local mitigations
-
-The local RustSec scan on 2026-11-26 reported **two upstream vulnerabilities**
-and **six unmaintained-package warnings**, with no patched upstream versions:
-
-- [RUSTSEC-2026-0586](https://rustsec.org/advisories/RUSTSEC-2026-0586.html):
-  pqcrypto-mldsa 0.1.2 AVX2 verification non-conformance. The direct dependency
-  disables default features and enables only `std`, selecting the portable
-  implementation. `check_dependency_policy.py` rejects re-enabling SIMD features.
-  Selected Wycheproof valid, norm and boundary cases pass. Cargo feature unification
-  in a different Rust host could re-enable dependency features; check the actual
-  final host feature graph as well.
-- [RUSTSEC-2026-0585](https://rustsec.org/advisories/RUSTSEC-2026-0585.html):
-  pqcrypto-mlkem 0.1.1 lacks FIPS 203 input checks. Shared validation now rejects
-  public coefficients >=3329 and verifies `H(embedded_public_key)` with SHA3-256
-  and constant-time comparison before decapsulation. Both plain ML-KEM and hybrid
-  operations use these checks. Hybrid also binds supplied public keys to secrets.
-  Selected NIST input-check vectors and generated-key mutation tests pass.
-- Warnings remain for `paste`, `pqcrypto-internals`, `pqcrypto-mldsa`,
-  `pqcrypto-mlkem`, `pqcrypto-sphincsplus`, and `pqcrypto-traits` being unmaintained.
-
-These mitigations do not replace the upstream versions or solve their maintenance
-status. Raw `cargo audit` **still fails** on the version advisories. CI deliberately
-preserves that failure; no advisory is ignored and `continue-on-error` is not used.
-Migration to maintained backends remains a production-release requirement.
-
-```sh
-cargo install cargo-audit --version 0.23.0 --locked
-cargo audit --file rust/Cargo.lock
-cargo audit --file rust/fuzz/Cargo.lock
-```
-
-## Supply chain and platform coverage
-
-The repository commits native lockfiles, pins the FRB runtime/code generator
-version and CI checkout action revision, and pins the Flutter SDK revision used
-for platform checks. Dependabot monitors Cargo, pub and workflow dependencies.
-CI has native/Flutter checks and example builds for Linux, macOS, Windows,
-Android and iOS simulator; scheduled auditing and fuzzing are separate jobs.
-No workflow was submitted or run remotely as part of these local changes.
-Cross-platform jobs and physical-device behavior require confirmation on those
-runners/devices. Hosted runner images, toolchains and transitive sources still
-need ongoing review; pinning is not a supply-chain attestation.
-
-## Production checklist
-
-- [x] Replace streaming nonce reuse, authenticate headers/final/empty segments.
-- [x] Reject non-contributory X25519 inputs; bind v2 cryptographic contexts.
-- [x] Add native handles, export/usage restrictions and synchronized disposal.
-- [x] Add checked size handling, AAD and controlled secret-buffer cleanup.
-- [x] Add regression/property tests, selected vectors, independent AEAD checks,
-  parser fuzz target, dependency scanning and five-platform CI definitions.
-- [x] Correct examples/guarantees and document migration, threat model and disclosure.
-- [ ] Independently review the hybrid combiner and both message compositions.
-- [ ] Replace unmaintained backends and resolve raw dependency audit failures.
-- [ ] Establish final FIPS 205 backend equivalence or migrate to a conforming backend.
-- [ ] Run full relevant conformance/interoperability suites and sustained fuzzing.
-- [ ] Confirm every platform CI job and physical Android/iOS behavior.
-- [ ] Measure memory, FFI overhead and UI responsiveness with recorded hardware.
-- [ ] Complete independent security audit and supply-chain release review.
-
-Security guarantees and remaining memory limits are described in the
-[threat model](threat-model.md). Identity, replay and session management remain
-application responsibilities rather than pending promises of this primitive API.
+See [benchmark methodology](benchmarks.md) and the
+[0.1.0 migration guide](migration-0.1.0.md) for measurements and compatibility.

@@ -4,45 +4,136 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
+import 'hash_api.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+import 'signature_api.dart';
 
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `eq`, `fmt`, `from`, `from`
 
 /// Generate an ML-DSA key pair for `algorithm`.
-Future<DsaKeyPairDto> generateDsaKeypair(
-        {required TargetDsaAlgorithm algorithm}) =>
+Future<DsaKeyPairDto> generateDsaKeypair({
+  required TargetDsaAlgorithm algorithm,
+}) =>
     RustLib.instance.api.crateApiDsaApiGenerateDsaKeypair(algorithm: algorithm);
 
 /// Sign `message` with `secret_key`; returns detached signature bytes.
-Future<Uint8List> dsaSign(
-        {required TargetDsaAlgorithm algorithm,
-        required List<int> message,
-        required List<int> secretKey}) =>
-    RustLib.instance.api.crateApiDsaApiDsaSign(
-        algorithm: algorithm, message: message, secretKey: secretKey);
+Future<Uint8List> dsaSign({
+  required TargetDsaAlgorithm algorithm,
+  required List<int> message,
+  required List<int> secretKey,
+}) => RustLib.instance.api.crateApiDsaApiDsaSign(
+  algorithm: algorithm,
+  message: message,
+  secretKey: secretKey,
+);
 
 /// Verify a detached `signature` over `message` with `public_key`.
 /// Returns `Ok(false)`  not an error  when the signature is invalid.
-Future<bool> dsaVerify(
-        {required TargetDsaAlgorithm algorithm,
-        required List<int> message,
-        required List<int> signature,
-        required List<int> publicKey}) =>
-    RustLib.instance.api.crateApiDsaApiDsaVerify(
-        algorithm: algorithm,
-        message: message,
-        signature: signature,
-        publicKey: publicKey);
+Future<bool> dsaVerify({
+  required TargetDsaAlgorithm algorithm,
+  required List<int> message,
+  required List<int> signature,
+  required List<int> publicKey,
+}) => RustLib.instance.api.crateApiDsaApiDsaVerify(
+  algorithm: algorithm,
+  message: message,
+  signature: signature,
+  publicKey: publicKey,
+);
+
+/// Describe the canonical algorithm encodings.
+Future<SignatureMetadataDto> dsaMetadata({
+  required TargetDsaAlgorithm algorithm,
+}) => RustLib.instance.api.crateApiDsaApiDsaMetadata(algorithm: algorithm);
+
+/// Reproduce a key pair from the canonical algorithm seed.
+Future<DsaKeyPairDto> dsaKeypairFromSeed({
+  required TargetDsaAlgorithm algorithm,
+  required List<int> seed,
+}) => RustLib.instance.api.crateApiDsaApiDsaKeypairFromSeed(
+  algorithm: algorithm,
+  seed: seed,
+);
+
+/// Recover the public key from a serialized signing key.
+Future<Uint8List> dsaPublicKey({
+  required TargetDsaAlgorithm algorithm,
+  required List<int> secretKey,
+}) => RustLib.instance.api.crateApiDsaApiDsaPublicKey(
+  algorithm: algorithm,
+  secretKey: secretKey,
+);
+
+/// Detached signature with an explicit FIPS context and randomness policy.
+Future<Uint8List> dsaSignWithOptions({
+  required TargetDsaAlgorithm algorithm,
+  required List<int> message,
+  required List<int> secretKey,
+  required List<int> context,
+  required TargetSignatureRandomness randomness,
+}) => RustLib.instance.api.crateApiDsaApiDsaSignWithOptions(
+  algorithm: algorithm,
+  message: message,
+  secretKey: secretKey,
+  context: context,
+  randomness: randomness,
+);
+
+/// Verify a detached signature in the supplied FIPS context.
+Future<bool> dsaVerifyWithContext({
+  required TargetDsaAlgorithm algorithm,
+  required List<int> message,
+  required List<int> signature,
+  required List<int> publicKey,
+  required List<int> context,
+}) => RustLib.instance.api.crateApiDsaApiDsaVerifyWithContext(
+  algorithm: algorithm,
+  message: message,
+  signature: signature,
+  publicKey: publicKey,
+  context: context,
+);
+
+/// Sign a precomputed digest; this function does not hash the input again.
+Future<Uint8List> dsaSignPrehashed({
+  required TargetDsaAlgorithm algorithm,
+  required List<int> digest,
+  required TargetHashAlgorithm hash,
+  required List<int> secretKey,
+  required List<int> context,
+  required TargetSignatureRandomness randomness,
+}) => RustLib.instance.api.crateApiDsaApiDsaSignPrehashed(
+  algorithm: algorithm,
+  digest: digest,
+  hash: hash,
+  secretKey: secretKey,
+  context: context,
+  randomness: randomness,
+);
+
+/// Verify a HashML-DSA or HashSLH-DSA signature over a precomputed digest.
+Future<bool> dsaVerifyPrehashed({
+  required TargetDsaAlgorithm algorithm,
+  required List<int> digest,
+  required TargetHashAlgorithm hash,
+  required List<int> signature,
+  required List<int> publicKey,
+  required List<int> context,
+}) => RustLib.instance.api.crateApiDsaApiDsaVerifyPrehashed(
+  algorithm: algorithm,
+  digest: digest,
+  hash: hash,
+  signature: signature,
+  publicKey: publicKey,
+  context: context,
+);
 
 /// FFI-safe signature key pair: raw public bytes + raw secret bytes.
 class DsaKeyPairDto {
   final Uint8List publicKey;
   final Uint8List secretKey;
 
-  const DsaKeyPairDto({
-    required this.publicKey,
-    required this.secretKey,
-  });
+  const DsaKeyPairDto({required this.publicKey, required this.secretKey});
 
   @override
   int get hashCode => publicKey.hashCode ^ secretKey.hashCode;
@@ -66,5 +157,4 @@ enum TargetDsaAlgorithm {
 
   /// ML-DSA-87  NIST security level 5.
   mlDsa87,
-  ;
 }

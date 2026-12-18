@@ -15,33 +15,43 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 /// * `dsa_iterations`  iterations for DSA benchmarks (SLH-DSA signing is
 ///   clamped internally, see [`benchmark_slh_dsa_set`])
 /// * `aead_iterations`  iterations for AEAD benchmarks
-Future<BenchmarkSuiteResult> runBenchmarkSuite(
-        {required int kemIterations,
-        required int dsaIterations,
-        required int aeadIterations}) =>
-    RustLib.instance.api.crateApiBenchmarkApiRunBenchmarkSuite(
-        kemIterations: kemIterations,
-        dsaIterations: dsaIterations,
-        aeadIterations: aeadIterations);
+Future<BenchmarkSuiteResult> runBenchmarkSuite({
+  required int kemIterations,
+  required int dsaIterations,
+  required int aeadIterations,
+}) => RustLib.instance.api.crateApiBenchmarkApiRunBenchmarkSuite(
+  kemIterations: kemIterations,
+  dsaIterations: dsaIterations,
+  aeadIterations: aeadIterations,
+);
 
 /// Run a quick benchmark for a single KEM algorithm variant.
-Future<List<BenchmarkResult>> benchmarkKemByName(
-        {required String algorithmName, required int iterations}) =>
-    RustLib.instance.api.crateApiBenchmarkApiBenchmarkKemByName(
-        algorithmName: algorithmName, iterations: iterations);
+Future<List<BenchmarkResult>> benchmarkKemByName({
+  required String algorithmName,
+  required int iterations,
+}) => RustLib.instance.api.crateApiBenchmarkApiBenchmarkKemByName(
+  algorithmName: algorithmName,
+  iterations: iterations,
+);
 
 /// Run a quick benchmark for a single ML-DSA algorithm variant.
-Future<List<BenchmarkResult>> benchmarkDsaByName(
-        {required String algorithmName, required int iterations}) =>
-    RustLib.instance.api.crateApiBenchmarkApiBenchmarkDsaByName(
-        algorithmName: algorithmName, iterations: iterations);
+Future<List<BenchmarkResult>> benchmarkDsaByName({
+  required String algorithmName,
+  required int iterations,
+}) => RustLib.instance.api.crateApiBenchmarkApiBenchmarkDsaByName(
+  algorithmName: algorithmName,
+  iterations: iterations,
+);
 
 /// Run a quick benchmark for a single SLH-DSA parameter set
 /// (signing iterations are clamped, see [`benchmark_slh_dsa_set`]).
-Future<List<BenchmarkResult>> benchmarkSlhDsaByName(
-        {required String algorithmName, required int iterations}) =>
-    RustLib.instance.api.crateApiBenchmarkApiBenchmarkSlhDsaByName(
-        algorithmName: algorithmName, iterations: iterations);
+Future<List<BenchmarkResult>> benchmarkSlhDsaByName({
+  required String algorithmName,
+  required int iterations,
+}) => RustLib.instance.api.crateApiBenchmarkApiBenchmarkSlhDsaByName(
+  algorithmName: algorithmName,
+  iterations: iterations,
+);
 
 /// Result of a single benchmark operation.
 class BenchmarkResult {

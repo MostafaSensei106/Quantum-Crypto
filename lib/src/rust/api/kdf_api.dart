@@ -14,56 +14,60 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 /// * `salt`  optional salt; empty means "no salt" (not a zeroed salt).
 /// * `info`  context/application-specific separation string.
 /// * `output_len`  1..=8160.
-Future<Uint8List> hkdfDeriveWithHash(
-        {required List<int> sharedSecret,
-        required List<int> salt,
-        required List<int> info,
-        required int outputLen,
-        required TargetHkdfHash hash}) =>
-    RustLib.instance.api.crateApiKdfApiHkdfDeriveWithHash(
-        sharedSecret: sharedSecret,
-        salt: salt,
-        info: info,
-        outputLen: outputLen,
-        hash: hash);
+Future<Uint8List> hkdfDeriveWithHash({
+  required List<int> sharedSecret,
+  required List<int> salt,
+  required List<int> info,
+  required int outputLen,
+  required TargetHkdfHash hash,
+}) => RustLib.instance.api.crateApiKdfApiHkdfDeriveWithHash(
+  sharedSecret: sharedSecret,
+  salt: salt,
+  info: info,
+  outputLen: outputLen,
+  hash: hash,
+);
 
 /// Derive one `key_length`-byte key per entry in `info_strings`, same digest.
-Future<List<Uint8List>> hkdfDeriveMultiWithHash(
-        {required List<int> sharedSecret,
-        required List<int> salt,
-        required List<String> infoStrings,
-        required int keyLength,
-        required TargetHkdfHash hash}) =>
-    RustLib.instance.api.crateApiKdfApiHkdfDeriveMultiWithHash(
-        sharedSecret: sharedSecret,
-        salt: salt,
-        infoStrings: infoStrings,
-        keyLength: keyLength,
-        hash: hash);
+Future<List<Uint8List>> hkdfDeriveMultiWithHash({
+  required List<int> sharedSecret,
+  required List<int> salt,
+  required List<String> infoStrings,
+  required int keyLength,
+  required TargetHkdfHash hash,
+}) => RustLib.instance.api.crateApiKdfApiHkdfDeriveMultiWithHash(
+  sharedSecret: sharedSecret,
+  salt: salt,
+  infoStrings: infoStrings,
+  keyLength: keyLength,
+  hash: hash,
+);
 
 /// Derive key material with HKDF-SHA256 (legacy default; see [`hkdf_derive_with_hash`]).
-Future<Uint8List> hkdfDerive(
-        {required List<int> sharedSecret,
-        required List<int> salt,
-        required List<int> info,
-        required int outputLen}) =>
-    RustLib.instance.api.crateApiKdfApiHkdfDerive(
-        sharedSecret: sharedSecret,
-        salt: salt,
-        info: info,
-        outputLen: outputLen);
+Future<Uint8List> hkdfDerive({
+  required List<int> sharedSecret,
+  required List<int> salt,
+  required List<int> info,
+  required int outputLen,
+}) => RustLib.instance.api.crateApiKdfApiHkdfDerive(
+  sharedSecret: sharedSecret,
+  salt: salt,
+  info: info,
+  outputLen: outputLen,
+);
 
 /// Derive multiple keys with HKDF-SHA256 (legacy default; see [`hkdf_derive_multi_with_hash`]).
-Future<List<Uint8List>> hkdfDeriveMulti(
-        {required List<int> sharedSecret,
-        required List<int> salt,
-        required List<String> infoStrings,
-        required int keyLength}) =>
-    RustLib.instance.api.crateApiKdfApiHkdfDeriveMulti(
-        sharedSecret: sharedSecret,
-        salt: salt,
-        infoStrings: infoStrings,
-        keyLength: keyLength);
+Future<List<Uint8List>> hkdfDeriveMulti({
+  required List<int> sharedSecret,
+  required List<int> salt,
+  required List<String> infoStrings,
+  required int keyLength,
+}) => RustLib.instance.api.crateApiKdfApiHkdfDeriveMulti(
+  sharedSecret: sharedSecret,
+  salt: salt,
+  infoStrings: infoStrings,
+  keyLength: keyLength,
+);
 
 /// Digest used inside HKDF-Extract/Expand.
 enum TargetHkdfHash {
@@ -75,5 +79,4 @@ enum TargetHkdfHash {
 
   /// HKDF-SHA-512 (64-byte native output).
   sha512,
-  ;
 }

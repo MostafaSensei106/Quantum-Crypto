@@ -9,24 +9,39 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `eq`, `fmt`, `from`, `from`, `from`
 
 /// Generate an ML-KEM key pair for `algorithm`.
-Future<KeyPairDto> generateKemKeypair(
-        {required TargetKemAlgorithm algorithm}) =>
+Future<KeyPairDto> generateKemKeypair({
+  required TargetKemAlgorithm algorithm,
+}) =>
     RustLib.instance.api.crateApiKemApiGenerateKemKeypair(algorithm: algorithm);
 
 /// Encapsulate a fresh shared secret to `public_key`.
-Future<EncapsulationDto> kemEncapsulate(
-        {required TargetKemAlgorithm algorithm,
-        required List<int> publicKey}) =>
-    RustLib.instance.api.crateApiKemApiKemEncapsulate(
-        algorithm: algorithm, publicKey: publicKey);
+Future<EncapsulationDto> kemEncapsulate({
+  required TargetKemAlgorithm algorithm,
+  required List<int> publicKey,
+}) => RustLib.instance.api.crateApiKemApiKemEncapsulate(
+  algorithm: algorithm,
+  publicKey: publicKey,
+);
 
 /// Decapsulate `ciphertext` with `secret_key`, recovering the shared secret.
-Future<Uint8List> kemDecapsulate(
-        {required TargetKemAlgorithm algorithm,
-        required List<int> ciphertext,
-        required List<int> secretKey}) =>
-    RustLib.instance.api.crateApiKemApiKemDecapsulate(
-        algorithm: algorithm, ciphertext: ciphertext, secretKey: secretKey);
+Future<Uint8List> kemDecapsulate({
+  required TargetKemAlgorithm algorithm,
+  required List<int> ciphertext,
+  required List<int> secretKey,
+}) => RustLib.instance.api.crateApiKemApiKemDecapsulate(
+  algorithm: algorithm,
+  ciphertext: ciphertext,
+  secretKey: secretKey,
+);
+
+/// Generate a key pair from the canonical 64-byte FIPS 203 seed (d || z).
+Future<KeyPairDto> kemKeypairFromSeed({
+  required TargetKemAlgorithm algorithm,
+  required List<int> seed,
+}) => RustLib.instance.api.crateApiKemApiKemKeypairFromSeed(
+  algorithm: algorithm,
+  seed: seed,
+);
 
 /// FFI-safe encapsulation output.
 class EncapsulationDto {
@@ -55,10 +70,7 @@ class KeyPairDto {
   final Uint8List publicKey;
   final Uint8List secretKey;
 
-  const KeyPairDto({
-    required this.publicKey,
-    required this.secretKey,
-  });
+  const KeyPairDto({required this.publicKey, required this.secretKey});
 
   @override
   int get hashCode => publicKey.hashCode ^ secretKey.hashCode;
@@ -82,5 +94,4 @@ enum TargetKemAlgorithm {
 
   /// ML-KEM-1024  NIST security level 5.
   mlKem1024,
-  ;
 }

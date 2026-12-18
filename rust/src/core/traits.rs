@@ -54,3 +54,10 @@ pub trait DsaStrategy: Send + Sync {
     fn sign(&self, message: &[u8], secret_key: &[u8]) -> Result<Vec<u8>, String>;
     fn verify(&self, message: &[u8], signature: &[u8], public_key: &[u8]) -> Result<bool, String>;
 }
+
+/// Deterministic key generation from the algorithm's canonical seed encoding.
+pub trait SeededKem: Send + Sync {
+    fn generate_from_seed(&self, seed: &[u8]) -> Result<KeyPair, String>;
+}
+pub trait SeededKemStrategy: KemStrategy + SeededKem {}
+impl<T: KemStrategy + SeededKem> SeededKemStrategy for T {}

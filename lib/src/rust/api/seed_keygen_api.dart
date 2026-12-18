@@ -11,22 +11,32 @@ Future<Uint8List> generateMasterSeed() =>
     RustLib.instance.api.crateApiSeedKeygenApiGenerateMasterSeed();
 
 /// Derive `output_len` bytes for (`purpose`, `key_index`) from `seed`.
-Future<Uint8List> deriveKeyFromSeed(
-        {required List<int> seed,
-        required String purpose,
-        required int keyIndex,
-        required int outputLen}) =>
-    RustLib.instance.api.crateApiSeedKeygenApiDeriveKeyFromSeed(
-        seed: seed, purpose: purpose, keyIndex: keyIndex, outputLen: outputLen);
+Future<Uint8List> deriveKeyFromSeed({
+  required List<int> seed,
+  required String purpose,
+  required int keyIndex,
+  required int outputLen,
+}) => RustLib.instance.api.crateApiSeedKeygenApiDeriveKeyFromSeed(
+  seed: seed,
+  purpose: purpose,
+  keyIndex: keyIndex,
+  outputLen: outputLen,
+);
 
 /// Derive a 32-byte X25519 private key from (`seed`, `key_index`).
-Future<Uint8List> deriveX25519FromSeed(
-        {required List<int> seed, required int keyIndex}) =>
-    RustLib.instance.api.crateApiSeedKeygenApiDeriveX25519FromSeed(
-        seed: seed, keyIndex: keyIndex);
+Future<Uint8List> deriveX25519FromSeed({
+  required List<int> seed,
+  required int keyIndex,
+}) => RustLib.instance.api.crateApiSeedKeygenApiDeriveX25519FromSeed(
+  seed: seed,
+  keyIndex: keyIndex,
+);
 
 /// Derive a 32-byte AEAD symmetric key from (`seed`, `key_index`).
-Future<Uint8List> deriveAeadKeyFromSeed(
-        {required List<int> seed, required int keyIndex}) =>
-    RustLib.instance.api.crateApiSeedKeygenApiDeriveAeadKeyFromSeed(
-        seed: seed, keyIndex: keyIndex);
+Future<Uint8List> deriveAeadKeyFromSeed({
+  required List<int> seed,
+  required int keyIndex,
+}) => RustLib.instance.api.crateApiSeedKeygenApiDeriveAeadKeyFromSeed(
+  seed: seed,
+  keyIndex: keyIndex,
+);

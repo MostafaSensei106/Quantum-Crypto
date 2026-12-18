@@ -8,31 +8,40 @@ use crate::core::hash::{digest, HashAlgorithm};
 /// Digest algorithm selection.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TargetHashAlgorithm {
-    /// SHA-256  32-byte digest (default interop choice).
     Sha256,
-    /// SHA-384  48-byte digest.
     Sha384,
-    /// SHA-512  64-byte digest.
     Sha512,
-    /// SHA3-256  32-byte digest (NIST FIPS 202).
     Sha3_256,
-    /// SHA3-512  64-byte digest (NIST FIPS 202).
     Sha3_512,
+    Sha224,
+    Sha512_224,
+    Sha512_256,
+    Sha3_224,
+    Sha3_384,
+    Shake128,
+    Shake256,
 }
-
 impl From<TargetHashAlgorithm> for HashAlgorithm {
-    fn from(target: TargetHashAlgorithm) -> Self {
-        match target {
+    fn from(value: TargetHashAlgorithm) -> Self {
+        match value {
             TargetHashAlgorithm::Sha256 => Self::Sha256,
             TargetHashAlgorithm::Sha384 => Self::Sha384,
             TargetHashAlgorithm::Sha512 => Self::Sha512,
             TargetHashAlgorithm::Sha3_256 => Self::Sha3_256,
             TargetHashAlgorithm::Sha3_512 => Self::Sha3_512,
+            TargetHashAlgorithm::Sha224 => Self::Sha224,
+            TargetHashAlgorithm::Sha512_224 => Self::Sha512_224,
+            TargetHashAlgorithm::Sha512_256 => Self::Sha512_256,
+            TargetHashAlgorithm::Sha3_224 => Self::Sha3_224,
+            TargetHashAlgorithm::Sha3_384 => Self::Sha3_384,
+            TargetHashAlgorithm::Shake128 => Self::Shake128,
+            TargetHashAlgorithm::Shake256 => Self::Shake256,
         }
     }
 }
 
 /// Compute the digest of `data` with `algorithm`.
-pub fn hash_data(algorithm: TargetHashAlgorithm, data: Vec<u8>) -> Vec<u8> {
-    digest(algorithm.into(), &data)
+pub fn hash_data(algorithm: TargetHashAlgorithm, data: Vec<u8>) -> Result<Vec<u8>, String> {
+    crate::core::security::bounded(data.len(), crate::core::security::MAX_PLAINTEXT)?;
+    Ok(digest(algorithm.into(), &data))
 }

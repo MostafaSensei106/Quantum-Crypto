@@ -1,5 +1,5 @@
 use crate::core::mldsa::{MlDsaStrategy, MlDsaVariant};
-use crate::core::traits::DsaStrategy;
+use crate::core::signatures::SignatureStrategy;
 
 pub enum DsaAlgorithm {
     MlDsa44,
@@ -10,7 +10,7 @@ pub enum DsaAlgorithm {
 pub struct DsaFactory;
 
 impl DsaFactory {
-    pub fn create_strategy(algorithm: DsaAlgorithm) -> Box<dyn DsaStrategy> {
+    pub fn create_strategy(algorithm: DsaAlgorithm) -> Box<dyn SignatureStrategy> {
         match algorithm {
             DsaAlgorithm::MlDsa44 => Box::new(MlDsaStrategy::new(MlDsaVariant::MlDsa44)),
             DsaAlgorithm::MlDsa65 => Box::new(MlDsaStrategy::new(MlDsaVariant::MlDsa65)),

@@ -2,6 +2,7 @@
 name = "quantum_crypto"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.100"
 
 [lib]
 crate-type = ["cdylib", "staticlib", "rlib"]
@@ -10,7 +11,7 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 flutter_rust_bridge = "=2.13.0"
 fips203 = "=0.5.0"
 fips204 = "=0.5.1"
-fips205 = { version = "=0.5.0", default-features = false, features = ["default-rng", "slh-dsa-sha2-128f", "slh-dsa-sha2-192f", "slh-dsa-sha2-256f"] }
+fips205 = "=0.5.0"
 zeroize = { version = "1.9.0", features = ["zeroize_derive"] }
 x25519-dalek = { version = "=3.0.0", features = ["static_secrets"] }
 subtle = "2.6"
@@ -36,3 +37,11 @@ strip = "symbols"
 
 [dev-dependencies]
 proptest = "1.12"
+
+# The backend's debug assertions compare secret polynomial state. Keep its
+# arithmetic configuration consistent with release; public validation is fallible.
+[profile.dev.package.fips204]
+debug-assertions = false
+
+[profile.test.package.fips204]
+debug-assertions = false

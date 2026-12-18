@@ -40,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1533400303;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1987572428;
 
 // Section: executor
 
@@ -617,6 +617,70 @@ fn wire__crate__api__native_keys_api__NativeKey_derive_aead_impl(
         },
     )
 }
+fn wire__crate__api__native_keys_api__NativeKey_derive_key_pair_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeKey_derive_key_pair",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeKey>,
+            >>::sse_decode(&mut deserializer);
+            let api_algorithm =
+                <crate::api::native_keys_api::NativeKeyAlgorithm>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_key_index = <u32>::sse_decode(&mut deserializer);
+            let api_exportable = <bool>::sse_decode(&mut deserializer);
+            let api_usage = <Option<Vec<crate::api::native_keys_api::NativeKeyUsage>>>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::native_keys_api::NativeKey::derive_key_pair(
+                        &*api_that_guard,
+                        api_algorithm,
+                        api_context,
+                        api_key_index,
+                        api_exportable,
+                        api_usage,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__native_keys_api__NativeKey_encrypt_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1003,6 +1067,127 @@ fn wire__crate__api__native_keys_api__NativeKey_sign_and_encrypt_impl(
                         api_recipient_x25519_public_key,
                         api_aead_algorithm,
                         api_associated_data,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__native_keys_api__NativeKey_sign_prehashed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeKey_sign_prehashed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeKey>,
+            >>::sse_decode(&mut deserializer);
+            let api_digest = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_hash =
+                <crate::api::hash_api::TargetHashAlgorithm>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_randomness = <crate::api::signature_api::TargetSignatureRandomness>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::native_keys_api::NativeKey::sign_prehashed(
+                        &*api_that_guard,
+                        api_digest,
+                        api_hash,
+                        api_context,
+                        api_randomness,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__native_keys_api__NativeKey_sign_with_options_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "NativeKey_sign_with_options",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeKey>,
+            >>::sse_decode(&mut deserializer);
+            let api_message = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_randomness = <crate::api::signature_api::TargetSignatureRandomness>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::native_keys_api::NativeKey::sign_with_options(
+                        &*api_that_guard,
+                        api_message,
+                        api_context,
+                        api_randomness,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -1543,9 +1728,8 @@ fn wire__crate__api__key_serialization_api__bytes_to_base64_impl(
             let api_data = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::key_serialization_api::bytes_to_base64(api_data))?;
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::key_serialization_api::bytes_to_base64(api_data)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1577,10 +1761,9 @@ fn wire__crate__api__key_serialization_api__bytes_to_base64_url_safe_impl(
             let api_data = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(
-                        crate::api::key_serialization_api::bytes_to_base64_url_safe(api_data),
-                    )?;
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        crate::api::key_serialization_api::bytes_to_base64_url_safe(api_data)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1612,9 +1795,8 @@ fn wire__crate__api__key_serialization_api__bytes_to_hex_impl(
             let api_data = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::key_serialization_api::bytes_to_hex(api_data))?;
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::key_serialization_api::bytes_to_hex(api_data)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1800,6 +1982,112 @@ fn wire__crate__api__seed_keygen_api__derive_x25519_from_seed_impl(
         },
     )
 }
+fn wire__crate__api__dsa_api__dsa_keypair_from_seed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "dsa_keypair_from_seed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::dsa_api::TargetDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_seed = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        crate::api::dsa_api::dsa_keypair_from_seed(api_algorithm, api_seed)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__dsa_api__dsa_metadata_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "dsa_metadata",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::dsa_api::TargetDsaAlgorithm>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::api::dsa_api::dsa_metadata(api_algorithm))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__dsa_api__dsa_public_key_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "dsa_public_key",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::dsa_api::TargetDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_secret_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        crate::api::dsa_api::dsa_public_key(api_algorithm, api_secret_key)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__dsa_api__dsa_sign_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1831,6 +2119,101 @@ fn wire__crate__api__dsa_api__dsa_sign_impl(
                 transform_result_sse::<_, String>((move || {
                     let output_ok =
                         crate::api::dsa_api::dsa_sign(api_algorithm, api_message, api_secret_key)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__dsa_api__dsa_sign_prehashed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "dsa_sign_prehashed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::dsa_api::TargetDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_digest = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_hash =
+                <crate::api::hash_api::TargetHashAlgorithm>::sse_decode(&mut deserializer);
+            let api_secret_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_randomness = <crate::api::signature_api::TargetSignatureRandomness>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::dsa_api::dsa_sign_prehashed(
+                        api_algorithm,
+                        api_digest,
+                        api_hash,
+                        api_secret_key,
+                        api_context,
+                        api_randomness,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__dsa_api__dsa_sign_with_options_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "dsa_sign_with_options",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::dsa_api::TargetDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_message = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_secret_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_randomness = <crate::api::signature_api::TargetSignatureRandomness>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::dsa_api::dsa_sign_with_options(
+                        api_algorithm,
+                        api_message,
+                        api_secret_key,
+                        api_context,
+                        api_randomness,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1872,6 +2255,97 @@ fn wire__crate__api__dsa_api__dsa_verify_impl(
                         api_message,
                         api_signature,
                         api_public_key,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__dsa_api__dsa_verify_prehashed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "dsa_verify_prehashed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::dsa_api::TargetDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_digest = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_hash =
+                <crate::api::hash_api::TargetHashAlgorithm>::sse_decode(&mut deserializer);
+            let api_signature = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_public_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::dsa_api::dsa_verify_prehashed(
+                        api_algorithm,
+                        api_digest,
+                        api_hash,
+                        api_signature,
+                        api_public_key,
+                        api_context,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__dsa_api__dsa_verify_with_context_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "dsa_verify_with_context",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::dsa_api::TargetDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_message = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_signature = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_public_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::dsa_api::dsa_verify_with_context(
+                        api_algorithm,
+                        api_message,
+                        api_signature,
+                        api_public_key,
+                        api_context,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -2175,9 +2649,8 @@ fn wire__crate__api__hash_api__hash_data_impl(
             let api_data = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::hash_api::hash_data(api_algorithm, api_data))?;
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::hash_api::hash_data(api_algorithm, api_data)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -2601,6 +3074,42 @@ fn wire__crate__api__kem_api__kem_encapsulate_impl(
         },
     )
 }
+fn wire__crate__api__kem_api__kem_keypair_from_seed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "kem_keypair_from_seed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::kem_api::TargetKemAlgorithm>::sse_decode(&mut deserializer);
+            let api_seed = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        crate::api::kem_api::kem_keypair_from_seed(api_algorithm, api_seed)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__native_keys_api__native_encapsulate_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2636,6 +3145,50 @@ fn wire__crate__api__native_keys_api__native_encapsulate_impl(
                         api_public_key,
                         api_secondary_public_key,
                         api_exportable,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__native_keys_api__native_key_from_seed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "native_key_from_seed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::native_keys_api::NativeKeyAlgorithm>::sse_decode(&mut deserializer);
+            let api_seed = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_exportable = <bool>::sse_decode(&mut deserializer);
+            let api_usage = <Option<Vec<crate::api::native_keys_api::NativeKeyUsage>>>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::native_keys_api::native_key_from_seed(
+                        api_algorithm,
+                        api_seed,
+                        api_exportable,
+                        api_usage,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -2738,6 +3291,115 @@ fn wire__crate__api__secure_messaging_api__sign_then_encrypt_impl(
         },
     )
 }
+fn wire__crate__api__slh_dsa_api__slh_dsa_keypair_from_seed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "slh_dsa_keypair_from_seed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::slh_dsa_api::TargetSlhDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_seed = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::slh_dsa_api::slh_dsa_keypair_from_seed(
+                        api_algorithm,
+                        api_seed,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__slh_dsa_api__slh_dsa_metadata_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "slh_dsa_metadata",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::slh_dsa_api::TargetSlhDsaAlgorithm>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::slh_dsa_api::slh_dsa_metadata(api_algorithm))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__slh_dsa_api__slh_dsa_public_key_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "slh_dsa_public_key",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::slh_dsa_api::TargetSlhDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_secret_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        crate::api::slh_dsa_api::slh_dsa_public_key(api_algorithm, api_secret_key)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__slh_dsa_api__slh_dsa_sign_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2771,6 +3433,101 @@ fn wire__crate__api__slh_dsa_api__slh_dsa_sign_impl(
                         api_algorithm,
                         api_message,
                         api_secret_key,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__slh_dsa_api__slh_dsa_sign_prehashed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "slh_dsa_sign_prehashed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::slh_dsa_api::TargetSlhDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_digest = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_hash =
+                <crate::api::hash_api::TargetHashAlgorithm>::sse_decode(&mut deserializer);
+            let api_secret_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_randomness = <crate::api::signature_api::TargetSignatureRandomness>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::slh_dsa_api::slh_dsa_sign_prehashed(
+                        api_algorithm,
+                        api_digest,
+                        api_hash,
+                        api_secret_key,
+                        api_context,
+                        api_randomness,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__slh_dsa_api__slh_dsa_sign_with_options_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "slh_dsa_sign_with_options",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::slh_dsa_api::TargetSlhDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_message = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_secret_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_randomness = <crate::api::signature_api::TargetSignatureRandomness>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::slh_dsa_api::slh_dsa_sign_with_options(
+                        api_algorithm,
+                        api_message,
+                        api_secret_key,
+                        api_context,
+                        api_randomness,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -2813,6 +3570,97 @@ fn wire__crate__api__slh_dsa_api__slh_dsa_verify_impl(
                         api_message,
                         api_signature,
                         api_public_key,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__slh_dsa_api__slh_dsa_verify_prehashed_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "slh_dsa_verify_prehashed",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::slh_dsa_api::TargetSlhDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_digest = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_hash =
+                <crate::api::hash_api::TargetHashAlgorithm>::sse_decode(&mut deserializer);
+            let api_signature = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_public_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::slh_dsa_api::slh_dsa_verify_prehashed(
+                        api_algorithm,
+                        api_digest,
+                        api_hash,
+                        api_signature,
+                        api_public_key,
+                        api_context,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__slh_dsa_api__slh_dsa_verify_with_context_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "slh_dsa_verify_with_context",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_algorithm =
+                <crate::api::slh_dsa_api::TargetSlhDsaAlgorithm>::sse_decode(&mut deserializer);
+            let api_message = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_signature = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_public_key = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_context = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::slh_dsa_api::slh_dsa_verify_with_context(
+                        api_algorithm,
+                        api_message,
+                        api_signature,
+                        api_public_key,
+                        api_context,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -3269,11 +4117,20 @@ impl SseDecode for crate::api::native_keys_api::NativeKeyAlgorithm {
             9 => crate::api::native_keys_api::NativeKeyAlgorithm::SphincsSha2_128f,
             10 => crate::api::native_keys_api::NativeKeyAlgorithm::SphincsSha2_192f,
             11 => crate::api::native_keys_api::NativeKeyAlgorithm::SphincsSha2_256f,
-            12 => crate::api::native_keys_api::NativeKeyAlgorithm::Aes256Gcm,
-            13 => crate::api::native_keys_api::NativeKeyAlgorithm::ChaCha20Poly1305,
-            14 => crate::api::native_keys_api::NativeKeyAlgorithm::XChaCha20Poly1305,
-            15 => crate::api::native_keys_api::NativeKeyAlgorithm::Seed,
-            16 => crate::api::native_keys_api::NativeKeyAlgorithm::SharedSecret,
+            12 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaSha2_128s,
+            13 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaSha2_192s,
+            14 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaSha2_256s,
+            15 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake128f,
+            16 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake128s,
+            17 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake192f,
+            18 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake192s,
+            19 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake256f,
+            20 => crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake256s,
+            21 => crate::api::native_keys_api::NativeKeyAlgorithm::Aes256Gcm,
+            22 => crate::api::native_keys_api::NativeKeyAlgorithm::ChaCha20Poly1305,
+            23 => crate::api::native_keys_api::NativeKeyAlgorithm::XChaCha20Poly1305,
+            24 => crate::api::native_keys_api::NativeKeyAlgorithm::Seed,
+            25 => crate::api::native_keys_api::NativeKeyAlgorithm::SharedSecret,
             _ => unreachable!("Invalid variant for NativeKeyAlgorithm: {}", inner),
         };
     }
@@ -3343,6 +4200,26 @@ impl SseDecode for crate::api::secure_messaging_api::SecurePackageDto {
     }
 }
 
+impl SseDecode for crate::api::signature_api::SignatureMetadataDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_publicKeyLength = <u32>::sse_decode(deserializer);
+        let mut var_secretKeyLength = <u32>::sse_decode(deserializer);
+        let mut var_signatureLength = <u32>::sse_decode(deserializer);
+        let mut var_seedLength = <u32>::sse_decode(deserializer);
+        let mut var_securityCategory = <u8>::sse_decode(deserializer);
+        return crate::api::signature_api::SignatureMetadataDto {
+            name: var_name,
+            public_key_length: var_publicKeyLength,
+            secret_key_length: var_secretKeyLength,
+            signature_length: var_signatureLength,
+            seed_length: var_seedLength,
+            security_category: var_securityCategory,
+        };
+    }
+}
+
 impl SseDecode for crate::api::slh_dsa_api::SlhDsaKeyPairDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3391,6 +4268,13 @@ impl SseDecode for crate::api::hash_api::TargetHashAlgorithm {
             2 => crate::api::hash_api::TargetHashAlgorithm::Sha512,
             3 => crate::api::hash_api::TargetHashAlgorithm::Sha3_256,
             4 => crate::api::hash_api::TargetHashAlgorithm::Sha3_512,
+            5 => crate::api::hash_api::TargetHashAlgorithm::Sha224,
+            6 => crate::api::hash_api::TargetHashAlgorithm::Sha512_224,
+            7 => crate::api::hash_api::TargetHashAlgorithm::Sha512_256,
+            8 => crate::api::hash_api::TargetHashAlgorithm::Sha3_224,
+            9 => crate::api::hash_api::TargetHashAlgorithm::Sha3_384,
+            10 => crate::api::hash_api::TargetHashAlgorithm::Shake128,
+            11 => crate::api::hash_api::TargetHashAlgorithm::Shake256,
             _ => unreachable!("Invalid variant for TargetHashAlgorithm: {}", inner),
         };
     }
@@ -3448,6 +4332,18 @@ impl SseDecode for crate::api::native_keys_api::TargetNativeAead {
     }
 }
 
+impl SseDecode for crate::api::signature_api::TargetSignatureRandomness {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::signature_api::TargetSignatureRandomness::Randomized,
+            1 => crate::api::signature_api::TargetSignatureRandomness::Deterministic,
+            _ => unreachable!("Invalid variant for TargetSignatureRandomness: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::slh_dsa_api::TargetSlhDsaAlgorithm {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3456,6 +4352,15 @@ impl SseDecode for crate::api::slh_dsa_api::TargetSlhDsaAlgorithm {
             0 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_128f,
             1 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_192f,
             2 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_256f,
+            3 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_128s,
+            4 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_192s,
+            5 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_256s,
+            6 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake128f,
+            7 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake128s,
+            8 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake192f,
+            9 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake192s,
+            10 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake256f,
+            11 => crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake256s,
             _ => unreachable!("Invalid variant for TargetSlhDsaAlgorithm: {}", inner),
         };
     }
@@ -3533,261 +4438,345 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        12 => wire__crate__api__native_keys_api__NativeKey_encrypt_impl(
+        12 => wire__crate__api__native_keys_api__NativeKey_derive_key_pair_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        13 => wire__crate__api__native_keys_api__NativeKey_encrypt_and_sign_impl(
+        13 => wire__crate__api__native_keys_api__NativeKey_encrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        14 => wire__crate__api__native_keys_api__NativeKey_export_secret_impl(
+        14 => wire__crate__api__native_keys_api__NativeKey_encrypt_and_sign_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        15 => wire__crate__api__native_keys_api__NativeKey_public_key_impl(
+        15 => wire__crate__api__native_keys_api__NativeKey_export_secret_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        16 => wire__crate__api__native_keys_api__NativeKey_secondary_public_key_impl(
+        16 => wire__crate__api__native_keys_api__NativeKey_public_key_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        17 => wire__crate__api__native_keys_api__NativeKey_sign_impl(
+        17 => wire__crate__api__native_keys_api__NativeKey_secondary_public_key_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        18 => wire__crate__api__native_keys_api__NativeKey_sign_and_encrypt_impl(
+        18 => wire__crate__api__native_keys_api__NativeKey_sign_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        19 => wire__crate__api__native_keys_api__NativeKey_stream_decrypt_impl(
+        19 => wire__crate__api__native_keys_api__NativeKey_sign_and_encrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        20 => wire__crate__api__native_keys_api__NativeKey_stream_encrypt_impl(
+        20 => wire__crate__api__native_keys_api__NativeKey_sign_prehashed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        21 => wire__crate__api__native_keys_api__NativeKey_verify_and_decrypt_impl(
+        21 => wire__crate__api__native_keys_api__NativeKey_sign_with_options_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        22 => wire__crate__api__aead_api__aead_decrypt_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__aead_api__aead_decrypt_with_aad_impl(
+        22 => wire__crate__api__native_keys_api__NativeKey_stream_decrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        24 => wire__crate__api__aead_api__aead_encrypt_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__aead_api__aead_encrypt_with_aad_impl(
+        23 => wire__crate__api__native_keys_api__NativeKey_stream_encrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        26 => wire__crate__api__key_serialization_api__base64_to_bytes_impl(
+        24 => wire__crate__api__native_keys_api__NativeKey_verify_and_decrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        27 => wire__crate__api__key_serialization_api__base64_url_safe_to_bytes_impl(
+        25 => wire__crate__api__aead_api__aead_decrypt_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__aead_api__aead_decrypt_with_aad_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        28 => wire__crate__api__benchmark_api__benchmark_dsa_by_name_impl(
+        27 => wire__crate__api__aead_api__aead_encrypt_impl(port, ptr, rust_vec_len, data_len),
+        28 => wire__crate__api__aead_api__aead_encrypt_with_aad_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        29 => wire__crate__api__benchmark_api__benchmark_kem_by_name_impl(
+        29 => wire__crate__api__key_serialization_api__base64_to_bytes_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        30 => wire__crate__api__benchmark_api__benchmark_slh_dsa_by_name_impl(
+        30 => wire__crate__api__key_serialization_api__base64_url_safe_to_bytes_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        31 => wire__crate__api__key_serialization_api__bytes_to_base64_impl(
+        31 => wire__crate__api__benchmark_api__benchmark_dsa_by_name_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        32 => wire__crate__api__key_serialization_api__bytes_to_base64_url_safe_impl(
+        32 => wire__crate__api__benchmark_api__benchmark_kem_by_name_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        33 => wire__crate__api__key_serialization_api__bytes_to_hex_impl(
+        33 => wire__crate__api__benchmark_api__benchmark_slh_dsa_by_name_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        34 => wire__crate__api__secure_messaging_api__decrypt_then_verify_impl(
+        34 => wire__crate__api__key_serialization_api__bytes_to_base64_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        35 => wire__crate__api__seed_keygen_api__derive_aead_key_from_seed_impl(
+        35 => wire__crate__api__key_serialization_api__bytes_to_base64_url_safe_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        36 => wire__crate__api__seed_keygen_api__derive_key_from_seed_impl(
+        36 => wire__crate__api__key_serialization_api__bytes_to_hex_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        37 => wire__crate__api__seed_keygen_api__derive_x25519_from_seed_impl(
+        37 => wire__crate__api__secure_messaging_api__decrypt_then_verify_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        38 => wire__crate__api__dsa_api__dsa_sign_impl(port, ptr, rust_vec_len, data_len),
-        39 => wire__crate__api__dsa_api__dsa_verify_impl(port, ptr, rust_vec_len, data_len),
-        40 => wire__crate__api__secure_messaging_api__encrypt_then_sign_impl(
+        38 => wire__crate__api__seed_keygen_api__derive_aead_key_from_seed_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        39 => wire__crate__api__seed_keygen_api__derive_key_from_seed_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        40 => wire__crate__api__seed_keygen_api__derive_x25519_from_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
         41 => {
+            wire__crate__api__dsa_api__dsa_keypair_from_seed_impl(port, ptr, rust_vec_len, data_len)
+        }
+        42 => wire__crate__api__dsa_api__dsa_metadata_impl(port, ptr, rust_vec_len, data_len),
+        43 => wire__crate__api__dsa_api__dsa_public_key_impl(port, ptr, rust_vec_len, data_len),
+        44 => wire__crate__api__dsa_api__dsa_sign_impl(port, ptr, rust_vec_len, data_len),
+        45 => wire__crate__api__dsa_api__dsa_sign_prehashed_impl(port, ptr, rust_vec_len, data_len),
+        46 => {
+            wire__crate__api__dsa_api__dsa_sign_with_options_impl(port, ptr, rust_vec_len, data_len)
+        }
+        47 => wire__crate__api__dsa_api__dsa_verify_impl(port, ptr, rust_vec_len, data_len),
+        48 => {
+            wire__crate__api__dsa_api__dsa_verify_prehashed_impl(port, ptr, rust_vec_len, data_len)
+        }
+        49 => wire__crate__api__dsa_api__dsa_verify_with_context_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        50 => wire__crate__api__secure_messaging_api__encrypt_then_sign_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        51 => {
             wire__crate__api__dsa_api__generate_dsa_keypair_impl(port, ptr, rust_vec_len, data_len)
         }
-        42 => wire__crate__api__hybrid_kem_api__generate_hybrid_kem_keypair_impl(
+        52 => wire__crate__api__hybrid_kem_api__generate_hybrid_kem_keypair_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        43 => {
+        53 => {
             wire__crate__api__kem_api__generate_kem_keypair_impl(port, ptr, rust_vec_len, data_len)
         }
-        44 => wire__crate__api__seed_keygen_api__generate_master_seed_impl(
+        54 => wire__crate__api__seed_keygen_api__generate_master_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        45 => wire__crate__api__native_keys_api__generate_native_key_impl(
+        55 => wire__crate__api__native_keys_api__generate_native_key_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        46 => wire__crate__api__slh_dsa_api__generate_slh_dsa_keypair_impl(
+        56 => wire__crate__api__slh_dsa_api__generate_slh_dsa_keypair_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        47 => wire__crate__api__hash_api__hash_data_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__crate__api__key_serialization_api__hex_to_bytes_impl(
+        57 => wire__crate__api__hash_api__hash_data_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__key_serialization_api__hex_to_bytes_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        49 => wire__crate__api__kdf_api__hkdf_derive_impl(port, ptr, rust_vec_len, data_len),
-        50 => wire__crate__api__kdf_api__hkdf_derive_multi_impl(port, ptr, rust_vec_len, data_len),
-        51 => wire__crate__api__kdf_api__hkdf_derive_multi_with_hash_impl(
+        59 => wire__crate__api__kdf_api__hkdf_derive_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__crate__api__kdf_api__hkdf_derive_multi_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__kdf_api__hkdf_derive_multi_with_hash_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        52 => {
+        62 => {
             wire__crate__api__kdf_api__hkdf_derive_with_hash_impl(port, ptr, rust_vec_len, data_len)
         }
-        53 => wire__crate__api__hybrid_kem_api__hybrid_kem_decapsulate_impl(
+        63 => wire__crate__api__hybrid_kem_api__hybrid_kem_decapsulate_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        54 => wire__crate__api__hybrid_kem_api__hybrid_kem_encapsulate_impl(
+        64 => wire__crate__api__hybrid_kem_api__hybrid_kem_encapsulate_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        55 => wire__crate__api__native_keys_api__import_native_key_impl(
+        65 => wire__crate__api__native_keys_api__import_native_key_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        56 => wire__crate__api__kem_api__kem_decapsulate_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__crate__api__kem_api__kem_encapsulate_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__native_keys_api__native_encapsulate_impl(
+        66 => wire__crate__api__kem_api__kem_decapsulate_impl(port, ptr, rust_vec_len, data_len),
+        67 => wire__crate__api__kem_api__kem_encapsulate_impl(port, ptr, rust_vec_len, data_len),
+        68 => {
+            wire__crate__api__kem_api__kem_keypair_from_seed_impl(port, ptr, rust_vec_len, data_len)
+        }
+        69 => wire__crate__api__native_keys_api__native_encapsulate_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        59 => wire__crate__api__benchmark_api__run_benchmark_suite_impl(
+        70 => wire__crate__api__native_keys_api__native_key_from_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        60 => wire__crate__api__secure_messaging_api__sign_then_encrypt_impl(
+        71 => wire__crate__api__benchmark_api__run_benchmark_suite_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        61 => wire__crate__api__slh_dsa_api__slh_dsa_sign_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__crate__api__slh_dsa_api__slh_dsa_verify_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__crate__api__streaming_api__stream_aead_decrypt_impl(
+        72 => wire__crate__api__secure_messaging_api__sign_then_encrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        64 => wire__crate__api__streaming_api__stream_aead_encrypt_impl(
+        73 => wire__crate__api__slh_dsa_api__slh_dsa_keypair_from_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        65 => wire__crate__api__secure_messaging_api__verify_then_decrypt_impl(
+        74 => {
+            wire__crate__api__slh_dsa_api__slh_dsa_metadata_impl(port, ptr, rust_vec_len, data_len)
+        }
+        75 => wire__crate__api__slh_dsa_api__slh_dsa_public_key_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        76 => wire__crate__api__slh_dsa_api__slh_dsa_sign_impl(port, ptr, rust_vec_len, data_len),
+        77 => wire__crate__api__slh_dsa_api__slh_dsa_sign_prehashed_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        78 => wire__crate__api__slh_dsa_api__slh_dsa_sign_with_options_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        79 => wire__crate__api__slh_dsa_api__slh_dsa_verify_impl(port, ptr, rust_vec_len, data_len),
+        80 => wire__crate__api__slh_dsa_api__slh_dsa_verify_prehashed_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        81 => wire__crate__api__slh_dsa_api__slh_dsa_verify_with_context_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        82 => wire__crate__api__streaming_api__stream_aead_decrypt_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        83 => wire__crate__api__streaming_api__stream_aead_encrypt_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        84 => wire__crate__api__secure_messaging_api__verify_then_decrypt_impl(
             port,
             ptr,
             rust_vec_len,
@@ -4071,11 +5060,20 @@ impl flutter_rust_bridge::IntoDart for crate::api::native_keys_api::NativeKeyAlg
             Self::SphincsSha2_128f => 9.into_dart(),
             Self::SphincsSha2_192f => 10.into_dart(),
             Self::SphincsSha2_256f => 11.into_dart(),
-            Self::Aes256Gcm => 12.into_dart(),
-            Self::ChaCha20Poly1305 => 13.into_dart(),
-            Self::XChaCha20Poly1305 => 14.into_dart(),
-            Self::Seed => 15.into_dart(),
-            Self::SharedSecret => 16.into_dart(),
+            Self::SlhDsaSha2_128s => 12.into_dart(),
+            Self::SlhDsaSha2_192s => 13.into_dart(),
+            Self::SlhDsaSha2_256s => 14.into_dart(),
+            Self::SlhDsaShake128f => 15.into_dart(),
+            Self::SlhDsaShake128s => 16.into_dart(),
+            Self::SlhDsaShake192f => 17.into_dart(),
+            Self::SlhDsaShake192s => 18.into_dart(),
+            Self::SlhDsaShake256f => 19.into_dart(),
+            Self::SlhDsaShake256s => 20.into_dart(),
+            Self::Aes256Gcm => 21.into_dart(),
+            Self::ChaCha20Poly1305 => 22.into_dart(),
+            Self::XChaCha20Poly1305 => 23.into_dart(),
+            Self::Seed => 24.into_dart(),
+            Self::SharedSecret => 25.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -4138,6 +5136,31 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::secure_messaging_api::SecureP
     for crate::api::secure_messaging_api::SecurePackageDto
 {
     fn into_into_dart(self) -> crate::api::secure_messaging_api::SecurePackageDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::signature_api::SignatureMetadataDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.name.into_into_dart().into_dart(),
+            self.public_key_length.into_into_dart().into_dart(),
+            self.secret_key_length.into_into_dart().into_dart(),
+            self.signature_length.into_into_dart().into_dart(),
+            self.seed_length.into_into_dart().into_dart(),
+            self.security_category.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::signature_api::SignatureMetadataDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::signature_api::SignatureMetadataDto>
+    for crate::api::signature_api::SignatureMetadataDto
+{
+    fn into_into_dart(self) -> crate::api::signature_api::SignatureMetadataDto {
         self
     }
 }
@@ -4215,6 +5238,13 @@ impl flutter_rust_bridge::IntoDart for crate::api::hash_api::TargetHashAlgorithm
             Self::Sha512 => 2.into_dart(),
             Self::Sha3_256 => 3.into_dart(),
             Self::Sha3_512 => 4.into_dart(),
+            Self::Sha224 => 5.into_dart(),
+            Self::Sha512_224 => 6.into_dart(),
+            Self::Sha512_256 => 7.into_dart(),
+            Self::Sha3_224 => 8.into_dart(),
+            Self::Sha3_384 => 9.into_dart(),
+            Self::Shake128 => 10.into_dart(),
+            Self::Shake256 => 11.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -4319,12 +5349,42 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::native_keys_api::TargetNative
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::signature_api::TargetSignatureRandomness {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Randomized => 0.into_dart(),
+            Self::Deterministic => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::signature_api::TargetSignatureRandomness
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::signature_api::TargetSignatureRandomness>
+    for crate::api::signature_api::TargetSignatureRandomness
+{
+    fn into_into_dart(self) -> crate::api::signature_api::TargetSignatureRandomness {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::slh_dsa_api::TargetSlhDsaAlgorithm {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
             Self::SlhDsaSha2_128f => 0.into_dart(),
             Self::SlhDsaSha2_192f => 1.into_dart(),
             Self::SlhDsaSha2_256f => 2.into_dart(),
+            Self::SlhDsaSha2_128s => 3.into_dart(),
+            Self::SlhDsaSha2_192s => 4.into_dart(),
+            Self::SlhDsaSha2_256s => 5.into_dart(),
+            Self::SlhDsaShake128f => 6.into_dart(),
+            Self::SlhDsaShake128s => 7.into_dart(),
+            Self::SlhDsaShake192f => 8.into_dart(),
+            Self::SlhDsaShake192s => 9.into_dart(),
+            Self::SlhDsaShake256f => 10.into_dart(),
+            Self::SlhDsaShake256s => 11.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -4568,11 +5628,20 @@ impl SseEncode for crate::api::native_keys_api::NativeKeyAlgorithm {
                 crate::api::native_keys_api::NativeKeyAlgorithm::SphincsSha2_128f => 9,
                 crate::api::native_keys_api::NativeKeyAlgorithm::SphincsSha2_192f => 10,
                 crate::api::native_keys_api::NativeKeyAlgorithm::SphincsSha2_256f => 11,
-                crate::api::native_keys_api::NativeKeyAlgorithm::Aes256Gcm => 12,
-                crate::api::native_keys_api::NativeKeyAlgorithm::ChaCha20Poly1305 => 13,
-                crate::api::native_keys_api::NativeKeyAlgorithm::XChaCha20Poly1305 => 14,
-                crate::api::native_keys_api::NativeKeyAlgorithm::Seed => 15,
-                crate::api::native_keys_api::NativeKeyAlgorithm::SharedSecret => 16,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaSha2_128s => 12,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaSha2_192s => 13,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaSha2_256s => 14,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake128f => 15,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake128s => 16,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake192f => 17,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake192s => 18,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake256f => 19,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SlhDsaShake256s => 20,
+                crate::api::native_keys_api::NativeKeyAlgorithm::Aes256Gcm => 21,
+                crate::api::native_keys_api::NativeKeyAlgorithm::ChaCha20Poly1305 => 22,
+                crate::api::native_keys_api::NativeKeyAlgorithm::XChaCha20Poly1305 => 23,
+                crate::api::native_keys_api::NativeKeyAlgorithm::Seed => 24,
+                crate::api::native_keys_api::NativeKeyAlgorithm::SharedSecret => 25,
                 _ => {
                     unimplemented!("");
                 }
@@ -4637,6 +5706,18 @@ impl SseEncode for crate::api::secure_messaging_api::SecurePackageDto {
     }
 }
 
+impl SseEncode for crate::api::signature_api::SignatureMetadataDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.name, serializer);
+        <u32>::sse_encode(self.public_key_length, serializer);
+        <u32>::sse_encode(self.secret_key_length, serializer);
+        <u32>::sse_encode(self.signature_length, serializer);
+        <u32>::sse_encode(self.seed_length, serializer);
+        <u8>::sse_encode(self.security_category, serializer);
+    }
+}
+
 impl SseEncode for crate::api::slh_dsa_api::SlhDsaKeyPairDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4689,6 +5770,13 @@ impl SseEncode for crate::api::hash_api::TargetHashAlgorithm {
                 crate::api::hash_api::TargetHashAlgorithm::Sha512 => 2,
                 crate::api::hash_api::TargetHashAlgorithm::Sha3_256 => 3,
                 crate::api::hash_api::TargetHashAlgorithm::Sha3_512 => 4,
+                crate::api::hash_api::TargetHashAlgorithm::Sha224 => 5,
+                crate::api::hash_api::TargetHashAlgorithm::Sha512_224 => 6,
+                crate::api::hash_api::TargetHashAlgorithm::Sha512_256 => 7,
+                crate::api::hash_api::TargetHashAlgorithm::Sha3_224 => 8,
+                crate::api::hash_api::TargetHashAlgorithm::Sha3_384 => 9,
+                crate::api::hash_api::TargetHashAlgorithm::Shake128 => 10,
+                crate::api::hash_api::TargetHashAlgorithm::Shake256 => 11,
                 _ => {
                     unimplemented!("");
                 }
@@ -4766,6 +5854,22 @@ impl SseEncode for crate::api::native_keys_api::TargetNativeAead {
     }
 }
 
+impl SseEncode for crate::api::signature_api::TargetSignatureRandomness {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::signature_api::TargetSignatureRandomness::Randomized => 0,
+                crate::api::signature_api::TargetSignatureRandomness::Deterministic => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::slh_dsa_api::TargetSlhDsaAlgorithm {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4774,6 +5878,15 @@ impl SseEncode for crate::api::slh_dsa_api::TargetSlhDsaAlgorithm {
                 crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_128f => 0,
                 crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_192f => 1,
                 crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_256f => 2,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_128s => 3,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_192s => 4,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaSha2_256s => 5,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake128f => 6,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake128s => 7,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake192f => 8,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake192s => 9,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake256f => 10,
+                crate::api::slh_dsa_api::TargetSlhDsaAlgorithm::SlhDsaShake256s => 11,
                 _ => {
                     unimplemented!("");
                 }

@@ -5,6 +5,7 @@ import 'package:quantum_crypto/src/core/enums/hash_algorithm.dart';
 import 'package:quantum_crypto/src/core/interfaces/hash_service.dart';
 
 import '../../rust/api/hash_api.dart' as rust_api;
+import 'api_conversions.dart';
 
 /// Adapter between the Dart facade and generated Rust bindings.
 final class HashServiceImpl implements HashService {
@@ -14,19 +15,9 @@ final class HashServiceImpl implements HashService {
   @override
   Future<Uint8List> digest(HashAlgorithm algorithm, Uint8List data) async {
     final result = await rust_api.hashData(
-      algorithm: _mapToRustAlgorithm(algorithm),
+      algorithm: algorithm.rust,
       data: data,
     );
     return result;
-  }
-
-  rust_api.TargetHashAlgorithm _mapToRustAlgorithm(HashAlgorithm algorithm) {
-    return switch (algorithm) {
-      HashAlgorithm.sha256 => rust_api.TargetHashAlgorithm.sha256,
-      HashAlgorithm.sha384 => rust_api.TargetHashAlgorithm.sha384,
-      HashAlgorithm.sha512 => rust_api.TargetHashAlgorithm.sha512,
-      HashAlgorithm.sha3_256 => rust_api.TargetHashAlgorithm.sha3256,
-      HashAlgorithm.sha3_512 => rust_api.TargetHashAlgorithm.sha3512,
-    };
   }
 }

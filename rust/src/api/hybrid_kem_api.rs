@@ -1,6 +1,6 @@
 //! Hybrid KEM (X25519 + ML-KEM) API  FFI boundary.
 //!
-//! Experimental, unaudited composition. No forward-secrecy guarantee.
+//! Version 2 binds recipient keys and KEM outputs in its derivation context.
 //! Construction: the shared secret is `HKDF-SHA256(ML-KEM-ss || X25519-ss)`,
 //! with a versioned context binding both public keys and ciphertexts.
 

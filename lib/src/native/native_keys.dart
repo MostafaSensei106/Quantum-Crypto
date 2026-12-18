@@ -1,6 +1,9 @@
 // ignore_for_file: public_member_api_docs
 import 'dart:typed_data';
 import '../core/enums/aead_algorithm.dart';
+import '../core/enums/hash_algorithm.dart';
+import '../core/models/signature_options.dart';
+import '../infrastructure/services/api_conversions.dart';
 import '../core/enums/dsa_algorithm.dart';
 import '../core/enums/kem_algorithm.dart';
 import '../core/enums/hybrid_kem_algorithm.dart';
@@ -51,16 +54,21 @@ final class NativeKeysService {
           bool exportable = false,
           List<native.NativeKeyUsage>? usages}) =>
       generate(
-          algorithm: switch (algorithm) {
-            SlhDsaAlgorithm.slhDsaSha2_128f =>
-              native.NativeKeyAlgorithm.sphincsSha2128F,
-            SlhDsaAlgorithm.slhDsaSha2_192f =>
-              native.NativeKeyAlgorithm.sphincsSha2192F,
-            SlhDsaAlgorithm.slhDsaSha2_256f =>
-              native.NativeKeyAlgorithm.sphincsSha2256F,
-          },
+          algorithm: algorithm.nativeAlgorithm,
           exportable: exportable,
           usages: usages);
+
+  /// Generates a native key from a canonical ML-KEM/ML-DSA/SLH-DSA seed.
+  Future<NativeKey> fromSeed(
+          {required native.NativeKeyAlgorithm algorithm,
+          required Uint8List seed,
+          bool exportable = false,
+          List<native.NativeKeyUsage>? usages}) async =>
+      NativeKey._(await native.nativeKeyFromSeed(
+          algorithm: algorithm,
+          seed: seed,
+          exportable: exportable,
+          usage: usages));
 
   Future<NativeKey> generateHybrid(
           {required HybridKemAlgorithm algorithm,
@@ -134,7 +142,36 @@ final class NativeKey {
   Future<void>? _disposal;
   NativeKey._(this._handle);
 
-  Future<Uint8List> sign(Uint8List message) => _handle.sign(message: message);
+  Future<Uint8List> sign(Uint8List message, {SignatureOptions? options}) {
+    final selected = options ?? SignatureOptions();
+    return _handle.signWithOptions(
+        message: message,
+        context: selected.context,
+        randomness: selected.randomness.rust);
+  }
+
+  Future<Uint8List> signPrehashed(Uint8List digest,
+      {required HashAlgorithm hash, SignatureOptions? options}) {
+    final selected = options ?? SignatureOptions();
+    return _handle.signPrehashed(
+        digest: digest,
+        hash: hash.rust,
+        context: selected.context,
+        randomness: selected.randomness.rust);
+  }
+
+  Future<NativeKey> deriveKeyPair(
+          {required native.NativeKeyAlgorithm algorithm,
+          required Uint8List context,
+          int keyIndex = 0,
+          bool exportable = false,
+          List<native.NativeKeyUsage>? usages}) async =>
+      NativeKey._(await _handle.deriveKeyPair(
+          algorithm: algorithm,
+          context: context,
+          keyIndex: keyIndex,
+          exportable: exportable,
+          usage: usages));
   Future<Uint8List> publicKey() => _handle.publicKey();
   Future<Uint8List> secondaryPublicKey() => _handle.secondaryPublicKey();
 

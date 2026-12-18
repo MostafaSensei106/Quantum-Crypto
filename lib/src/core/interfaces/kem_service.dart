@@ -35,4 +35,8 @@ abstract interface class KemService {
     required Uint8List ciphertext,
     required Uint8List secretKey,
   });
+
+  /// Generate a key pair from the canonical 64-byte FIPS 203 seed (d || z).
+  Future<PqcKeyPair> generateKeyPairFromSeed(
+      {required KemAlgorithm algorithm, required Uint8List seed});
 }

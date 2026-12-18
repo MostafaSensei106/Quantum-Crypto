@@ -1,0 +1,452 @@
+{
+  "version": "0.1.0",
+  "recorded_utc": "2026-12-18T08:58:58.638553+00:00",
+  "base_commit": "d23491a25edcdb20d6decf18655cc776e96ae646",
+  "working_tree_has_changes": true,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "checks": {
+    "rust_tests": {
+      "status": "passed",
+      "log_sha256": "c7ebac4b21ccf83aacd5d55780c3c998718ed587ec75e2470b899e91751e78ae",
+      "passed": 26
+    },
+    "clippy": {
+      "status": "passed",
+      "log_sha256": "06d7a97fa91b7e78b96ef39286d73be035c107ebc59f9ee1a1910e138a6e1031"
+    },
+    "flutter_analysis": {
+      "status": "passed",
+      "log_sha256": "6721176908f71267f2383ab51e72771dd87744e092d5ed32b2b29a93b276286e"
+    },
+    "flutter_tests": {
+      "status": "passed",
+      "log_sha256": "839059677ca4f96cd4bc8a6a6af1548598968f15676a77990b2fc9ff79a869e1",
+      "passed": 35
+    },
+    "dependency_audit": {
+      "status": "passed",
+      "log_sha256": "2247184bb9db7d21b8ff6d358c93b78ccc837ca06cf8cd92df58c6010a7ab66a"
+    },
+    "fuzz_dependency_audit": {
+      "status": "passed",
+      "log_sha256": "efdaaea2a735977f70df077e1af27847e5bb945848f6877707764a709291bd0b"
+    },
+    "package_consumer": {
+      "status": "passed",
+      "log_sha256": "21d440c7f960f523e8ee2bca8671702b70d0cbf730310a60b96f83aec0a9ba92"
+    },
+    "fips203": {
+      "status": "passed",
+      "log_sha256": "f0a04908b6c2273e570be0f76ac2b0a6b8866ff340c0933c7c34ab6918780595"
+    },
+    "fips204": {
+      "status": "passed",
+      "log_sha256": "48d415a325844c11d2abc2e45e0deec072c867477e59e82e70847e10f1c711cd"
+    },
+    "fips205": {
+      "status": "passed",
+      "log_sha256": "e29f758fdf439253a17e8aa4f8ac6ea29d4a268568b1fafce1bb7af401fbaba2"
+    },
+    "parser_fuzz": {
+      "status": "passed",
+      "log_sha256": "c7a97b7f4007ee71e4652ddc1d96ae6a53e4207ab445c0ea8e9c39707c96b3f5",
+      "executions": 289918986,
+      "duration_seconds": 3601
+    },
+    "authenticated_fuzz": {
+      "status": "passed",
+      "log_sha256": "485d56f3aa552a044d14d32dfe6aa32ee296f09b21452a7c1591261984438256",
+      "executions": 3676169,
+      "duration_seconds": 3601
+    },
+    "signature_fuzz": {
+      "status": "passed",
+      "log_sha256": "78b55a9542e62ece6e2a948ca5ffbaf9e400f172d16e57faec0f903a09cf8010",
+      "executions": 75102,
+      "duration_seconds": 902
+    },
+    "final_parser_fuzz": {
+      "status": "passed",
+      "log_sha256": "f951ff2e66fb1d51ba4702528bb5505ef27c178b2559969a68fe786998d44da4",
+      "executions": 4756920,
+      "duration_seconds": 61
+    },
+    "final_authenticated_fuzz": {
+      "status": "passed",
+      "log_sha256": "ad2d813a3456a0a16a96c16364a6ee1f29f518bfd19b73c87c3f214ea602edfe",
+      "executions": 64848,
+      "duration_seconds": 61
+    },
+    "final_signature_fuzz": {
+      "status": "passed",
+      "log_sha256": "b1f26bdf6fe5ec3ed36f30c4052eeca4553681fb3bb8876553550fb007b63342",
+      "executions": 8855,
+      "duration_seconds": 61
+    },
+    "android_profile": {
+      "status": "passed",
+      "log_sha256": "d1e730f96d51bea91b0f49e9f6380d5c72ae722729d73161913a716437dc542c",
+      "measurement": {
+        "platform": "android",
+        "os": "BE4B.251210.005",
+        "dart": "3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on \"android_x64\"",
+        "workload": "native-handle XChaCha20-Poly1305 encrypt+decrypt, 1 MiB",
+        "warmup": 5,
+        "iterations": 50,
+        "roundtrip_p50_us": 47509,
+        "roundtrip_p95_us": 61784,
+        "frames": 266,
+        "frame_total_p50_us": 34044,
+        "frame_total_p95_us": 218545,
+        "peak_rss_bytes": 232841216
+      }
+    },
+    "android_arm64": {
+      "status": "passed",
+      "log_sha256": "b07cf5772a2cd3e062be638618409f6caf96841399008229b452264c4d5379e6"
+    },
+    "bindings_reproducibility": {
+      "status": "passed",
+      "log_sha256": "b8df27e95d78394c97fb45aeefeaf5f3afac03da188df19b22621fe05472f04e"
+    }
+  },
+  "source_sha256": {
+    "lib/quantum_crypto.dart": "188c721a3d19444511843c6f190a35152f5e20ab685b6d26ba8ef7ef0edb2075",
+    "lib/src/core/enums/aead_algorithm.dart": "c7203d3efbc345cf118ac8a3c03045191df5310d74b07b90aac420ba38531c54",
+    "lib/src/core/enums/dsa_algorithm.dart": "2503408d9316ef7612b4bf85f678298e56757856396bd258859d39be99823c40",
+    "lib/src/core/enums/hash_algorithm.dart": "11777ef9c313547217f04a23bf2e7e9b3fa9b72f10d42202cf4c6965722d1e36",
+    "lib/src/core/enums/hkdf_hash.dart": "9135a8b0d8330b15a296e35a52d20511d0ba3048f0ad415dbbd2e112754d3588",
+    "lib/src/core/enums/hybrid_kem_algorithm.dart": "a8c1eb72eb508c4ffc7da4bd11034e6e6e0914948380c2f3a6d8f9a3d7c15348",
+    "lib/src/core/enums/kem_algorithm.dart": "7774fdeec903e5e308f6b3a417e28ce6fb7aad26c9970d1627c7b1518403d0e2",
+    "lib/src/core/enums/slh_dsa_algorithm.dart": "e8b70198cf5c918d9bd1b8f2df9a47a78aa637a8889fd30feb7fd9fb3fc3d98a",
+    "lib/src/core/interfaces/aead_service.dart": "3337c1ff142efeb1fbb81c3b2f544f335d60a8963f056e58523691322755e333",
+    "lib/src/core/interfaces/benchmark_service.dart": "ad6f0419e0096a5bc6f8205553ea1251b3ddd71d1d74d7f3d78b81b81cdb682f",
+    "lib/src/core/interfaces/dsa_service.dart": "26f57a4d4d0a078ab8f3c639646faf49c5b691d6905dc73a0c69bea968a0448b",
+    "lib/src/core/interfaces/hash_service.dart": "42c65e1d58a7a4d8606bdf410daed60b8e559544da5640693b7e482296ff6cff",
+    "lib/src/core/interfaces/hybrid_kem_service.dart": "8cddda6e043355613d255e82d88d7e4d5836dc72199304fec4c74d03a0bd199f",
+    "lib/src/core/interfaces/kdf_service.dart": "d58eebcdd3a1d9b3352fddd52735ff068c7c2ff8f66b1f478223149423d9351e",
+    "lib/src/core/interfaces/kem_service.dart": "9411e8c6b9beb2d5220701d80e28af277eb93d3601da7511470b01ecc47be540",
+    "lib/src/core/interfaces/key_serialization_service.dart": "234a4e85f996caf86866431f54964f3a3b7e1aa89309cdfc7ceb63aac60bb978",
+    "lib/src/core/interfaces/secure_messaging_service.dart": "4483334ffd869ecf6103a4be6c432898701873be1f18ec9edc7d87cdd958c232",
+    "lib/src/core/interfaces/seed_service.dart": "6408ecb6fd68c3c933421525873d1c94add373098d6fd377d15b97559e3dea9f",
+    "lib/src/core/interfaces/signature_service.dart": "3bd8afd8d97bd2b40756937495a21d813775aa85d3503b8dbf9c8f7567353082",
+    "lib/src/core/interfaces/slh_dsa_service.dart": "8fa0fd4d7df6e26625d1d10b94ed188f3555c1393a8b29256f6c9de20de22049",
+    "lib/src/core/interfaces/streaming_service.dart": "8907c52e2b8eb944e8b768a46ac224247463e3d0caf64b62e6691984c02c2a27",
+    "lib/src/core/models/benchmark_result.dart": "4f6ede80899fd7f3ac875b813907b0bcddadcfca8f13e410081d1166ba32fdf6",
+    "lib/src/core/models/encapsulation_result.dart": "3f45efc30a18424bfa1606da637f66d510bf10ebf0c29744282534f8dfb5df5e",
+    "lib/src/core/models/encrypt_then_sign_package.dart": "36ce557e02849c21d375f8a1c8d7dff8c7beec9f9bee6717ceff1d2c977b1159",
+    "lib/src/core/models/hybrid_encapsulation_result.dart": "de1c04fc1a48db538b0145ae8e1f6c13d99158ecc911d95afa713d8c0a7cd4a9",
+    "lib/src/core/models/hybrid_key_pair.dart": "a0038a5cb054acc03a236e6f1d7ae373c352f382ddf3ec3234b78a7105a482f7",
+    "lib/src/core/models/key_pair.dart": "833903393ed4f3c6c43eb03a7f8b828b39c7f34abd0929cdaf621050e9f575c7",
+    "lib/src/core/models/secure_package.dart": "1387870f0b566bf8a1db6fbe3ea30f825d06f006702b85a87d1b029b6ee52904",
+    "lib/src/core/models/signature_metadata.dart": "8521dd3d9496e9d64746dd8d85a9f55c5e2e3093584fd1b6059283f9e3d38bf2",
+    "lib/src/core/models/signature_options.dart": "7086cdc9f5e9e1d20671d83bcf23033e8d22b7f040fd68cfe1805ca704b1e6b1",
+    "lib/src/crypto.dart": "2287fad9a4d71fd17a9261c28769040d65a5359b76c22aa079ae06771c98c000",
+    "lib/src/crypto_web.dart": "3b991a058e100211436594f8045fce08737e54e57231372a44a2d0d97f520b79",
+    "lib/src/infrastructure/services/aead_service_impl.dart": "7768245000e43c604e8d7d9425b22831128220eebcb49a2a60a418581f5a69f1",
+    "lib/src/infrastructure/services/api_conversions.dart": "bab1b4d00a23c4b7470d1c8313549329a52ecf40121aa2e550d488c8b2c1d14a",
+    "lib/src/infrastructure/services/benchmark_service_impl.dart": "d17b90b43ff626d96838edef3e6abb107cc363bcdb29896454a88d58f02e7b6a",
+    "lib/src/infrastructure/services/hash_service_impl.dart": "454b37ec37d93d7b33f48dbb617ca052b693aa8adcb9074b428e793489fd455d",
+    "lib/src/infrastructure/services/hybrid_kem_service_impl.dart": "7164a8288a973216d43e46b4afcf7e23049d921313195aabdacfdea7b964153d",
+    "lib/src/infrastructure/services/kdf_service_impl.dart": "c29215eba8f90b87d478dd4e6324a027d40adfcde66048c38f06133c29c3db2c",
+    "lib/src/infrastructure/services/key_serialization_service_impl.dart": "1f49b4cd3caf74e0bcd9d6f2c912a4102f9ca62e53a1de32ff681d4867ee91d1",
+    "lib/src/infrastructure/services/ml_dsa_service.dart": "03f5ec9f326b9b09418e627e0ba1146d0d9249526ab0f95f80dcabd0bb72749b",
+    "lib/src/infrastructure/services/ml_kem_service.dart": "6fb6e123788b76a3c9825c26c069d50132b122d0a94aafb27a906cc172f85c9d",
+    "lib/src/infrastructure/services/secure_messaging_service_impl.dart": "62968cc1fe9ff440567907cedd4f1bab68589f9ebc488cfd529bcd1516ea2807",
+    "lib/src/infrastructure/services/seed_service_impl.dart": "e8af02eb6b01faf1bff31cc13a36d028ad20d3a5ef879271554152ea1b2e9a42",
+    "lib/src/infrastructure/services/slh_dsa_service.dart": "690f30d5dea313f7460b3713ffbfedf6acf40537ac769bd753f1bdf4ac902b03",
+    "lib/src/infrastructure/services/streaming_service_impl.dart": "391f6cdfe60f92db704c01c740af831690b154c4ebfec9b76e5fdad5c40fb5e7",
+    "lib/src/native/native_keys.dart": "3d57f2a3bf3277dfacfa190b6c82af4dd01a10f606353972b18f6394ac2ddd86",
+    "lib/src/rust/api/aead_api.dart": "f28bba05e1016af1ac25e37570ff8d5d84b3d78cfaf31c7ea70c95268937dea0",
+    "lib/src/rust/api/benchmark_api.dart": "27a350cd100e5d7899426121ca5f4f883cd803cc73726612b828aad361daf16c",
+    "lib/src/rust/api/dsa_api.dart": "4cacb1eaea0fc02b2aff2aaea21711e6a9b9fc7dfe78ce87456a0d55a62d48cc",
+    "lib/src/rust/api/hash_api.dart": "469da4377ce02a53ea2c68576a64938f9ac3800fc0759dbc82ccf1b66ecd0810",
+    "lib/src/rust/api/hybrid_kem_api.dart": "6b02a610e4d9a53a7069f853daa795a85ebd631833966f84be223d7de7c9e8ac",
+    "lib/src/rust/api/kdf_api.dart": "67fb2a4fc536ec59aa1a4a4ff9e7a3d9230c9aa12f08130ef8dd784df1838db6",
+    "lib/src/rust/api/kem_api.dart": "804b83fd34e874dfea4d88d87bef3141ce9371ac2bbbdbaa9fc94085fd6edcc2",
+    "lib/src/rust/api/key_serialization_api.dart": "0351dd5e29686b1da9d29a2e31996fbf2dd341e9d74a86ab8e0f84fe0c869980",
+    "lib/src/rust/api/native_keys_api.dart": "2464ff79f4968529e071974fe067c333d7f6ee7fd1bba01724c4f50b22097220",
+    "lib/src/rust/api/secure_messaging_api.dart": "f0464dc2459f61ab60421d521b81b081951c35b5f72965168821f4aecafabbd3",
+    "lib/src/rust/api/seed_keygen_api.dart": "bd965e330b0205ffd6af03ad2ad22ee7482cd78f613dca0c3c83c5ddec7a45c0",
+    "lib/src/rust/api/signature_api.dart": "366601ed83c1d499d37d99d7dedef32f6765b96e7c9917cea99560cd3adedb48",
+    "lib/src/rust/api/slh_dsa_api.dart": "d400fda6aae7726ae94786f0b2df7ecc16cc2abd08c24d0ae751c88e15996307",
+    "lib/src/rust/api/streaming_api.dart": "6a0b4a284a56fb01b529b0b723f6010242561d02df135fa89f6afd325eb71665",
+    "lib/src/rust/frb_generated.dart": "8c6201067da279256c664a27a2f7f2feb062cc5deb6ef4b0431f3bc83150e282",
+    "lib/src/rust/frb_generated.io.dart": "3cdac736c9091803ad07bd8018ee4c9b2b17f7a9a08f985f30e4792262bdd54c",
+    "lib/src/rust/frb_generated.web.dart": "d7dd4cf155266fb3ba58210b89edbc2a38ee15ac1f221cfeee5f5218a172763a",
+    "rust/src/api/aead_api.rs": "05554327ce7ee72bf6fa52ec9a4ca0dae93ff5912c9e3b427f8ef3d36b2d5389",
+    "rust/src/api/benchmark_api.rs": "1fecd969c8d009ed7802ae54890b2016737df86b9e367beec20369dc506df492",
+    "rust/src/api/dsa_api.rs": "ef7c5bf98c0ecde119497f4c5cbcaf6e8e6717fffa4de4b3d70b26ad4e222fca",
+    "rust/src/api/hash_api.rs": "d296c46dd2e8f266d35b07cb52221ef1dfab58ec52e562c4088430d519f83fd0",
+    "rust/src/api/hybrid_kem_api.rs": "64176ca03349fb599e9e4fe16bdc627231e14f832882a4ec58198b1eea1e85a7",
+    "rust/src/api/kdf_api.rs": "731ca3b813e318650528fedc10f7dcec0c71c35e2c6a1207bf93d3dcf5e8ab1b",
+    "rust/src/api/kem_api.rs": "faa2c4b8d755697e8ab5c5cba49f39619477ec0dff56805306044900240741a7",
+    "rust/src/api/key_serialization_api.rs": "48bcfaff9a5aeaa4baa64c950b5eedb49eaae89005374cc261580201819dc320",
+    "rust/src/api/mod.rs": "11c922d33c909878c1e1af013a74fbb01b30bd734c25fe3a88e9cb576e01ac45",
+    "rust/src/api/native_keys_api.rs": "de9f85bf89d7b5194d62ee43fda2936f24e611904ef0b74e415f2309ebce7d12",
+    "rust/src/api/secure_messaging_api.rs": "c35eb8962f0955aa6a52f070eeacc18f83bed480b5250a22fda4abf7ba2c8619",
+    "rust/src/api/seed_keygen_api.rs": "d3a96e559dd620eb335a948c6ee03443ea22cb5640cc44315d8d8e66b81d5d5a",
+    "rust/src/api/signature_api.rs": "741757b66bb139d700652386acdb3a48cc99145b39bd5cfb913059c59a7277ce",
+    "rust/src/api/slh_dsa_api.rs": "10ea54b0d5c77c8cc276ec76833382099e0f65684d26c6e9f90de67dcc11b29a",
+    "rust/src/api/streaming_api.rs": "75d73ec921c4ee783f57a104c05341341acb3de7304825ca794b3efbf9d0464c",
+    "rust/src/core/aead.rs": "d9be1b3e859e22cb038b3747dc6b8e5354b921e8c4b59d06fa8f3a7a49c3e48b",
+    "rust/src/core/error.rs": "ede3203ac03bb513142a57043d2a162a9e2752f89f203c77a5ca271c2f7b5b47",
+    "rust/src/core/hash.rs": "13af6041f74d95664255ac8e2ef376a9aa340c7925d75dadf8eb3d3f1dbd76c0",
+    "rust/src/core/hybrid_kem.rs": "0da5bb19cdfcff6cced895b25410de9c6470f1b527551157b627628acb931394",
+    "rust/src/core/mldsa.rs": "c34a34585bdeb9af85f23321014ea95a320bdf91d0470c457f571aef735f3f8c",
+    "rust/src/core/mlkem.rs": "c5dbf4e7e27e51cc2378636531b4f04c69f5eaf2b53f5fc31edea8b6da082165",
+    "rust/src/core/mlkem_validation.rs": "bd3fcd720821cc7c72d2e44f01cf6f8a7a7a1efae0fdbfd03cb293a27044eff5",
+    "rust/src/core/mod.rs": "13dae42f1650bdd7c97e53be433ccf9db31eb7c69066257d45579677f552573d",
+    "rust/src/core/security.rs": "8765dddb9a2fbc1d84c3064ccf5b86887920fa3409c1853c55ecd5f58a26cde4",
+    "rust/src/core/seed_keygen.rs": "573bbc14693f5c19862958773298ecd8ee5b0711cbea60831b71b9396828021b",
+    "rust/src/core/signatures.rs": "df179b0fd5247d2eb5736422a3b07ed6b9ca298cb9ce042d6b3a1d767af88f58",
+    "rust/src/core/slhdsa.rs": "15c1ee22a2e90e4f383a2681610baf14a90ddc681f4845b2e39390f176c55fef",
+    "rust/src/core/streaming.rs": "a75dfb20d3d6bad294f4308756aa9fc3b5b88bacce40a84b313ac07089935a8e",
+    "rust/src/core/traits.rs": "69e84392eed389222a7af833f32b693a8b12f727ca25e5b17964a798f4df26e4",
+    "rust/src/core/zeroize.rs": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "rust/src/factory/dsa_factory.rs": "3a9e91428ede71db71fd69fe1264b3fa91062ca3db5561a93bd55ed85ea682d8",
+    "rust/src/factory/kem_factory.rs": "4b60801ae199f5e6097b916f95c40dcc39f8045a78b6c3b4326b15cd84aeaeb0",
+    "rust/src/factory/mod.rs": "549cbe24820798264b65eb0a47dab727be5617ce0a3d4c6cd829aa705e5eb31c",
+    "rust/src/frb_generated.rs": "45965ac59400455c0c8dc473204325298a1057069848c812cdbf9717a8a3e5bb",
+    "rust/src/lib.rs": "f03c978f18d42329963834713143857ce80e1517199e22ef2d5c4c4bb5319143",
+    "rust/tests/capabilities.rs": "b90d5af57103a4c70ebb40e117258d9fff487ca7ee103534c06fea2a71cca670",
+    "rust/tests/nist_vectors.rs": "fd8e7e59410f5168459fc8b891c9493f85cf1a77ced86ef4e900f9bfec641d9c",
+    "rust/tests/security.rs": "2d7fa13932ec4bff53b3e5f1e7d218dc130aba0270ae6ede99d0d791760a7100",
+    "rust/tests/vectors/mldsa-wycheproof.txt": "fe91a262e8bf3c3fe29a38012547792e44048255861f2e1928b269b1aa2e7b4e",
+    "rust/tests/vectors/mlkem-acvp.txt": "4046c07573c57e0c8458bddba4875afe0a2ed6c1ef7ab8b53b1c8cd41ddd1085",
+    "test/benchmark_test.dart": "ed50789475dc2b0ac6483c83c6c8f5383b3c32d735428dc7effcff345ba8ce48",
+    "test/example_security_tour_test.dart": "e7ebb5a12fee6dc184e74e8a23ab645b77f24e5b1dfd54fd9fc3a78b6257347b",
+    "test/hash_aead_kdf_test.dart": "39fa1c422351a592bfb7794ab4dafc392818d226209dadecf7b873823a2292cc",
+    "test/hybrid_kem_test.dart": "0c52feea8e5bace13ab99c37d02c80c1bfd7e43daef71c85fbd1d71f3d24ae6f",
+    "test/ml_dsa_test.dart": "d2c12b89643ac8d44d7e3bb9185ff41ca4b57b21478489e0a2701b21e525da11",
+    "test/ml_kem_test.dart": "02eaae62c418823f6ce95980f07f872cb8a8cfcd83bc08706a2073d4c62b0600",
+    "test/native_keys_test.dart": "f4b52cb4b8ef34830bef6c762d45fc6b97d5b4a3153d92edd3e63ed362690cfc",
+    "test/signature_capabilities_test.dart": "61b0096c8826d90f8443db147a4ef15d662a34af0db65724bfc0e09e653c8123",
+    "test/slh_dsa_test.dart": "7a2788e909193c163a18cacf785628dfbcd5f8f06a5a11ca5b692adc2d39a811",
+    "tools/check_dependency_policy.py": "14c31272ed13aca522f01706e7978da5a87b84c8ceb05d3ae6c7c98e338e5b4a",
+    "tools/check_release_package.py": "15b42aa3290318ab801f6c769d8dba01aef6a8354605e8929f78e9d71ac555a3",
+    "tools/collect_metrics.py": "714d8532bb84a93f96cf959abeb951a55ed8e66bccf0c6aa61d7c1da34c0279b",
+    "tools/conformance-locks/fips203.lock": "b4e7f5a87d2bf34f5e7d6665eafa2360ec9c2ff1f4196bcf1b45fd4a0ceb7fc9",
+    "tools/conformance-locks/fips204.lock": "b31c3e88a90683b2f15b41f18d9c8fccd89d983468e888fd07777f2e10906e8a",
+    "tools/conformance-locks/fips205.lock": "3a9c2355c2595a7d6321351434e0dd0c06cd32d66d3977c49a6665921e3c17a4",
+    "tools/openssl_interop.py": "f09e1db4027f49413a5ef582d57d49174480a0babdee5a42f082a4d85a266213",
+    "tools/record_verification.py": "12f3268d2c9781199b4907404742ccf4a81141aeddc38c33c49b1b4525f6e55a",
+    "tools/release_metrics_test.dart": "5ed1600431f7c34010a49611888bd1641f77637f32d0ff3653938d873914c5bf",
+    "tools/run_conformance.py": "fb8683844ae58b80db3234d5cb9de40c9167ef7e8ee4f9b67b9193edaec41073",
+    "example/integration_test/release_test.dart": "42362cda8d518c2acb5a0cfc323b989cac106210cb85e4192a6a28f0cafb76f9",
+    "rust/Cargo.toml": "53d73171aaf67031600352190fc33536092637f38dd3cc1d32d98cd720c75e58",
+    "rust/Cargo.lock": "f867d7595a0c0dbd1dde3816057401bb56ac3996ae4ce567739de2e2adb5a2c0",
+    "rust/fuzz/Cargo.toml": "7d2e79d9d0aa7233113e978e0a23403ad7449685fd5ea0edf2740e29c0f1028c",
+    "rust/fuzz/Cargo.lock": "75c2c1a331b74b99c9936da97f7f6383f8e2667634d8c4c6d935a084270d7d9f",
+    "pubspec.yaml": "e5a186f40aff14b6e810a872dc8ce910cb1c816552749609af4d6fbcd928d448",
+    ".pubignore": "28e86a26e8fb756bac49b46a1e9b2ace265a0e47251c3f08d06bcdcaba22233e",
+    "flutter_rust_bridge.yaml": "5be7b17af5839791d5dea6c63809f0d5d43495f96186d8520b414ee44703ef45",
+    ".github/workflows/security.yml": "71a0aa0aae83cbfea0cc0269f44041579dcaea87a8091d94f95066d1b11f8406",
+    "android/build.gradle": "6aa230cbe865a2454f85260156703445ff030a9d5cc0beeb420d1e9a9e4bf379",
+    "ios/quantum_crypto.podspec": "91a8b8fd2eab169cb6dd6a735cfcdfc36bd4ef47e4e4054d4faeb75155aad380",
+    "macos/quantum_crypto.podspec": "fcdd0c4013b7019745dada4d2f87e7b9798c00d52673e9022bb8be8587238bf3",
+    "example/android/settings.gradle.kts": "fd28aa10f4f4f4d8adb544e83b8c7c80b27fb4425044f951f6a5434d01d0b8bb",
+    "example/android/gradle/wrapper/gradle-wrapper.properties": "b9b7b49c408a2840b425aa1e495b9679f520d53e3f298043cd9f8af9f981ede6"
+  },
+  "host_metrics": {
+    "environment": {
+      "os": "Linux-7.3.9-1-cachyos-x86_64-with-glibc2.44",
+      "architecture": "x86_64",
+      "cpu_count": 16,
+      "revision": "d23491a25edcdb20d6decf18655cc776e96ae646",
+      "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "flutter": "Flutter 3.50.3 \u2022 channel stable \u2022 https://github.com/flutter/flutter.git\nFramework \u2022 revision 493b58a7f9 (8 days ago) \u2022 2026-12-10 11:52:49 -0800\nEngine \u2022 hash c2f14115add05f48beb96e5b5fbd13086b6e8dd7 (revision 9512202666) (8 days ago) \u2022 2026-12-10 00:27:21.000Z\nTools \u2022 Dart 3.14.3 \u2022 DevTools 2.61.0",
+      "rust_profile": "release, opt-level=3, thin LTO, codegen-units=1",
+      "flutter_mode": "flutter_test JIT host; not device release throughput",
+      "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 3225.100\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 1102.866\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 8\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 4042.292\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 1102.866\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 8\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 4\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 3195.689\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 5\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 1102.866\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 8\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 6\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 1102.866\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 7\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 1102.866\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 8\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 8\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 3233.732\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 9\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 3222.920\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 8\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 10\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 3224.907\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 11\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 1102.866\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 8\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 12\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 3233.817\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 12\ninitial apicid\t: 12\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 13\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 3233.665\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 8\napicid\t\t: 13\ninitial apicid\t: 13\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 14\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 3232.964\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 14\ninitial apicid\t: 14\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\nprocessor\t: 15\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 80\nmodel name\t: AMD Ryzen 7 5800H with Radeon Graphics\nstepping\t: 0\nmicrocode\t: 0xa500012\ncpu MHz\t\t: 1102.866\ncache size\t: 512 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 8\napicid\t\t: 15\ninitial apicid\t: 15\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 16\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret spectre_v2_user tsa vmscape\nbogomips\t: 6387.93\nTLB size\t: 2560 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 48 bits physical, 48 bits virtual\npower management: ts ttp tm hwpstate cpb eff_freq_ro [13] [14]\n\n",
+      "meminfo": "MemTotal:       15695160 kB\nMemFree:          332264 kB\nMemAvailable:    3283024 kB\nBuffers:               8 kB\nCached:          2500340 kB\nSwapCached:         2124 kB\nActive:          2760148 kB\nInactive:        5697812 kB\nActive(anon):    2459288 kB\nInactive(anon):  3519460 kB\nActive(file):     300860 kB\nInactive(file):  2178352 kB\nUnevictable:          48 kB\nMlocked:              48 kB\nSwapTotal:      15694844 kB\nSwapFree:            464 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              4300 kB\nWriteback:             0 kB\nAnonPages:       5949688 kB\nMapped:           802848 kB\nShmem:             21212 kB\nKReclaimable:     806084 kB\nSlab:            1135652 kB\nSReclaimable:     806084 kB\nSUnreclaim:       329568 kB\nKernelStack:       23904 kB\nPageTables:       113896 kB\nSecPageTables:      4044 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    23542424 kB\nCommitted_AS:   35785412 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      269428 kB\nVmallocChunk:          0 kB\nPercpu:            17856 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:    178176 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:        428636 kB\nGPUReclaim:         9984 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    12554692 kB\nDirectMap2M:     3547136 kB\nDirectMap1G:     1048576 kB\n"
+    },
+    "runs": [
+      {
+        "platform": "linux",
+        "os": "Linux 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000",
+        "dart": "3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on \"linux_x64\"",
+        "peak_rss_bytes": 199409664,
+        "ffi_distributions": [
+          {
+            "operation": "metadata FFI + DTO roundtrip",
+            "iterations": 1000,
+            "warmup": 10,
+            "p50_us": 93,
+            "p95_us": 115,
+            "min_us": 81,
+            "max_us": 1716
+          },
+          {
+            "operation": "ML-DSA-65 native handle sign, 1 KiB",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 702,
+            "p95_us": 1840,
+            "min_us": 378,
+            "max_us": 3878
+          },
+          {
+            "operation": "XChaCha20-Poly1305 native handle encrypt + decrypt, 1024 bytes",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 227,
+            "p95_us": 321,
+            "min_us": 203,
+            "max_us": 591
+          },
+          {
+            "operation": "XChaCha20-Poly1305 native handle encrypt + decrypt, 1048576 bytes",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 10472,
+            "p95_us": 12838,
+            "min_us": 9428,
+            "max_us": 13962
+          }
+        ],
+        "native_benchmark": [
+          {
+            "operation": "keygen",
+            "avg_us": 269,
+            "iterations": 100
+          },
+          {
+            "operation": "sign",
+            "avg_us": 674,
+            "iterations": 100
+          },
+          {
+            "operation": "verify",
+            "avg_us": 146,
+            "iterations": 100
+          }
+        ]
+      },
+      {
+        "platform": "linux",
+        "os": "Linux 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000",
+        "dart": "3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on \"linux_x64\"",
+        "peak_rss_bytes": 198905856,
+        "ffi_distributions": [
+          {
+            "operation": "metadata FFI + DTO roundtrip",
+            "iterations": 1000,
+            "warmup": 10,
+            "p50_us": 94,
+            "p95_us": 123,
+            "min_us": 80,
+            "max_us": 693
+          },
+          {
+            "operation": "ML-DSA-65 native handle sign, 1 KiB",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 836,
+            "p95_us": 1804,
+            "min_us": 378,
+            "max_us": 3329
+          },
+          {
+            "operation": "XChaCha20-Poly1305 native handle encrypt + decrypt, 1024 bytes",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 229,
+            "p95_us": 319,
+            "min_us": 207,
+            "max_us": 428
+          },
+          {
+            "operation": "XChaCha20-Poly1305 native handle encrypt + decrypt, 1048576 bytes",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 9919,
+            "p95_us": 12101,
+            "min_us": 9217,
+            "max_us": 13866
+          }
+        ],
+        "native_benchmark": [
+          {
+            "operation": "keygen",
+            "avg_us": 276,
+            "iterations": 100
+          },
+          {
+            "operation": "sign",
+            "avg_us": 740,
+            "iterations": 100
+          },
+          {
+            "operation": "verify",
+            "avg_us": 152,
+            "iterations": 100
+          }
+        ]
+      },
+      {
+        "platform": "linux",
+        "os": "Linux 7.3.9-1-cachyos #1 SMP PREEMPT_DYNAMIC Wed, 16 Dec 2026 13:00:43 +0000",
+        "dart": "3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on \"linux_x64\"",
+        "peak_rss_bytes": 203227136,
+        "ffi_distributions": [
+          {
+            "operation": "metadata FFI + DTO roundtrip",
+            "iterations": 1000,
+            "warmup": 10,
+            "p50_us": 94,
+            "p95_us": 119,
+            "min_us": 79,
+            "max_us": 2505
+          },
+          {
+            "operation": "ML-DSA-65 native handle sign, 1 KiB",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 809,
+            "p95_us": 2138,
+            "min_us": 379,
+            "max_us": 2415
+          },
+          {
+            "operation": "XChaCha20-Poly1305 native handle encrypt + decrypt, 1024 bytes",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 234,
+            "p95_us": 322,
+            "min_us": 198,
+            "max_us": 400
+          },
+          {
+            "operation": "XChaCha20-Poly1305 native handle encrypt + decrypt, 1048576 bytes",
+            "iterations": 100,
+            "warmup": 10,
+            "p50_us": 10117,
+            "p95_us": 11868,
+            "min_us": 9299,
+            "max_us": 12803
+          }
+        ],
+        "native_benchmark": [
+          {
+            "operation": "keygen",
+            "avg_us": 273,
+            "iterations": 100
+          },
+          {
+            "operation": "sign",
+            "avg_us": 655,
+            "iterations": 100
+          },
+          {
+            "operation": "verify",
+            "avg_us": 147,
+            "iterations": 100
+          }
+        ]
+      }
+    ]
+  },
+  "remote_platform_gates": "pending final candidate runner results",
+  "published": false
+}

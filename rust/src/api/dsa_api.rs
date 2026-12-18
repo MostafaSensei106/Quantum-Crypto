@@ -68,3 +68,104 @@ pub fn dsa_verify(
 ) -> Result<bool, String> {
     DsaFactory::create_strategy(algorithm.into()).verify(&message, &signature, &public_key)
 }
+
+use crate::api::{
+    hash_api::TargetHashAlgorithm,
+    signature_api::{SignatureMetadataDto, TargetSignatureRandomness},
+};
+use crate::core::signatures::SignatureOptions;
+
+/// Describe the canonical algorithm encodings.
+pub fn dsa_metadata(algorithm: TargetDsaAlgorithm) -> SignatureMetadataDto {
+    DsaFactory::create_strategy(algorithm.into())
+        .metadata()
+        .into()
+}
+/// Reproduce a key pair from the canonical algorithm seed.
+pub fn dsa_keypair_from_seed(
+    algorithm: TargetDsaAlgorithm,
+    seed: Vec<u8>,
+) -> Result<DsaKeyPairDto, String> {
+    let seed = zeroize::Zeroizing::new(seed);
+    DsaFactory::create_strategy(algorithm.into())
+        .generate_from_seed(&seed)
+        .map(DsaKeyPairDto::from)
+}
+/// Recover the public key from a serialized signing key.
+pub fn dsa_public_key(
+    algorithm: TargetDsaAlgorithm,
+    secret_key: Vec<u8>,
+) -> Result<Vec<u8>, String> {
+    let secret = zeroize::Zeroizing::new(secret_key);
+    DsaFactory::create_strategy(algorithm.into()).public_key_from_secret(&secret)
+}
+/// Detached signature with an explicit FIPS context and randomness policy.
+pub fn dsa_sign_with_options(
+    algorithm: TargetDsaAlgorithm,
+    message: Vec<u8>,
+    secret_key: Vec<u8>,
+    context: Vec<u8>,
+    randomness: TargetSignatureRandomness,
+) -> Result<Vec<u8>, String> {
+    let secret = zeroize::Zeroizing::new(secret_key);
+    DsaFactory::create_strategy(algorithm.into()).sign_with_options(
+        &message,
+        &secret,
+        SignatureOptions {
+            context: &context,
+            randomness: randomness.into(),
+        },
+    )
+}
+/// Verify a detached signature in the supplied FIPS context.
+pub fn dsa_verify_with_context(
+    algorithm: TargetDsaAlgorithm,
+    message: Vec<u8>,
+    signature: Vec<u8>,
+    public_key: Vec<u8>,
+    context: Vec<u8>,
+) -> Result<bool, String> {
+    DsaFactory::create_strategy(algorithm.into()).verify_with_context(
+        &message,
+        &signature,
+        &public_key,
+        &context,
+    )
+}
+/// Sign a precomputed digest; this function does not hash the input again.
+pub fn dsa_sign_prehashed(
+    algorithm: TargetDsaAlgorithm,
+    digest: Vec<u8>,
+    hash: TargetHashAlgorithm,
+    secret_key: Vec<u8>,
+    context: Vec<u8>,
+    randomness: TargetSignatureRandomness,
+) -> Result<Vec<u8>, String> {
+    let secret = zeroize::Zeroizing::new(secret_key);
+    DsaFactory::create_strategy(algorithm.into()).sign_prehashed(
+        &digest,
+        hash.into(),
+        &secret,
+        SignatureOptions {
+            context: &context,
+            randomness: randomness.into(),
+        },
+    )
+}
+/// Verify a HashML-DSA or HashSLH-DSA signature over a precomputed digest.
+pub fn dsa_verify_prehashed(
+    algorithm: TargetDsaAlgorithm,
+    digest: Vec<u8>,
+    hash: TargetHashAlgorithm,
+    signature: Vec<u8>,
+    public_key: Vec<u8>,
+    context: Vec<u8>,
+) -> Result<bool, String> {
+    DsaFactory::create_strategy(algorithm.into()).verify_prehashed(
+        &digest,
+        hash.into(),
+        &signature,
+        &public_key,
+        &context,
+    )
+}

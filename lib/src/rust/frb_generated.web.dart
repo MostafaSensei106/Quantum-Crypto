@@ -17,6 +17,7 @@ import 'api/key_serialization_api.dart';
 import 'api/native_keys_api.dart';
 import 'api/secure_messaging_api.dart';
 import 'api/seed_keygen_api.dart';
+import 'api/signature_api.dart';
 import 'api/slh_dsa_api.dart';
 import 'api/streaming_api.dart';
 import 'dart:async';
@@ -33,46 +34,54 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   });
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_NativeEncapsulationDtoPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto;
+  get rust_arc_decrement_strong_count_NativeEncapsulationDtoPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto;
 
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_NativeKeyPtr =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey;
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_NativeKeyPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey;
 
   @protected
   NativeEncapsulationDto
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    dynamic raw,
+  );
 
   @protected
   NativeKey
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    dynamic raw,
+  );
 
   @protected
   NativeEncapsulationDto
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    dynamic raw,
+  );
 
   @protected
   NativeEncapsulationDto
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    dynamic raw,
+  );
 
   @protected
   NativeKey
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    dynamic raw,
+  );
 
   @protected
   NativeEncapsulationDto
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    dynamic raw,
+  );
 
   @protected
   NativeKey
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    dynamic raw,
+  );
 
   @protected
   String dco_decode_String(dynamic raw);
@@ -88,7 +97,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EncryptThenSignPackageDto
-      dco_decode_box_autoadd_encrypt_then_sign_package_dto(dynamic raw);
+  dco_decode_box_autoadd_encrypt_then_sign_package_dto(dynamic raw);
 
   @protected
   SecurePackageDto dco_decode_box_autoadd_secure_package_dto(dynamic raw);
@@ -104,7 +113,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EncryptThenSignPackageDto dco_decode_encrypt_then_sign_package_dto(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   double dco_decode_f_64(dynamic raw);
@@ -158,6 +168,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   SecurePackageDto dco_decode_secure_package_dto(dynamic raw);
 
   @protected
+  SignatureMetadataDto dco_decode_signature_metadata_dto(dynamic raw);
+
+  @protected
   SlhDsaKeyPairDto dco_decode_slh_dsa_key_pair_dto(dynamic raw);
 
   @protected
@@ -182,6 +195,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TargetNativeAead dco_decode_target_native_aead(dynamic raw);
 
   @protected
+  TargetSignatureRandomness dco_decode_target_signature_randomness(dynamic raw);
+
+  @protected
   TargetSlhDsaAlgorithm dco_decode_target_slh_dsa_algorithm(dynamic raw);
 
   @protected
@@ -201,38 +217,45 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   NativeEncapsulationDto
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   NativeKey
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    SseDeserializer deserializer,
+  );
 
   @protected
   NativeEncapsulationDto
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   NativeEncapsulationDto
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   NativeKey
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    SseDeserializer deserializer,
+  );
 
   @protected
   NativeEncapsulationDto
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   NativeKey
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    SseDeserializer deserializer,
+  );
 
   @protected
   String sse_decode_String(SseDeserializer deserializer);
@@ -242,19 +265,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BenchmarkSuiteResult sse_decode_benchmark_suite_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
   EncryptThenSignPackageDto
-      sse_decode_box_autoadd_encrypt_then_sign_package_dto(
-          SseDeserializer deserializer);
+  sse_decode_box_autoadd_encrypt_then_sign_package_dto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   SecurePackageDto sse_decode_box_autoadd_secure_package_dto(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
@@ -267,14 +293,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EncryptThenSignPackageDto sse_decode_encrypt_then_sign_package_dto(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   double sse_decode_f_64(SseDeserializer deserializer);
 
   @protected
   HybridEncapsulationDto sse_decode_hybrid_encapsulation_dto(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   HybridKeyPairDto sse_decode_hybrid_key_pair_dto(SseDeserializer deserializer);
@@ -290,15 +318,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<BenchmarkResult> sse_decode_list_benchmark_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<Uint8List> sse_decode_list_list_prim_u_8_strict(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<NativeKeyUsage> sse_decode_list_native_key_usage(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
@@ -311,7 +342,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   NativeKeyAlgorithm sse_decode_native_key_algorithm(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   NativeKeyUsage sse_decode_native_key_usage(SseDeserializer deserializer);
@@ -321,44 +353,62 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<NativeKeyUsage>? sse_decode_opt_list_native_key_usage(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   SecurePackageDto sse_decode_secure_package_dto(SseDeserializer deserializer);
 
   @protected
+  SignatureMetadataDto sse_decode_signature_metadata_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   SlhDsaKeyPairDto sse_decode_slh_dsa_key_pair_dto(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   TargetAeadAlgorithm sse_decode_target_aead_algorithm(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   TargetDsaAlgorithm sse_decode_target_dsa_algorithm(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   TargetHashAlgorithm sse_decode_target_hash_algorithm(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   TargetHkdfHash sse_decode_target_hkdf_hash(SseDeserializer deserializer);
 
   @protected
   TargetHybridKemAlgorithm sse_decode_target_hybrid_kem_algorithm(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   TargetKemAlgorithm sse_decode_target_kem_algorithm(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   TargetNativeAead sse_decode_target_native_aead(SseDeserializer deserializer);
 
   @protected
+  TargetSignatureRandomness sse_decode_target_signature_randomness(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   TargetSlhDsaAlgorithm sse_decode_target_slh_dsa_algorithm(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   int sse_decode_u_32(SseDeserializer deserializer);
@@ -377,86 +427,118 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          NativeEncapsulationDto self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    NativeEncapsulationDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          NativeKey self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    NativeKey self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          NativeEncapsulationDto self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    NativeEncapsulationDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          NativeEncapsulationDto self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    NativeEncapsulationDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          NativeKey self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    NativeKey self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          NativeEncapsulationDto self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    NativeEncapsulationDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          NativeKey self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    NativeKey self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
   void sse_encode_benchmark_result(
-      BenchmarkResult self, SseSerializer serializer);
+    BenchmarkResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_benchmark_suite_result(
-      BenchmarkSuiteResult self, SseSerializer serializer);
+    BenchmarkSuiteResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_encrypt_then_sign_package_dto(
-      EncryptThenSignPackageDto self, SseSerializer serializer);
+    EncryptThenSignPackageDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_secure_package_dto(
-      SecurePackageDto self, SseSerializer serializer);
+    SecurePackageDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_dsa_key_pair_dto(
-      DsaKeyPairDto self, SseSerializer serializer);
+    DsaKeyPairDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_encapsulation_dto(
-      EncapsulationDto self, SseSerializer serializer);
+    EncapsulationDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_encrypt_then_sign_package_dto(
-      EncryptThenSignPackageDto self, SseSerializer serializer);
+    EncryptThenSignPackageDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_f_64(double self, SseSerializer serializer);
 
   @protected
   void sse_encode_hybrid_encapsulation_dto(
-      HybridEncapsulationDto self, SseSerializer serializer);
+    HybridEncapsulationDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_hybrid_key_pair_dto(
-      HybridKeyPairDto self, SseSerializer serializer);
+    HybridKeyPairDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_i_32(int self, SseSerializer serializer);
@@ -469,81 +551,129 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_benchmark_result(
-      List<BenchmarkResult> self, SseSerializer serializer);
+    List<BenchmarkResult> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_list_prim_u_8_strict(
-      List<Uint8List> self, SseSerializer serializer);
+    List<Uint8List> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_native_key_usage(
-      List<NativeKeyUsage> self, SseSerializer serializer);
+    List<NativeKeyUsage> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_strict(
-      Uint8List self, SseSerializer serializer);
+    Uint8List self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_native_export_dto(
-      NativeExportDto self, SseSerializer serializer);
+    NativeExportDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_native_key_algorithm(
-      NativeKeyAlgorithm self, SseSerializer serializer);
+    NativeKeyAlgorithm self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_native_key_usage(
-      NativeKeyUsage self, SseSerializer serializer);
+    NativeKeyUsage self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_list_native_key_usage(
-      List<NativeKeyUsage>? self, SseSerializer serializer);
+    List<NativeKeyUsage>? self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_secure_package_dto(
-      SecurePackageDto self, SseSerializer serializer);
+    SecurePackageDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_signature_metadata_dto(
+    SignatureMetadataDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_slh_dsa_key_pair_dto(
-      SlhDsaKeyPairDto self, SseSerializer serializer);
+    SlhDsaKeyPairDto self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_aead_algorithm(
-      TargetAeadAlgorithm self, SseSerializer serializer);
+    TargetAeadAlgorithm self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_dsa_algorithm(
-      TargetDsaAlgorithm self, SseSerializer serializer);
+    TargetDsaAlgorithm self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_hash_algorithm(
-      TargetHashAlgorithm self, SseSerializer serializer);
+    TargetHashAlgorithm self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_hkdf_hash(
-      TargetHkdfHash self, SseSerializer serializer);
+    TargetHkdfHash self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_hybrid_kem_algorithm(
-      TargetHybridKemAlgorithm self, SseSerializer serializer);
+    TargetHybridKemAlgorithm self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_kem_algorithm(
-      TargetKemAlgorithm self, SseSerializer serializer);
+    TargetKemAlgorithm self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_native_aead(
-      TargetNativeAead self, SseSerializer serializer);
+    TargetNativeAead self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_target_signature_randomness(
+    TargetSignatureRandomness self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_slh_dsa_algorithm(
-      TargetSlhDsaAlgorithm self, SseSerializer serializer);
+    TargetSlhDsaAlgorithm self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_u_32(int self, SseSerializer serializer);
@@ -566,29 +696,37 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 class RustLibWire implements BaseWire {
   RustLibWire.fromExternalLibrary(ExternalLibrary lib);
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+        ptr,
+      );
 }
 
 @JS('wasm_bindgen')
@@ -598,18 +736,22 @@ external RustLibWasmModule get wasmModule;
 @anonymous
 extension type RustLibWasmModule._(JSObject _) implements JSObject {
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    int ptr,
+  );
 }

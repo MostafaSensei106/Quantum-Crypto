@@ -36,3 +36,7 @@ export 'src/core/models/benchmark_result.dart';
 export 'src/crypto.dart';
 
 export 'src/native/native_keys.dart';
+
+export 'src/core/interfaces/signature_service.dart';
+export 'src/core/models/signature_options.dart';
+export 'src/core/models/signature_metadata.dart';

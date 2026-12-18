@@ -11,17 +11,7 @@ import '../../rust/api/dsa_api.dart' as dsa_rust_api;
 import '../../rust/api/hybrid_kem_api.dart' as hybrid_rust_api;
 import '../../rust/api/aead_api.dart' as aead_rust_api;
 
-/// Internal implementation of `SecureMessagingServiceImpl`.
-///
-/// **Warning**: Do not use this class directly. Always interact with
-/// the cryptographic functions via the [QuantumCrypto] facade to ensure
-/// correct initialization and memory safety.
-///
-/// Example:
-/// ```dart
-/// // Correct usage:
-/// final result = await QuantumCrypto.kem.generateKeyPair(KemAlgorithm.mlKem768);
-/// ```
+/// Adapter for versioned message-protection operations.
 final class SecureMessagingServiceImpl implements SecureMessagingService {
   /// Creates an internal instance of [SecureMessagingServiceImpl].
   const SecureMessagingServiceImpl();

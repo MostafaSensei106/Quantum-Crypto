@@ -19,16 +19,19 @@ Future<String> bytesToBase64({required List<int> data}) =>
     RustLib.instance.api.crateApiKeySerializationApiBytesToBase64(data: data);
 
 /// Decode standard Base64 into bytes.
-Future<Uint8List> base64ToBytes({required String encoded}) =>
-    RustLib.instance.api
-        .crateApiKeySerializationApiBase64ToBytes(encoded: encoded);
+Future<Uint8List> base64ToBytes({required String encoded}) => RustLib
+    .instance
+    .api
+    .crateApiKeySerializationApiBase64ToBytes(encoded: encoded);
 
 /// Encode bytes as URL-safe Base64 (padded).
-Future<String> bytesToBase64UrlSafe({required List<int> data}) =>
-    RustLib.instance.api
-        .crateApiKeySerializationApiBytesToBase64UrlSafe(data: data);
+Future<String> bytesToBase64UrlSafe({required List<int> data}) => RustLib
+    .instance
+    .api
+    .crateApiKeySerializationApiBytesToBase64UrlSafe(data: data);
 
 /// Decode URL-safe Base64 into bytes.
-Future<Uint8List> base64UrlSafeToBytes({required String encoded}) =>
-    RustLib.instance.api
-        .crateApiKeySerializationApiBase64UrlSafeToBytes(encoded: encoded);
+Future<Uint8List> base64UrlSafeToBytes({required String encoded}) => RustLib
+    .instance
+    .api
+    .crateApiKeySerializationApiBase64UrlSafeToBytes(encoded: encoded);

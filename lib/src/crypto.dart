@@ -1,4 +1,3 @@
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:quantum_crypto/src/core/interfaces/aead_service.dart';
 import 'package:quantum_crypto/src/core/interfaces/benchmark_service.dart';
 import 'package:quantum_crypto/src/core/interfaces/dsa_service.dart';
@@ -40,12 +39,11 @@ import 'native/native_keys.dart';
 /// - Secure Messaging (Sign-then-Encrypt)
 abstract final class QuantumCrypto {
   const QuantumCrypto._();
-  static bool _isInitialized = false;
+  static Future<void>? _initialization;
 
   /// Initializes the underlying Rust FFI bridge and cryptographic context.
   ///
-  /// **WARNING**: This must be called before performing any cryptographic operations.
-  /// Failure to do so may result in native bridge errors.
+  /// Call once before using the cryptographic services.
   ///
   /// Example:
   /// ```dart
@@ -54,24 +52,25 @@ abstract final class QuantumCrypto {
   ///   runApp(MyApp());
   /// }
   /// ```
-  /// On web, the WASM artifacts are pre-loaded from the Flutter asset path
-  /// (`assets/packages/quantum_crypto/web/pkg/`) so that `flutter build web`
-  /// automatically bundles them  no manual copy step needed.
-  ///
-  static Future<void> init() async {
-    if (_isInitialized) return;
-    if (const bool.fromEnvironment('dart.library.html')) {
-      final lib = await loadExternalLibrary(
-        const ExternalLibraryLoaderConfig(
-          stem: 'quantum_crypto',
-          ioDirectory: 'rust/target/release/',
-          webPrefix: 'assets/packages/quantum_crypto/web/pkg/',
+  static Future<void> init() {
+    if (const bool.fromEnvironment('dart.library.js_interop') ||
+        const bool.fromEnvironment('dart.library.html')) {
+      return Future.error(
+        UnsupportedError(
+          'Quantum-Crypto 0.1.0 supports native Flutter platforms.',
         ),
       );
-      return RustLib.init(externalLibrary: lib);
     }
-    await RustLib.init();
-    _isInitialized = true;
+    return _initialization ??= _initialize();
+  }
+
+  static Future<void> _initialize() async {
+    try {
+      await RustLib.init();
+    } catch (_) {
+      _initialization = null;
+      rethrow;
+    }
   }
 
   /// Native-owned secret keys with explicit disposal and export policy.

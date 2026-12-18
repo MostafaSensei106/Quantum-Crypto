@@ -1,50 +1,79 @@
-# Threat model and security limits  0.0.3 Dev Preview
+# Threat model and operational contract  0.1.0
 
-The library protects bytes using upstream cryptographic implementations and
-project composition code. Attackers may modify, reorder, truncate, append or
-replay ciphertext and metadata, supply malformed encodings, or choose invalid
-public keys. The application is responsible for limiting ingress before FFI,
-authenticating public keys, restricting request rates, and selecting contexts.
+## Trust boundaries
 
-Expected protections tested here include AEAD/AAD integrity, full STREAM-v2
-integrity including empty input and finalization, context binding in v2 message
-protection, rejection of non-contributory X25519 keys, and native export/usage
-and disposal policies. Randomness depends on the operating-system CSPRNG.
+Inputs may contain malformed encodings, public keys, ciphertext, signatures or
+metadata. Attackers may modify, truncate, reorder, append or replay packages.
+Dart owns application inputs; FFI transfers owned buffers to Rust. Rust enforces
+algorithm sizes, operation limits, key usage/export policies and disposal state.
+Applications bound ingress before FFI, authenticate public keys and implement
+identity, replay/session policies and request-rate limits.
 
-Hybrid composition and messaging have not received independent specialist
-review. Tests do not prove protocol security, algorithm conformance, constant-time
-execution of the complete library, or absence of vulnerabilities. This is not a
-FIPS-validated cryptographic module. SPHINCS+ backend equivalence to final FIPS
-205 SLH-DSA is unverified; API names alone do not establish that equivalence.
+## Cryptographic behavior
 
-Excluded guarantees: forward secrecy with static recipients, identity verification,
-replay prevention, sessions, post-compromise recovery, hardware-backed key storage,
-protection from a compromised process/OS, side-channel immunity of all dependencies,
-or protection against all future cryptanalysis. A quantum attacker capable of
-breaking X25519 eliminates its classical contribution. Master-seed compromise
-exposes all deterministically derived keys; HKDF cannot strengthen a low-entropy
-password into a high-entropy master secret.
+AEAD authenticates ciphertext and application AAD. STREAM-v2 authenticates its
+header, ordering, empty input and finalization before returning plaintext.
+Hybrid-v2 rejects non-contributory X25519 inputs, binds both recipient keys and
+KEM outputs, and derives a 32-byte shared secret with HKDF-SHA256. Raw ML-KEM
+uses implicit rejection; applications confirm derived keys with authenticated
+operations. Message-v3 binds algorithms, keys, KEM outputs, composition and AAD.
 
-Native handles keep generated private bytes out of Dart and zeroize the buffers
-owned by this project on close/drop. Upstream pqcrypto/C temporary keys and shared
-secrets are not comprehensively erased by this change. Neither upstream HKDF
-internal state nor stack/register spills, allocator copies, operating-system
-paging, crash dumps or Dart import/export/legacy buffers have a universal erasure
-guarantee. Read-only Dart snapshots prevent accidental mutation, not memory reads
-or secure disposal. Retain secrets only as long as needed.
+Signatures use final FIPS 204/205 encodings, detached signatures, explicit
+contexts of at most 255 bytes, and randomized signing by default. Deterministic
+signing uses each standard's deterministic mode. Prehash APIs authenticate the
+selected digest identifier and require the complete fixed-length digest; they
+are distinct from ordinary signing of digest bytes. Choose digest collision
+strength appropriate to the parameter set.
 
-Bounds are checked by core operations: 64 MiB application plaintext, 1 MiB
-application AAD, 1 MiB maximum chunk and 66 MiB maximum encoded stream. Core AEAD
-allows up to 66 MiB plaintext internally to accommodate signed-message framing;
-the public raw/native encryption APIs enforce 64 MiB. There are transient copies
-and simultaneous buffers. FFI can allocate before validation; concurrent calls
-can exceed aggregate memory even when each call fits. Native failures return
-errors where handled; unwind improves bridge panic handling but cannot recover
-from OOM aborts, process signals or upstream native crashes.
+Random key generation, randomized signatures, encapsulation and AEAD nonces use
+OS randomness; reported RNG failures propagate as errors. Canonical seed-based
+key generation reproduces exact algorithm keys. Native child derivation binds
+algorithm name, application context and index in a separately versioned HKDF
+domain. A seed compromise exposes every key derived from that seed. Seed inputs
+must have cryptographic entropy; HKDF is not a password-hardening function.
 
-No persistent usage counter is implemented. For 96-bit random-nonce AEAD, this
-project recommends at most 2^16 encryptions per key across all users/copies as a
-conservative collision-risk policy (roughly 2^-65 nonce-collision probability).
-This is not a complete per-cipher forgery/data-volume analysis. Rotate earlier
-where required; prefer XChaCha20-Poly1305 for random-nonce applications. Failed
-authentication attempts and message sizes also affect practical security budgets.
+Static recipient keys do not provide forward secrecy after their compromise.
+The library does not implement ratchets, post-compromise recovery or identity
+infrastructure. Hybrid/message composition details are published in the
+[protocol specification](protocols-v2.md); review evidence and certification
+status are in the [verification record](security-verification.md).
+
+## Native key lifecycle and memory
+
+Generated native private keys stay in Rust unless explicitly created/imported
+as exportable and then exported. A non-exportable parent cannot derive an
+exportable child. Child keys have independent lifetimes. Usage restrictions
+cover ordinary signatures, prehash signatures, decapsulation, derivation and
+AEAD. Import checks key decoding, a signing self-check and supplied public-key binding; signing
+public keys can also be recovered from the private key.
+
+Handles share synchronized secret storage: disposal waits for active operations,
+clears project-owned secret buffers and invalidates aliases. Explicit disposal
+is the primary lifecycle control; bridge finalization is a backup. Native handles
+are process-local rather than persistent or hardware-backed keys.
+
+Backend secret types and owned temporary seed/secret arrays use zeroization.
+This does not erase Dart import/export copies, all intermediate cryptographic
+state, compiler spills, allocator history, swap or crash dumps. Read-only Dart
+snapshots protect against mutation, not memory inspection. A compromised process
+or OS is outside this boundary. Dependency timing properties require suitable
+compiler/target configurations; release Rust builds are used for measurements.
+
+## Resource and nonce budgets
+
+Public operations bound plaintext/hash/decoded encoding inputs to 64 MiB,
+application AAD to 1 MiB, signature context to 255 bytes, stream chunks to 1 MiB,
+and encoded streams to 66 MiB. Hex and Base64 text have corresponding encoding
+bounds. Internal AEAD permits 66 MiB plaintext for signed-message framing.
+Seed and key APIs additionally enforce exact per-algorithm lengths.
+
+FFI may allocate an input before Rust validation. Parallel calls multiply memory
+usage and can require several simultaneous buffers. Allocation errors are
+reported where recoverable; OOM aborts, signals and native crashes terminate the
+process. Applications set concurrency and workload budgets for their environment.
+
+There is no persistent AEAD key-usage counter. For 96-bit random nonces, use at
+most 2^16 encryptions per key across its copies as a conservative collision
+budget (approximately 2^-65 collision probability). Message volumes and failed
+verification attempts also affect authentication budgets. XChaCha20-Poly1305
+provides a larger random-nonce space; rotate keys according to application policy.

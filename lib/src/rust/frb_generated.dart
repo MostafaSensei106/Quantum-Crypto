@@ -14,6 +14,7 @@ import 'api/key_serialization_api.dart';
 import 'api/native_keys_api.dart';
 import 'api/secure_messaging_api.dart';
 import 'api/seed_keygen_api.dart';
+import 'api/signature_api.dart';
 import 'api/slh_dsa_api.dart';
 import 'api/streaming_api.dart';
 import 'dart:async';
@@ -47,12 +48,8 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   /// Initialize flutter_rust_bridge in mock mode.
   /// No libraries for FFI are loaded.
-  static void initMock({
-    required RustLibApi api,
-  }) {
-    instance.initMockImpl(
-      api: api,
-    );
+  static void initMock({required RustLibApi api}) {
+    instance.initMockImpl(api: api);
   }
 
   /// Dispose flutter_rust_bridge
@@ -80,363 +77,572 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1533400303;
+  int get rustContentHash => -1987572428;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-    stem: 'quantum_crypto',
-    ioDirectory: 'rust/target/release/',
-    webPrefix: 'pkg/',
-    wasmBindgenName: 'wasm_bindgen',
-  );
+        stem: 'quantum_crypto',
+        ioDirectory: 'rust/target/release/',
+        webPrefix: 'pkg/',
+        wasmBindgenName: 'wasm_bindgen',
+      );
 }
 
 abstract class RustLibApi extends BaseApi {
   Uint8List
-      crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertext(
-          {required NativeEncapsulationDto that});
+  crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertext({
+    required NativeEncapsulationDto that,
+  });
 
   NativeKey
-      crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecret(
-          {required NativeEncapsulationDto that});
+  crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecret({
+    required NativeEncapsulationDto that,
+  });
 
   Uint8List
-      crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPk(
-          {required NativeEncapsulationDto that});
+  crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPk({
+    required NativeEncapsulationDto that,
+  });
 
-  void crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertext(
-      {required NativeEncapsulationDto that, required Uint8List ciphertext});
+  void crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertext({
+    required NativeEncapsulationDto that,
+    required Uint8List ciphertext,
+  });
 
-  void crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecret(
-      {required NativeEncapsulationDto that, required NativeKey sharedSecret});
+  void crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecret({
+    required NativeEncapsulationDto that,
+    required NativeKey sharedSecret,
+  });
 
   void
-      crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPk(
-          {required NativeEncapsulationDto that,
-          required Uint8List x25519EphemeralPk});
+  crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPk({
+    required NativeEncapsulationDto that,
+    required Uint8List x25519EphemeralPk,
+  });
 
   Future<void> crateApiNativeKeysApiNativeKeyClose({required NativeKey that});
 
-  Future<NativeKey> crateApiNativeKeysApiNativeKeyDecapsulate(
-      {required NativeKey that,
-      required List<int> ciphertext,
-      required List<int> x25519EphemeralPk});
+  Future<NativeKey> crateApiNativeKeysApiNativeKeyDecapsulate({
+    required NativeKey that,
+    required List<int> ciphertext,
+    required List<int> x25519EphemeralPk,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyDecrypt(
-      {required NativeKey that,
-      required List<int> ciphertext,
-      required List<int> associatedData});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyDecrypt({
+    required NativeKey that,
+    required List<int> ciphertext,
+    required List<int> associatedData,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyDecryptAndVerify(
-      {required NativeKey that,
-      required SecurePackageDto package,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyDecryptAndVerify({
+    required NativeKey that,
+    required SecurePackageDto package,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  });
 
-  Future<NativeKey> crateApiNativeKeysApiNativeKeyDeriveAead(
-      {required NativeKey that,
-      required TargetNativeAead algorithm,
-      required List<int> context,
-      required int keyIndex,
-      required bool exportable});
+  Future<NativeKey> crateApiNativeKeysApiNativeKeyDeriveAead({
+    required NativeKey that,
+    required TargetNativeAead algorithm,
+    required List<int> context,
+    required int keyIndex,
+    required bool exportable,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyEncrypt(
-      {required NativeKey that,
-      required List<int> plaintext,
-      required List<int> associatedData});
+  Future<NativeKey> crateApiNativeKeysApiNativeKeyDeriveKeyPair({
+    required NativeKey that,
+    required NativeKeyAlgorithm algorithm,
+    required List<int> context,
+    required int keyIndex,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  });
+
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyEncrypt({
+    required NativeKey that,
+    required List<int> plaintext,
+    required List<int> associatedData,
+  });
 
   Future<EncryptThenSignPackageDto>
-      crateApiNativeKeysApiNativeKeyEncryptAndSign(
-          {required NativeKey that,
-          required List<int> message,
-          required TargetHybridKemAlgorithm recipientAlgorithm,
-          required List<int> recipientMlkemPublicKey,
-          required List<int> recipientX25519PublicKey,
-          required TargetAeadAlgorithm aeadAlgorithm,
-          required List<int> associatedData});
+  crateApiNativeKeysApiNativeKeyEncryptAndSign({
+    required NativeKey that,
+    required List<int> message,
+    required TargetHybridKemAlgorithm recipientAlgorithm,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> associatedData,
+  });
 
-  Future<NativeExportDto> crateApiNativeKeysApiNativeKeyExportSecret(
-      {required NativeKey that});
+  Future<NativeExportDto> crateApiNativeKeysApiNativeKeyExportSecret({
+    required NativeKey that,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyPublicKey(
-      {required NativeKey that});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyPublicKey({
+    required NativeKey that,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeySecondaryPublicKey(
-      {required NativeKey that});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeySecondaryPublicKey({
+    required NativeKey that,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeySign(
-      {required NativeKey that, required List<int> message});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeySign({
+    required NativeKey that,
+    required List<int> message,
+  });
 
-  Future<SecurePackageDto> crateApiNativeKeysApiNativeKeySignAndEncrypt(
-      {required NativeKey that,
-      required List<int> message,
-      required TargetHybridKemAlgorithm recipientAlgorithm,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> associatedData});
+  Future<SecurePackageDto> crateApiNativeKeysApiNativeKeySignAndEncrypt({
+    required NativeKey that,
+    required List<int> message,
+    required TargetHybridKemAlgorithm recipientAlgorithm,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> associatedData,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyStreamDecrypt(
-      {required NativeKey that, required List<int> ciphertext});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeySignPrehashed({
+    required NativeKey that,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyStreamEncrypt(
-      {required NativeKey that, required List<int> plaintext, int? chunkSize});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeySignWithOptions({
+    required NativeKey that,
+    required List<int> message,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  });
 
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyVerifyAndDecrypt(
-      {required NativeKey that,
-      required EncryptThenSignPackageDto package,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyStreamDecrypt({
+    required NativeKey that,
+    required List<int> ciphertext,
+  });
 
-  Future<Uint8List> crateApiAeadApiAeadDecrypt(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> ciphertextWithNonce});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyStreamEncrypt({
+    required NativeKey that,
+    required List<int> plaintext,
+    int? chunkSize,
+  });
 
-  Future<Uint8List> crateApiAeadApiAeadDecryptWithAad(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> ciphertextWithNonce,
-      required List<int> associatedData});
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyVerifyAndDecrypt({
+    required NativeKey that,
+    required EncryptThenSignPackageDto package,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  });
 
-  Future<Uint8List> crateApiAeadApiAeadEncrypt(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> plaintext});
+  Future<Uint8List> crateApiAeadApiAeadDecrypt({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> ciphertextWithNonce,
+  });
 
-  Future<Uint8List> crateApiAeadApiAeadEncryptWithAad(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> plaintext,
-      required List<int> associatedData});
+  Future<Uint8List> crateApiAeadApiAeadDecryptWithAad({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> ciphertextWithNonce,
+    required List<int> associatedData,
+  });
 
-  Future<Uint8List> crateApiKeySerializationApiBase64ToBytes(
-      {required String encoded});
+  Future<Uint8List> crateApiAeadApiAeadEncrypt({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> plaintext,
+  });
 
-  Future<Uint8List> crateApiKeySerializationApiBase64UrlSafeToBytes(
-      {required String encoded});
+  Future<Uint8List> crateApiAeadApiAeadEncryptWithAad({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> plaintext,
+    required List<int> associatedData,
+  });
 
-  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkDsaByName(
-      {required String algorithmName, required int iterations});
+  Future<Uint8List> crateApiKeySerializationApiBase64ToBytes({
+    required String encoded,
+  });
 
-  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkKemByName(
-      {required String algorithmName, required int iterations});
+  Future<Uint8List> crateApiKeySerializationApiBase64UrlSafeToBytes({
+    required String encoded,
+  });
 
-  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkSlhDsaByName(
-      {required String algorithmName, required int iterations});
+  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkDsaByName({
+    required String algorithmName,
+    required int iterations,
+  });
 
-  Future<String> crateApiKeySerializationApiBytesToBase64(
-      {required List<int> data});
+  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkKemByName({
+    required String algorithmName,
+    required int iterations,
+  });
 
-  Future<String> crateApiKeySerializationApiBytesToBase64UrlSafe(
-      {required List<int> data});
+  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkSlhDsaByName({
+    required String algorithmName,
+    required int iterations,
+  });
 
-  Future<String> crateApiKeySerializationApiBytesToHex(
-      {required List<int> data});
+  Future<String> crateApiKeySerializationApiBytesToBase64({
+    required List<int> data,
+  });
 
-  Future<Uint8List> crateApiSecureMessagingApiDecryptThenVerify(
-      {required int version,
-      required List<int> packageMlkemCiphertext,
-      required List<int> packageX25519EphemeralPk,
-      required List<int> packageEncryptedPayload,
-      required TargetDsaAlgorithm dsaAlgorithm,
-      required TargetHybridKemAlgorithm kemAlgorithm,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> recipientMlkemSecretKey,
-      required List<int> recipientX25519SecretKey,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData});
+  Future<String> crateApiKeySerializationApiBytesToBase64UrlSafe({
+    required List<int> data,
+  });
 
-  Future<Uint8List> crateApiSeedKeygenApiDeriveAeadKeyFromSeed(
-      {required List<int> seed, required int keyIndex});
+  Future<String> crateApiKeySerializationApiBytesToHex({
+    required List<int> data,
+  });
 
-  Future<Uint8List> crateApiSeedKeygenApiDeriveKeyFromSeed(
-      {required List<int> seed,
-      required String purpose,
-      required int keyIndex,
-      required int outputLen});
+  Future<Uint8List> crateApiSecureMessagingApiDecryptThenVerify({
+    required int version,
+    required List<int> packageMlkemCiphertext,
+    required List<int> packageX25519EphemeralPk,
+    required List<int> packageEncryptedPayload,
+    required TargetDsaAlgorithm dsaAlgorithm,
+    required TargetHybridKemAlgorithm kemAlgorithm,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> recipientMlkemSecretKey,
+    required List<int> recipientX25519SecretKey,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  });
 
-  Future<Uint8List> crateApiSeedKeygenApiDeriveX25519FromSeed(
-      {required List<int> seed, required int keyIndex});
+  Future<Uint8List> crateApiSeedKeygenApiDeriveAeadKeyFromSeed({
+    required List<int> seed,
+    required int keyIndex,
+  });
 
-  Future<Uint8List> crateApiDsaApiDsaSign(
-      {required TargetDsaAlgorithm algorithm,
-      required List<int> message,
-      required List<int> secretKey});
+  Future<Uint8List> crateApiSeedKeygenApiDeriveKeyFromSeed({
+    required List<int> seed,
+    required String purpose,
+    required int keyIndex,
+    required int outputLen,
+  });
 
-  Future<bool> crateApiDsaApiDsaVerify(
-      {required TargetDsaAlgorithm algorithm,
-      required List<int> message,
-      required List<int> signature,
-      required List<int> publicKey});
+  Future<Uint8List> crateApiSeedKeygenApiDeriveX25519FromSeed({
+    required List<int> seed,
+    required int keyIndex,
+  });
 
-  Future<EncryptThenSignPackageDto> crateApiSecureMessagingApiEncryptThenSign(
-      {required TargetDsaAlgorithm dsaAlgorithm,
-      required TargetHybridKemAlgorithm kemAlgorithm,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> message,
-      required List<int> senderDsaSecretKey,
-      required List<int> senderDsaPublicKey,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required List<int> associatedData});
+  Future<DsaKeyPairDto> crateApiDsaApiDsaKeypairFromSeed({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> seed,
+  });
 
-  Future<DsaKeyPairDto> crateApiDsaApiGenerateDsaKeypair(
-      {required TargetDsaAlgorithm algorithm});
+  Future<SignatureMetadataDto> crateApiDsaApiDsaMetadata({
+    required TargetDsaAlgorithm algorithm,
+  });
 
-  Future<HybridKeyPairDto> crateApiHybridKemApiGenerateHybridKemKeypair(
-      {required TargetHybridKemAlgorithm algorithm});
+  Future<Uint8List> crateApiDsaApiDsaPublicKey({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> secretKey,
+  });
 
-  Future<KeyPairDto> crateApiKemApiGenerateKemKeypair(
-      {required TargetKemAlgorithm algorithm});
+  Future<Uint8List> crateApiDsaApiDsaSign({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> secretKey,
+  });
+
+  Future<Uint8List> crateApiDsaApiDsaSignPrehashed({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> secretKey,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  });
+
+  Future<Uint8List> crateApiDsaApiDsaSignWithOptions({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> secretKey,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  });
+
+  Future<bool> crateApiDsaApiDsaVerify({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> signature,
+    required List<int> publicKey,
+  });
+
+  Future<bool> crateApiDsaApiDsaVerifyPrehashed({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> signature,
+    required List<int> publicKey,
+    required List<int> context,
+  });
+
+  Future<bool> crateApiDsaApiDsaVerifyWithContext({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> signature,
+    required List<int> publicKey,
+    required List<int> context,
+  });
+
+  Future<EncryptThenSignPackageDto> crateApiSecureMessagingApiEncryptThenSign({
+    required TargetDsaAlgorithm dsaAlgorithm,
+    required TargetHybridKemAlgorithm kemAlgorithm,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> message,
+    required List<int> senderDsaSecretKey,
+    required List<int> senderDsaPublicKey,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required List<int> associatedData,
+  });
+
+  Future<DsaKeyPairDto> crateApiDsaApiGenerateDsaKeypair({
+    required TargetDsaAlgorithm algorithm,
+  });
+
+  Future<HybridKeyPairDto> crateApiHybridKemApiGenerateHybridKemKeypair({
+    required TargetHybridKemAlgorithm algorithm,
+  });
+
+  Future<KeyPairDto> crateApiKemApiGenerateKemKeypair({
+    required TargetKemAlgorithm algorithm,
+  });
 
   Future<Uint8List> crateApiSeedKeygenApiGenerateMasterSeed();
 
-  Future<NativeKey> crateApiNativeKeysApiGenerateNativeKey(
-      {required NativeKeyAlgorithm algorithm,
-      required bool exportable,
-      List<NativeKeyUsage>? usage});
+  Future<NativeKey> crateApiNativeKeysApiGenerateNativeKey({
+    required NativeKeyAlgorithm algorithm,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  });
 
-  Future<SlhDsaKeyPairDto> crateApiSlhDsaApiGenerateSlhDsaKeypair(
-      {required TargetSlhDsaAlgorithm algorithm});
+  Future<SlhDsaKeyPairDto> crateApiSlhDsaApiGenerateSlhDsaKeypair({
+    required TargetSlhDsaAlgorithm algorithm,
+  });
 
-  Future<Uint8List> crateApiHashApiHashData(
-      {required TargetHashAlgorithm algorithm, required List<int> data});
+  Future<Uint8List> crateApiHashApiHashData({
+    required TargetHashAlgorithm algorithm,
+    required List<int> data,
+  });
 
-  Future<Uint8List> crateApiKeySerializationApiHexToBytes(
-      {required String hex});
+  Future<Uint8List> crateApiKeySerializationApiHexToBytes({
+    required String hex,
+  });
 
-  Future<Uint8List> crateApiKdfApiHkdfDerive(
-      {required List<int> sharedSecret,
-      required List<int> salt,
-      required List<int> info,
-      required int outputLen});
+  Future<Uint8List> crateApiKdfApiHkdfDerive({
+    required List<int> sharedSecret,
+    required List<int> salt,
+    required List<int> info,
+    required int outputLen,
+  });
 
-  Future<List<Uint8List>> crateApiKdfApiHkdfDeriveMulti(
-      {required List<int> sharedSecret,
-      required List<int> salt,
-      required List<String> infoStrings,
-      required int keyLength});
+  Future<List<Uint8List>> crateApiKdfApiHkdfDeriveMulti({
+    required List<int> sharedSecret,
+    required List<int> salt,
+    required List<String> infoStrings,
+    required int keyLength,
+  });
 
-  Future<List<Uint8List>> crateApiKdfApiHkdfDeriveMultiWithHash(
-      {required List<int> sharedSecret,
-      required List<int> salt,
-      required List<String> infoStrings,
-      required int keyLength,
-      required TargetHkdfHash hash});
+  Future<List<Uint8List>> crateApiKdfApiHkdfDeriveMultiWithHash({
+    required List<int> sharedSecret,
+    required List<int> salt,
+    required List<String> infoStrings,
+    required int keyLength,
+    required TargetHkdfHash hash,
+  });
 
-  Future<Uint8List> crateApiKdfApiHkdfDeriveWithHash(
-      {required List<int> sharedSecret,
-      required List<int> salt,
-      required List<int> info,
-      required int outputLen,
-      required TargetHkdfHash hash});
+  Future<Uint8List> crateApiKdfApiHkdfDeriveWithHash({
+    required List<int> sharedSecret,
+    required List<int> salt,
+    required List<int> info,
+    required int outputLen,
+    required TargetHkdfHash hash,
+  });
 
-  Future<Uint8List> crateApiHybridKemApiHybridKemDecapsulate(
-      {required TargetHybridKemAlgorithm algorithm,
-      required List<int> mlkemCiphertext,
-      required List<int> x25519EphemeralPk,
-      required List<int> mlkemSecretKey,
-      required List<int> x25519SecretKey,
-      required List<int> mlkemPublicKey,
-      required List<int> x25519PublicKey});
+  Future<Uint8List> crateApiHybridKemApiHybridKemDecapsulate({
+    required TargetHybridKemAlgorithm algorithm,
+    required List<int> mlkemCiphertext,
+    required List<int> x25519EphemeralPk,
+    required List<int> mlkemSecretKey,
+    required List<int> x25519SecretKey,
+    required List<int> mlkemPublicKey,
+    required List<int> x25519PublicKey,
+  });
 
-  Future<HybridEncapsulationDto> crateApiHybridKemApiHybridKemEncapsulate(
-      {required TargetHybridKemAlgorithm algorithm,
-      required List<int> mlkemPublicKey,
-      required List<int> x25519PublicKey});
+  Future<HybridEncapsulationDto> crateApiHybridKemApiHybridKemEncapsulate({
+    required TargetHybridKemAlgorithm algorithm,
+    required List<int> mlkemPublicKey,
+    required List<int> x25519PublicKey,
+  });
 
-  Future<NativeKey> crateApiNativeKeysApiImportNativeKey(
-      {required NativeKeyAlgorithm algorithm,
-      required List<int> secretKey,
-      required List<int> secondarySecretKey,
-      required List<int> publicKey,
-      required List<int> secondaryPublicKey,
-      required bool exportable,
-      List<NativeKeyUsage>? usage});
+  Future<NativeKey> crateApiNativeKeysApiImportNativeKey({
+    required NativeKeyAlgorithm algorithm,
+    required List<int> secretKey,
+    required List<int> secondarySecretKey,
+    required List<int> publicKey,
+    required List<int> secondaryPublicKey,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  });
 
-  Future<Uint8List> crateApiKemApiKemDecapsulate(
-      {required TargetKemAlgorithm algorithm,
-      required List<int> ciphertext,
-      required List<int> secretKey});
+  Future<Uint8List> crateApiKemApiKemDecapsulate({
+    required TargetKemAlgorithm algorithm,
+    required List<int> ciphertext,
+    required List<int> secretKey,
+  });
 
-  Future<EncapsulationDto> crateApiKemApiKemEncapsulate(
-      {required TargetKemAlgorithm algorithm, required List<int> publicKey});
+  Future<EncapsulationDto> crateApiKemApiKemEncapsulate({
+    required TargetKemAlgorithm algorithm,
+    required List<int> publicKey,
+  });
 
-  Future<NativeEncapsulationDto> crateApiNativeKeysApiNativeEncapsulate(
-      {required NativeKeyAlgorithm algorithm,
-      required List<int> publicKey,
-      required List<int> secondaryPublicKey,
-      required bool exportable});
+  Future<KeyPairDto> crateApiKemApiKemKeypairFromSeed({
+    required TargetKemAlgorithm algorithm,
+    required List<int> seed,
+  });
 
-  Future<BenchmarkSuiteResult> crateApiBenchmarkApiRunBenchmarkSuite(
-      {required int kemIterations,
-      required int dsaIterations,
-      required int aeadIterations});
+  Future<NativeEncapsulationDto> crateApiNativeKeysApiNativeEncapsulate({
+    required NativeKeyAlgorithm algorithm,
+    required List<int> publicKey,
+    required List<int> secondaryPublicKey,
+    required bool exportable,
+  });
 
-  Future<SecurePackageDto> crateApiSecureMessagingApiSignThenEncrypt(
-      {required TargetDsaAlgorithm dsaAlgorithm,
-      required TargetHybridKemAlgorithm kemAlgorithm,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> message,
-      required List<int> senderDsaSecretKey,
-      required List<int> senderDsaPublicKey,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required List<int> associatedData});
+  Future<NativeKey> crateApiNativeKeysApiNativeKeyFromSeed({
+    required NativeKeyAlgorithm algorithm,
+    required List<int> seed,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  });
 
-  Future<Uint8List> crateApiSlhDsaApiSlhDsaSign(
-      {required TargetSlhDsaAlgorithm algorithm,
-      required List<int> message,
-      required List<int> secretKey});
+  Future<BenchmarkSuiteResult> crateApiBenchmarkApiRunBenchmarkSuite({
+    required int kemIterations,
+    required int dsaIterations,
+    required int aeadIterations,
+  });
 
-  Future<bool> crateApiSlhDsaApiSlhDsaVerify(
-      {required TargetSlhDsaAlgorithm algorithm,
-      required List<int> message,
-      required List<int> signature,
-      required List<int> publicKey});
+  Future<SecurePackageDto> crateApiSecureMessagingApiSignThenEncrypt({
+    required TargetDsaAlgorithm dsaAlgorithm,
+    required TargetHybridKemAlgorithm kemAlgorithm,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> message,
+    required List<int> senderDsaSecretKey,
+    required List<int> senderDsaPublicKey,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required List<int> associatedData,
+  });
 
-  Future<Uint8List> crateApiStreamingApiStreamAeadDecrypt(
-      {required List<int> key, required List<int> encryptedData});
+  Future<SlhDsaKeyPairDto> crateApiSlhDsaApiSlhDsaKeypairFromSeed({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> seed,
+  });
 
-  Future<Uint8List> crateApiStreamingApiStreamAeadEncrypt(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> plaintext,
-      int? chunkSize});
+  Future<SignatureMetadataDto> crateApiSlhDsaApiSlhDsaMetadata({
+    required TargetSlhDsaAlgorithm algorithm,
+  });
 
-  Future<Uint8List> crateApiSecureMessagingApiVerifyThenDecrypt(
-      {required int version,
-      required List<int> packageMlkemCiphertext,
-      required List<int> packageX25519EphemeralPk,
-      required List<int> packageEncryptedPayload,
-      required List<int> packageSignature,
-      required TargetDsaAlgorithm dsaAlgorithm,
-      required TargetHybridKemAlgorithm kemAlgorithm,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> recipientMlkemSecretKey,
-      required List<int> recipientX25519SecretKey,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData});
+  Future<Uint8List> crateApiSlhDsaApiSlhDsaPublicKey({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> secretKey,
+  });
+
+  Future<Uint8List> crateApiSlhDsaApiSlhDsaSign({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> secretKey,
+  });
+
+  Future<Uint8List> crateApiSlhDsaApiSlhDsaSignPrehashed({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> secretKey,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  });
+
+  Future<Uint8List> crateApiSlhDsaApiSlhDsaSignWithOptions({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> secretKey,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  });
+
+  Future<bool> crateApiSlhDsaApiSlhDsaVerify({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> signature,
+    required List<int> publicKey,
+  });
+
+  Future<bool> crateApiSlhDsaApiSlhDsaVerifyPrehashed({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> signature,
+    required List<int> publicKey,
+    required List<int> context,
+  });
+
+  Future<bool> crateApiSlhDsaApiSlhDsaVerifyWithContext({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> signature,
+    required List<int> publicKey,
+    required List<int> context,
+  });
+
+  Future<Uint8List> crateApiStreamingApiStreamAeadDecrypt({
+    required List<int> key,
+    required List<int> encryptedData,
+  });
+
+  Future<Uint8List> crateApiStreamingApiStreamAeadEncrypt({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> plaintext,
+    int? chunkSize,
+  });
+
+  Future<Uint8List> crateApiSecureMessagingApiVerifyThenDecrypt({
+    required int version,
+    required List<int> packageMlkemCiphertext,
+    required List<int> packageX25519EphemeralPk,
+    required List<int> packageEncryptedPayload,
+    required List<int> packageSignature,
+    required TargetDsaAlgorithm dsaAlgorithm,
+    required TargetHybridKemAlgorithm kemAlgorithm,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> recipientMlkemSecretKey,
+    required List<int> recipientX25519SecretKey,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  });
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_NativeEncapsulationDto;
+  get rust_arc_increment_strong_count_NativeEncapsulationDto;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_NativeEncapsulationDto;
+  get rust_arc_decrement_strong_count_NativeEncapsulationDto;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_NativeEncapsulationDtoPtr;
+  get rust_arc_decrement_strong_count_NativeEncapsulationDtoPtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_NativeKey;
+  get rust_arc_increment_strong_count_NativeKey;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_NativeKey;
+  get rust_arc_decrement_strong_count_NativeKey;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_NativeKeyPtr;
 }
@@ -451,234 +657,282 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Uint8List
-      crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertext(
-          {required NativeEncapsulationDto that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: null,
+  crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertext({
+    required NativeEncapsulationDto that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertextConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertextConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertextConstMeta =>
-          const TaskConstMeta(
-            debugName: "NativeEncapsulationDto_auto_accessor_get_ciphertext",
-            argNames: ["that"],
-          );
-
-  @override
-  NativeKey
-      crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecret(
-          {required NativeEncapsulationDto that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
-        decodeErrorData: null,
-      ),
-      constMeta:
-          kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecretConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
-  }
-
-  TaskConstMeta
-      get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecretConstMeta =>
-          const TaskConstMeta(
-            debugName: "NativeEncapsulationDto_auto_accessor_get_shared_secret",
-            argNames: ["that"],
-          );
-
-  @override
-  Uint8List
-      crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPk(
-          {required NativeEncapsulationDto that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: null,
-      ),
-      constMeta:
-          kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPkConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
-  }
-
-  TaskConstMeta
-      get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPkConstMeta =>
-          const TaskConstMeta(
-            debugName:
-                "NativeEncapsulationDto_auto_accessor_get_x25519_ephemeral_pk",
-            argNames: ["that"],
-          );
-
-  @override
-  void crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertext(
-      {required NativeEncapsulationDto that, required Uint8List ciphertext}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-            that, serializer);
-        sse_encode_list_prim_u_8_strict(ciphertext, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
-      ),
-      constMeta:
-          kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertextConstMeta,
-      argValues: [that, ciphertext],
-      apiImpl: this,
-    ));
-  }
-
-  TaskConstMeta
-      get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertextConstMeta =>
-          const TaskConstMeta(
-            debugName: "NativeEncapsulationDto_auto_accessor_set_ciphertext",
-            argNames: ["that", "ciphertext"],
-          );
-
-  @override
-  void crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecret(
-      {required NativeEncapsulationDto that, required NativeKey sharedSecret}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-            that, serializer);
-        sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            sharedSecret, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
-      ),
-      constMeta:
-          kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecretConstMeta,
-      argValues: [that, sharedSecret],
-      apiImpl: this,
-    ));
-  }
-
-  TaskConstMeta
-      get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecretConstMeta =>
-          const TaskConstMeta(
-            debugName: "NativeEncapsulationDto_auto_accessor_set_shared_secret",
-            argNames: ["that", "sharedSecret"],
-          );
-
-  @override
-  void
-      crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPk(
-          {required NativeEncapsulationDto that,
-          required Uint8List x25519EphemeralPk}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-            that, serializer);
-        sse_encode_list_prim_u_8_strict(x25519EphemeralPk, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
-      ),
-      constMeta:
-          kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPkConstMeta,
-      argValues: [that, x25519EphemeralPk],
-      apiImpl: this,
-    ));
-  }
-
-  TaskConstMeta
-      get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPkConstMeta =>
-          const TaskConstMeta(
-            debugName:
-                "NativeEncapsulationDto_auto_accessor_set_x25519_ephemeral_pk",
-            argNames: ["that", "x25519EphemeralPk"],
-          );
-
-  @override
-  Future<void> crateApiNativeKeysApiNativeKeyClose({required NativeKey that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 7, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_String,
-      ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyCloseConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
-  }
-
-  TaskConstMeta get kCrateApiNativeKeysApiNativeKeyCloseConstMeta =>
+  get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertextConstMeta =>
       const TaskConstMeta(
-        debugName: "NativeKey_close",
+        debugName: "NativeEncapsulationDto_auto_accessor_get_ciphertext",
         argNames: ["that"],
       );
 
   @override
-  Future<NativeKey> crateApiNativeKeysApiNativeKeyDecapsulate(
-      {required NativeKey that,
-      required List<int> ciphertext,
-      required List<int> x25519EphemeralPk}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_list_prim_u_8_loose(ciphertext, serializer);
-        sse_encode_list_prim_u_8_loose(x25519EphemeralPk, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 8, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
-        decodeErrorData: sse_decode_String,
+  NativeKey
+  crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecret({
+    required NativeEncapsulationDto that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecretConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyDecapsulateConstMeta,
-      argValues: [that, ciphertext, x25519EphemeralPk],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta
+  get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecretConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeEncapsulationDto_auto_accessor_get_shared_secret",
+        argNames: ["that"],
+      );
+
+  @override
+  Uint8List
+  crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPk({
+    required NativeEncapsulationDto that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPkConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPkConstMeta =>
+      const TaskConstMeta(
+        debugName:
+            "NativeEncapsulationDto_auto_accessor_get_x25519_ephemeral_pk",
+        argNames: ["that"],
+      );
+
+  @override
+  void crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertext({
+    required NativeEncapsulationDto that,
+    required Uint8List ciphertext,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_strict(ciphertext, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertextConstMeta,
+        argValues: [that, ciphertext],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertextConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeEncapsulationDto_auto_accessor_set_ciphertext",
+        argNames: ["that", "ciphertext"],
+      );
+
+  @override
+  void crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecret({
+    required NativeEncapsulationDto that,
+    required NativeKey sharedSecret,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+            that,
+            serializer,
+          );
+          sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            sharedSecret,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecretConstMeta,
+        argValues: [that, sharedSecret],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecretConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeEncapsulationDto_auto_accessor_set_shared_secret",
+        argNames: ["that", "sharedSecret"],
+      );
+
+  @override
+  void
+  crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPk({
+    required NativeEncapsulationDto that,
+    required Uint8List x25519EphemeralPk,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_strict(x25519EphemeralPk, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPkConstMeta,
+        argValues: [that, x25519EphemeralPk],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPkConstMeta =>
+      const TaskConstMeta(
+        debugName:
+            "NativeEncapsulationDto_auto_accessor_set_x25519_ephemeral_pk",
+        argNames: ["that", "x25519EphemeralPk"],
+      );
+
+  @override
+  Future<void> crateApiNativeKeysApiNativeKeyClose({required NativeKey that}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 7,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyCloseConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiNativeKeysApiNativeKeyCloseConstMeta =>
+      const TaskConstMeta(debugName: "NativeKey_close", argNames: ["that"]);
+
+  @override
+  Future<NativeKey> crateApiNativeKeysApiNativeKeyDecapsulate({
+    required NativeKey that,
+    required List<int> ciphertext,
+    required List<int> x25519EphemeralPk,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(ciphertext, serializer);
+          sse_encode_list_prim_u_8_loose(x25519EphemeralPk, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyDecapsulateConstMeta,
+        argValues: [that, ciphertext, x25519EphemeralPk],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyDecapsulateConstMeta =>
@@ -688,28 +942,37 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyDecrypt(
-      {required NativeKey that,
-      required List<int> ciphertext,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_list_prim_u_8_loose(ciphertext, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 9, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyDecrypt({
+    required NativeKey that,
+    required List<int> ciphertext,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(ciphertext, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 9,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyDecryptConstMeta,
+        argValues: [that, ciphertext, associatedData],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyDecryptConstMeta,
-      argValues: [that, ciphertext, associatedData],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyDecryptConstMeta =>
@@ -719,30 +982,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyDecryptAndVerify(
-      {required NativeKey that,
-      required SecurePackageDto package,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_box_autoadd_secure_package_dto(package, serializer);
-        sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 10, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyDecryptAndVerify({
+    required NativeKey that,
+    required SecurePackageDto package,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_secure_package_dto(package, serializer);
+          sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 10,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyDecryptAndVerifyConstMeta,
+        argValues: [that, package, senderDsaPublicKey, associatedData],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyDecryptAndVerifyConstMeta,
-      argValues: [that, package, senderDsaPublicKey, associatedData],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyDecryptAndVerifyConstMeta =>
@@ -752,33 +1024,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<NativeKey> crateApiNativeKeysApiNativeKeyDeriveAead(
-      {required NativeKey that,
-      required TargetNativeAead algorithm,
-      required List<int> context,
-      required int keyIndex,
-      required bool exportable}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_target_native_aead(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(context, serializer);
-        sse_encode_u_32(keyIndex, serializer);
-        sse_encode_bool(exportable, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 11, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
-        decodeErrorData: sse_decode_String,
+  Future<NativeKey> crateApiNativeKeysApiNativeKeyDeriveAead({
+    required NativeKey that,
+    required TargetNativeAead algorithm,
+    required List<int> context,
+    required int keyIndex,
+    required bool exportable,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_target_native_aead(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          sse_encode_u_32(keyIndex, serializer);
+          sse_encode_bool(exportable, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 11,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyDeriveAeadConstMeta,
+        argValues: [that, algorithm, context, keyIndex, exportable],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyDeriveAeadConstMeta,
-      argValues: [that, algorithm, context, keyIndex, exportable],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyDeriveAeadConstMeta =>
@@ -788,28 +1069,91 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyEncrypt(
-      {required NativeKey that,
-      required List<int> plaintext,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_list_prim_u_8_loose(plaintext, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 12, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<NativeKey> crateApiNativeKeysApiNativeKeyDeriveKeyPair({
+    required NativeKey that,
+    required NativeKeyAlgorithm algorithm,
+    required List<int> context,
+    required int keyIndex,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_native_key_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          sse_encode_u_32(keyIndex, serializer);
+          sse_encode_bool(exportable, serializer);
+          sse_encode_opt_list_native_key_usage(usage, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 12,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyDeriveKeyPairConstMeta,
+        argValues: [that, algorithm, context, keyIndex, exportable, usage],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyEncryptConstMeta,
-      argValues: [that, plaintext, associatedData],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiNativeKeysApiNativeKeyDeriveKeyPairConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeKey_derive_key_pair",
+        argNames: [
+          "that",
+          "algorithm",
+          "context",
+          "keyIndex",
+          "exportable",
+          "usage",
+        ],
+      );
+
+  @override
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyEncrypt({
+    required NativeKey that,
+    required List<int> plaintext,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(plaintext, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 13,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyEncryptConstMeta,
+        argValues: [that, plaintext, associatedData],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyEncryptConstMeta =>
@@ -820,44 +1164,56 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<EncryptThenSignPackageDto>
-      crateApiNativeKeysApiNativeKeyEncryptAndSign(
-          {required NativeKey that,
-          required List<int> message,
-          required TargetHybridKemAlgorithm recipientAlgorithm,
-          required List<int> recipientMlkemPublicKey,
-          required List<int> recipientX25519PublicKey,
-          required TargetAeadAlgorithm aeadAlgorithm,
-          required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_target_hybrid_kem_algorithm(recipientAlgorithm, serializer);
-        sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
-        sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 13, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_encrypt_then_sign_package_dto,
-        decodeErrorData: sse_decode_String,
+  crateApiNativeKeysApiNativeKeyEncryptAndSign({
+    required NativeKey that,
+    required List<int> message,
+    required TargetHybridKemAlgorithm recipientAlgorithm,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_target_hybrid_kem_algorithm(
+            recipientAlgorithm,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
+          sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 14,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_encrypt_then_sign_package_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyEncryptAndSignConstMeta,
+        argValues: [
+          that,
+          message,
+          recipientAlgorithm,
+          recipientMlkemPublicKey,
+          recipientX25519PublicKey,
+          aeadAlgorithm,
+          associatedData,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyEncryptAndSignConstMeta,
-      argValues: [
-        that,
-        message,
-        recipientAlgorithm,
-        recipientMlkemPublicKey,
-        recipientX25519PublicKey,
-        aeadAlgorithm,
-        associatedData
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyEncryptAndSignConstMeta =>
@@ -870,29 +1226,38 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "recipientMlkemPublicKey",
           "recipientX25519PublicKey",
           "aeadAlgorithm",
-          "associatedData"
+          "associatedData",
         ],
       );
 
   @override
-  Future<NativeExportDto> crateApiNativeKeysApiNativeKeyExportSecret(
-      {required NativeKey that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 14, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_native_export_dto,
-        decodeErrorData: sse_decode_String,
+  Future<NativeExportDto> crateApiNativeKeysApiNativeKeyExportSecret({
+    required NativeKey that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 15,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_native_export_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyExportSecretConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyExportSecretConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyExportSecretConstMeta =>
@@ -902,24 +1267,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyPublicKey(
-      {required NativeKey that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 15, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyPublicKey({
+    required NativeKey that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 16,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyPublicKeyConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyPublicKeyConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyPublicKeyConstMeta =>
@@ -929,53 +1303,72 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeySecondaryPublicKey(
-      {required NativeKey that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 16, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiNativeKeysApiNativeKeySecondaryPublicKey({
+    required NativeKey that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 17,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeySecondaryPublicKeyConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeySecondaryPublicKeyConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiNativeKeysApiNativeKeySecondaryPublicKeyConstMeta =>
-          const TaskConstMeta(
-            debugName: "NativeKey_secondary_public_key",
-            argNames: ["that"],
-          );
+  get kCrateApiNativeKeysApiNativeKeySecondaryPublicKeyConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeKey_secondary_public_key",
+        argNames: ["that"],
+      );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeySign(
-      {required NativeKey that, required List<int> message}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 17, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiNativeKeysApiNativeKeySign({
+    required NativeKey that,
+    required List<int> message,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 18,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeySignConstMeta,
+        argValues: [that, message],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeySignConstMeta,
-      argValues: [that, message],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeySignConstMeta =>
@@ -985,44 +1378,56 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<SecurePackageDto> crateApiNativeKeysApiNativeKeySignAndEncrypt(
-      {required NativeKey that,
-      required List<int> message,
-      required TargetHybridKemAlgorithm recipientAlgorithm,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_target_hybrid_kem_algorithm(recipientAlgorithm, serializer);
-        sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
-        sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 18, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_secure_package_dto,
-        decodeErrorData: sse_decode_String,
+  Future<SecurePackageDto> crateApiNativeKeysApiNativeKeySignAndEncrypt({
+    required NativeKey that,
+    required List<int> message,
+    required TargetHybridKemAlgorithm recipientAlgorithm,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_target_hybrid_kem_algorithm(
+            recipientAlgorithm,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
+          sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 19,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_secure_package_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeySignAndEncryptConstMeta,
+        argValues: [
+          that,
+          message,
+          recipientAlgorithm,
+          recipientMlkemPublicKey,
+          recipientX25519PublicKey,
+          aeadAlgorithm,
+          associatedData,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeySignAndEncryptConstMeta,
-      argValues: [
-        that,
-        message,
-        recipientAlgorithm,
-        recipientMlkemPublicKey,
-        recipientX25519PublicKey,
-        aeadAlgorithm,
-        associatedData
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeySignAndEncryptConstMeta =>
@@ -1035,30 +1440,126 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "recipientMlkemPublicKey",
           "recipientX25519PublicKey",
           "aeadAlgorithm",
-          "associatedData"
+          "associatedData",
         ],
       );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyStreamDecrypt(
-      {required NativeKey that, required List<int> ciphertext}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_list_prim_u_8_loose(ciphertext, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 19, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiNativeKeysApiNativeKeySignPrehashed({
+    required NativeKey that,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(digest, serializer);
+          sse_encode_target_hash_algorithm(hash, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          sse_encode_target_signature_randomness(randomness, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 20,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeySignPrehashedConstMeta,
+        argValues: [that, digest, hash, context, randomness],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyStreamDecryptConstMeta,
-      argValues: [that, ciphertext],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiNativeKeysApiNativeKeySignPrehashedConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeKey_sign_prehashed",
+        argNames: ["that", "digest", "hash", "context", "randomness"],
+      );
+
+  @override
+  Future<Uint8List> crateApiNativeKeysApiNativeKeySignWithOptions({
+    required NativeKey that,
+    required List<int> message,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          sse_encode_target_signature_randomness(randomness, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 21,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeySignWithOptionsConstMeta,
+        argValues: [that, message, context, randomness],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiNativeKeysApiNativeKeySignWithOptionsConstMeta =>
+      const TaskConstMeta(
+        debugName: "NativeKey_sign_with_options",
+        argNames: ["that", "message", "context", "randomness"],
+      );
+
+  @override
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyStreamDecrypt({
+    required NativeKey that,
+    required List<int> ciphertext,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(ciphertext, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 22,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyStreamDecryptConstMeta,
+        argValues: [that, ciphertext],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyStreamDecryptConstMeta =>
@@ -1068,26 +1569,37 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyStreamEncrypt(
-      {required NativeKey that, required List<int> plaintext, int? chunkSize}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_list_prim_u_8_loose(plaintext, serializer);
-        sse_encode_opt_box_autoadd_u_32(chunkSize, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 20, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyStreamEncrypt({
+    required NativeKey that,
+    required List<int> plaintext,
+    int? chunkSize,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(plaintext, serializer);
+          sse_encode_opt_box_autoadd_u_32(chunkSize, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 23,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyStreamEncryptConstMeta,
+        argValues: [that, plaintext, chunkSize],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyStreamEncryptConstMeta,
-      argValues: [that, plaintext, chunkSize],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyStreamEncryptConstMeta =>
@@ -1097,31 +1609,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiNativeKeysApiNativeKeyVerifyAndDecrypt(
-      {required NativeKey that,
-      required EncryptThenSignPackageDto package,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-            that, serializer);
-        sse_encode_box_autoadd_encrypt_then_sign_package_dto(
-            package, serializer);
-        sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 21, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiNativeKeysApiNativeKeyVerifyAndDecrypt({
+    required NativeKey that,
+    required EncryptThenSignPackageDto package,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_encrypt_then_sign_package_dto(
+            package,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyVerifyAndDecryptConstMeta,
+        argValues: [that, package, senderDsaPublicKey, associatedData],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeKeyVerifyAndDecryptConstMeta,
-      argValues: [that, package, senderDsaPublicKey, associatedData],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeKeyVerifyAndDecryptConstMeta =>
@@ -1131,58 +1654,72 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiAeadApiAeadDecrypt(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> ciphertextWithNonce}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_aead_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(key, serializer);
-        sse_encode_list_prim_u_8_loose(ciphertextWithNonce, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 22, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiAeadApiAeadDecrypt({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> ciphertextWithNonce,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_aead_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(key, serializer);
+          sse_encode_list_prim_u_8_loose(ciphertextWithNonce, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 25,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiAeadApiAeadDecryptConstMeta,
+        argValues: [algorithm, key, ciphertextWithNonce],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiAeadApiAeadDecryptConstMeta,
-      argValues: [algorithm, key, ciphertextWithNonce],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiAeadApiAeadDecryptConstMeta => const TaskConstMeta(
-        debugName: "aead_decrypt",
-        argNames: ["algorithm", "key", "ciphertextWithNonce"],
-      );
+    debugName: "aead_decrypt",
+    argNames: ["algorithm", "key", "ciphertextWithNonce"],
+  );
 
   @override
-  Future<Uint8List> crateApiAeadApiAeadDecryptWithAad(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> ciphertextWithNonce,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_aead_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(key, serializer);
-        sse_encode_list_prim_u_8_loose(ciphertextWithNonce, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 23, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiAeadApiAeadDecryptWithAad({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> ciphertextWithNonce,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_aead_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(key, serializer);
+          sse_encode_list_prim_u_8_loose(ciphertextWithNonce, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 26,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiAeadApiAeadDecryptWithAadConstMeta,
+        argValues: [algorithm, key, ciphertextWithNonce, associatedData],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiAeadApiAeadDecryptWithAadConstMeta,
-      argValues: [algorithm, key, ciphertextWithNonce, associatedData],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiAeadApiAeadDecryptWithAadConstMeta =>
@@ -1192,58 +1729,72 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiAeadApiAeadEncrypt(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> plaintext}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_aead_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(key, serializer);
-        sse_encode_list_prim_u_8_loose(plaintext, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 24, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiAeadApiAeadEncrypt({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> plaintext,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_aead_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(key, serializer);
+          sse_encode_list_prim_u_8_loose(plaintext, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 27,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiAeadApiAeadEncryptConstMeta,
+        argValues: [algorithm, key, plaintext],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiAeadApiAeadEncryptConstMeta,
-      argValues: [algorithm, key, plaintext],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiAeadApiAeadEncryptConstMeta => const TaskConstMeta(
-        debugName: "aead_encrypt",
-        argNames: ["algorithm", "key", "plaintext"],
-      );
+    debugName: "aead_encrypt",
+    argNames: ["algorithm", "key", "plaintext"],
+  );
 
   @override
-  Future<Uint8List> crateApiAeadApiAeadEncryptWithAad(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> plaintext,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_aead_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(key, serializer);
-        sse_encode_list_prim_u_8_loose(plaintext, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 25, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiAeadApiAeadEncryptWithAad({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> plaintext,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_aead_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(key, serializer);
+          sse_encode_list_prim_u_8_loose(plaintext, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 28,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiAeadApiAeadEncryptWithAadConstMeta,
+        argValues: [algorithm, key, plaintext, associatedData],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiAeadApiAeadEncryptWithAadConstMeta,
-      argValues: [algorithm, key, plaintext, associatedData],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiAeadApiAeadEncryptWithAadConstMeta =>
@@ -1253,49 +1804,60 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiKeySerializationApiBase64ToBytes(
-      {required String encoded}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(encoded, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 26, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiKeySerializationApiBase64ToBytes({
+    required String encoded,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(encoded, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 29,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKeySerializationApiBase64ToBytesConstMeta,
+        argValues: [encoded],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKeySerializationApiBase64ToBytesConstMeta,
-      argValues: [encoded],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKeySerializationApiBase64ToBytesConstMeta =>
-      const TaskConstMeta(
-        debugName: "base64_to_bytes",
-        argNames: ["encoded"],
-      );
+      const TaskConstMeta(debugName: "base64_to_bytes", argNames: ["encoded"]);
 
   @override
-  Future<Uint8List> crateApiKeySerializationApiBase64UrlSafeToBytes(
-      {required String encoded}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(encoded, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 27, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiKeySerializationApiBase64UrlSafeToBytes({
+    required String encoded,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(encoded, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 30,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKeySerializationApiBase64UrlSafeToBytesConstMeta,
+        argValues: [encoded],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKeySerializationApiBase64UrlSafeToBytesConstMeta,
-      argValues: [encoded],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKeySerializationApiBase64UrlSafeToBytesConstMeta =>
@@ -1305,24 +1867,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkDsaByName(
-      {required String algorithmName, required int iterations}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(algorithmName, serializer);
-        sse_encode_u_32(iterations, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 28, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_benchmark_result,
-        decodeErrorData: sse_decode_String,
+  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkDsaByName({
+    required String algorithmName,
+    required int iterations,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(algorithmName, serializer);
+          sse_encode_u_32(iterations, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 31,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_benchmark_result,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiBenchmarkApiBenchmarkDsaByNameConstMeta,
+        argValues: [algorithmName, iterations],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiBenchmarkApiBenchmarkDsaByNameConstMeta,
-      argValues: [algorithmName, iterations],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiBenchmarkApiBenchmarkDsaByNameConstMeta =>
@@ -1332,24 +1902,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkKemByName(
-      {required String algorithmName, required int iterations}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(algorithmName, serializer);
-        sse_encode_u_32(iterations, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 29, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_benchmark_result,
-        decodeErrorData: sse_decode_String,
+  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkKemByName({
+    required String algorithmName,
+    required int iterations,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(algorithmName, serializer);
+          sse_encode_u_32(iterations, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 32,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_benchmark_result,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiBenchmarkApiBenchmarkKemByNameConstMeta,
+        argValues: [algorithmName, iterations],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiBenchmarkApiBenchmarkKemByNameConstMeta,
-      argValues: [algorithmName, iterations],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiBenchmarkApiBenchmarkKemByNameConstMeta =>
@@ -1359,24 +1937,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkSlhDsaByName(
-      {required String algorithmName, required int iterations}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(algorithmName, serializer);
-        sse_encode_u_32(iterations, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 30, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_benchmark_result,
-        decodeErrorData: sse_decode_String,
+  Future<List<BenchmarkResult>> crateApiBenchmarkApiBenchmarkSlhDsaByName({
+    required String algorithmName,
+    required int iterations,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(algorithmName, serializer);
+          sse_encode_u_32(iterations, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 33,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_benchmark_result,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiBenchmarkApiBenchmarkSlhDsaByNameConstMeta,
+        argValues: [algorithmName, iterations],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiBenchmarkApiBenchmarkSlhDsaByNameConstMeta,
-      argValues: [algorithmName, iterations],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiBenchmarkApiBenchmarkSlhDsaByNameConstMeta =>
@@ -1386,49 +1972,60 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiKeySerializationApiBytesToBase64(
-      {required List<int> data}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(data, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 31, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: null,
+  Future<String> crateApiKeySerializationApiBytesToBase64({
+    required List<int> data,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(data, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 34,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKeySerializationApiBytesToBase64ConstMeta,
+        argValues: [data],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKeySerializationApiBytesToBase64ConstMeta,
-      argValues: [data],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKeySerializationApiBytesToBase64ConstMeta =>
-      const TaskConstMeta(
-        debugName: "bytes_to_base64",
-        argNames: ["data"],
-      );
+      const TaskConstMeta(debugName: "bytes_to_base64", argNames: ["data"]);
 
   @override
-  Future<String> crateApiKeySerializationApiBytesToBase64UrlSafe(
-      {required List<int> data}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(data, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 32, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: null,
+  Future<String> crateApiKeySerializationApiBytesToBase64UrlSafe({
+    required List<int> data,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(data, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 35,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKeySerializationApiBytesToBase64UrlSafeConstMeta,
+        argValues: [data],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKeySerializationApiBytesToBase64UrlSafeConstMeta,
-      argValues: [data],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKeySerializationApiBytesToBase64UrlSafeConstMeta =>
@@ -1438,87 +2035,98 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiKeySerializationApiBytesToHex(
-      {required List<int> data}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(data, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 33, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: null,
+  Future<String> crateApiKeySerializationApiBytesToHex({
+    required List<int> data,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(data, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 36,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKeySerializationApiBytesToHexConstMeta,
+        argValues: [data],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKeySerializationApiBytesToHexConstMeta,
-      argValues: [data],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKeySerializationApiBytesToHexConstMeta =>
-      const TaskConstMeta(
-        debugName: "bytes_to_hex",
-        argNames: ["data"],
-      );
+      const TaskConstMeta(debugName: "bytes_to_hex", argNames: ["data"]);
 
   @override
-  Future<Uint8List> crateApiSecureMessagingApiDecryptThenVerify(
-      {required int version,
-      required List<int> packageMlkemCiphertext,
-      required List<int> packageX25519EphemeralPk,
-      required List<int> packageEncryptedPayload,
-      required TargetDsaAlgorithm dsaAlgorithm,
-      required TargetHybridKemAlgorithm kemAlgorithm,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> recipientMlkemSecretKey,
-      required List<int> recipientX25519SecretKey,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_u_8(version, serializer);
-        sse_encode_list_prim_u_8_loose(packageMlkemCiphertext, serializer);
-        sse_encode_list_prim_u_8_loose(packageX25519EphemeralPk, serializer);
-        sse_encode_list_prim_u_8_loose(packageEncryptedPayload, serializer);
-        sse_encode_target_dsa_algorithm(dsaAlgorithm, serializer);
-        sse_encode_target_hybrid_kem_algorithm(kemAlgorithm, serializer);
-        sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
-        sse_encode_list_prim_u_8_loose(recipientMlkemSecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientX25519SecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 34, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiSecureMessagingApiDecryptThenVerify({
+    required int version,
+    required List<int> packageMlkemCiphertext,
+    required List<int> packageX25519EphemeralPk,
+    required List<int> packageEncryptedPayload,
+    required TargetDsaAlgorithm dsaAlgorithm,
+    required TargetHybridKemAlgorithm kemAlgorithm,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> recipientMlkemSecretKey,
+    required List<int> recipientX25519SecretKey,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_u_8(version, serializer);
+          sse_encode_list_prim_u_8_loose(packageMlkemCiphertext, serializer);
+          sse_encode_list_prim_u_8_loose(packageX25519EphemeralPk, serializer);
+          sse_encode_list_prim_u_8_loose(packageEncryptedPayload, serializer);
+          sse_encode_target_dsa_algorithm(dsaAlgorithm, serializer);
+          sse_encode_target_hybrid_kem_algorithm(kemAlgorithm, serializer);
+          sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
+          sse_encode_list_prim_u_8_loose(recipientMlkemSecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientX25519SecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 37,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSecureMessagingApiDecryptThenVerifyConstMeta,
+        argValues: [
+          version,
+          packageMlkemCiphertext,
+          packageX25519EphemeralPk,
+          packageEncryptedPayload,
+          dsaAlgorithm,
+          kemAlgorithm,
+          aeadAlgorithm,
+          recipientMlkemSecretKey,
+          recipientX25519SecretKey,
+          recipientMlkemPublicKey,
+          recipientX25519PublicKey,
+          senderDsaPublicKey,
+          associatedData,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSecureMessagingApiDecryptThenVerifyConstMeta,
-      argValues: [
-        version,
-        packageMlkemCiphertext,
-        packageX25519EphemeralPk,
-        packageEncryptedPayload,
-        dsaAlgorithm,
-        kemAlgorithm,
-        aeadAlgorithm,
-        recipientMlkemSecretKey,
-        recipientX25519SecretKey,
-        recipientMlkemPublicKey,
-        recipientX25519PublicKey,
-        senderDsaPublicKey,
-        associatedData
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSecureMessagingApiDecryptThenVerifyConstMeta =>
@@ -1537,29 +2145,37 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "recipientMlkemPublicKey",
           "recipientX25519PublicKey",
           "senderDsaPublicKey",
-          "associatedData"
+          "associatedData",
         ],
       );
 
   @override
-  Future<Uint8List> crateApiSeedKeygenApiDeriveAeadKeyFromSeed(
-      {required List<int> seed, required int keyIndex}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(seed, serializer);
-        sse_encode_u_32(keyIndex, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 35, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiSeedKeygenApiDeriveAeadKeyFromSeed({
+    required List<int> seed,
+    required int keyIndex,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(seed, serializer);
+          sse_encode_u_32(keyIndex, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 38,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSeedKeygenApiDeriveAeadKeyFromSeedConstMeta,
+        argValues: [seed, keyIndex],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSeedKeygenApiDeriveAeadKeyFromSeedConstMeta,
-      argValues: [seed, keyIndex],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSeedKeygenApiDeriveAeadKeyFromSeedConstMeta =>
@@ -1569,29 +2185,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiSeedKeygenApiDeriveKeyFromSeed(
-      {required List<int> seed,
-      required String purpose,
-      required int keyIndex,
-      required int outputLen}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(seed, serializer);
-        sse_encode_String(purpose, serializer);
-        sse_encode_u_32(keyIndex, serializer);
-        sse_encode_u_32(outputLen, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 36, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiSeedKeygenApiDeriveKeyFromSeed({
+    required List<int> seed,
+    required String purpose,
+    required int keyIndex,
+    required int outputLen,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(seed, serializer);
+          sse_encode_String(purpose, serializer);
+          sse_encode_u_32(keyIndex, serializer);
+          sse_encode_u_32(outputLen, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 39,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSeedKeygenApiDeriveKeyFromSeedConstMeta,
+        argValues: [seed, purpose, keyIndex, outputLen],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSeedKeygenApiDeriveKeyFromSeedConstMeta,
-      argValues: [seed, purpose, keyIndex, outputLen],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSeedKeygenApiDeriveKeyFromSeedConstMeta =>
@@ -1601,24 +2224,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiSeedKeygenApiDeriveX25519FromSeed(
-      {required List<int> seed, required int keyIndex}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(seed, serializer);
-        sse_encode_u_32(keyIndex, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 37, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiSeedKeygenApiDeriveX25519FromSeed({
+    required List<int> seed,
+    required int keyIndex,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(seed, serializer);
+          sse_encode_u_32(keyIndex, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 40,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSeedKeygenApiDeriveX25519FromSeedConstMeta,
+        argValues: [seed, keyIndex],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSeedKeygenApiDeriveX25519FromSeedConstMeta,
-      argValues: [seed, keyIndex],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSeedKeygenApiDeriveX25519FromSeedConstMeta =>
@@ -1628,109 +2259,417 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiDsaApiDsaSign(
-      {required TargetDsaAlgorithm algorithm,
-      required List<int> message,
-      required List<int> secretKey}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_dsa_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_list_prim_u_8_loose(secretKey, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 38, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<DsaKeyPairDto> crateApiDsaApiDsaKeypairFromSeed({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> seed,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(seed, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 41,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_dsa_key_pair_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiDsaKeypairFromSeedConstMeta,
+        argValues: [algorithm, seed],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiDsaApiDsaSignConstMeta,
-      argValues: [algorithm, message, secretKey],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiDsaApiDsaKeypairFromSeedConstMeta =>
+      const TaskConstMeta(
+        debugName: "dsa_keypair_from_seed",
+        argNames: ["algorithm", "seed"],
+      );
+
+  @override
+  Future<SignatureMetadataDto> crateApiDsaApiDsaMetadata({
+    required TargetDsaAlgorithm algorithm,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 42,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_signature_metadata_dto,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiDsaApiDsaMetadataConstMeta,
+        argValues: [algorithm],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiDsaApiDsaMetadataConstMeta =>
+      const TaskConstMeta(debugName: "dsa_metadata", argNames: ["algorithm"]);
+
+  @override
+  Future<Uint8List> crateApiDsaApiDsaPublicKey({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> secretKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 43,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiDsaPublicKeyConstMeta,
+        argValues: [algorithm, secretKey],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiDsaApiDsaPublicKeyConstMeta => const TaskConstMeta(
+    debugName: "dsa_public_key",
+    argNames: ["algorithm", "secretKey"],
+  );
+
+  @override
+  Future<Uint8List> crateApiDsaApiDsaSign({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> secretKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 44,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiDsaSignConstMeta,
+        argValues: [algorithm, message, secretKey],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiDsaApiDsaSignConstMeta => const TaskConstMeta(
-        debugName: "dsa_sign",
-        argNames: ["algorithm", "message", "secretKey"],
+    debugName: "dsa_sign",
+    argNames: ["algorithm", "message", "secretKey"],
+  );
+
+  @override
+  Future<Uint8List> crateApiDsaApiDsaSignPrehashed({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> secretKey,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(digest, serializer);
+          sse_encode_target_hash_algorithm(hash, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          sse_encode_target_signature_randomness(randomness, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 45,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiDsaSignPrehashedConstMeta,
+        argValues: [algorithm, digest, hash, secretKey, context, randomness],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiDsaApiDsaSignPrehashedConstMeta =>
+      const TaskConstMeta(
+        debugName: "dsa_sign_prehashed",
+        argNames: [
+          "algorithm",
+          "digest",
+          "hash",
+          "secretKey",
+          "context",
+          "randomness",
+        ],
       );
 
   @override
-  Future<bool> crateApiDsaApiDsaVerify(
-      {required TargetDsaAlgorithm algorithm,
-      required List<int> message,
-      required List<int> signature,
-      required List<int> publicKey}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_dsa_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_list_prim_u_8_loose(signature, serializer);
-        sse_encode_list_prim_u_8_loose(publicKey, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 39, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_bool,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiDsaApiDsaSignWithOptions({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> secretKey,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          sse_encode_target_signature_randomness(randomness, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 46,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiDsaSignWithOptionsConstMeta,
+        argValues: [algorithm, message, secretKey, context, randomness],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiDsaApiDsaVerifyConstMeta,
-      argValues: [algorithm, message, signature, publicKey],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiDsaApiDsaSignWithOptionsConstMeta =>
+      const TaskConstMeta(
+        debugName: "dsa_sign_with_options",
+        argNames: [
+          "algorithm",
+          "message",
+          "secretKey",
+          "context",
+          "randomness",
+        ],
+      );
+
+  @override
+  Future<bool> crateApiDsaApiDsaVerify({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> signature,
+    required List<int> publicKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(signature, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 47,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiDsaVerifyConstMeta,
+        argValues: [algorithm, message, signature, publicKey],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiDsaApiDsaVerifyConstMeta => const TaskConstMeta(
-        debugName: "dsa_verify",
-        argNames: ["algorithm", "message", "signature", "publicKey"],
+    debugName: "dsa_verify",
+    argNames: ["algorithm", "message", "signature", "publicKey"],
+  );
+
+  @override
+  Future<bool> crateApiDsaApiDsaVerifyPrehashed({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> signature,
+    required List<int> publicKey,
+    required List<int> context,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(digest, serializer);
+          sse_encode_target_hash_algorithm(hash, serializer);
+          sse_encode_list_prim_u_8_loose(signature, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 48,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiDsaVerifyPrehashedConstMeta,
+        argValues: [algorithm, digest, hash, signature, publicKey, context],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiDsaApiDsaVerifyPrehashedConstMeta =>
+      const TaskConstMeta(
+        debugName: "dsa_verify_prehashed",
+        argNames: [
+          "algorithm",
+          "digest",
+          "hash",
+          "signature",
+          "publicKey",
+          "context",
+        ],
       );
 
   @override
-  Future<EncryptThenSignPackageDto> crateApiSecureMessagingApiEncryptThenSign(
-      {required TargetDsaAlgorithm dsaAlgorithm,
-      required TargetHybridKemAlgorithm kemAlgorithm,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> message,
-      required List<int> senderDsaSecretKey,
-      required List<int> senderDsaPublicKey,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_dsa_algorithm(dsaAlgorithm, serializer);
-        sse_encode_target_hybrid_kem_algorithm(kemAlgorithm, serializer);
-        sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_list_prim_u_8_loose(senderDsaSecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 40, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_encrypt_then_sign_package_dto,
-        decodeErrorData: sse_decode_String,
+  Future<bool> crateApiDsaApiDsaVerifyWithContext({
+    required TargetDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> signature,
+    required List<int> publicKey,
+    required List<int> context,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(signature, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 49,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiDsaVerifyWithContextConstMeta,
+        argValues: [algorithm, message, signature, publicKey, context],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSecureMessagingApiEncryptThenSignConstMeta,
-      argValues: [
-        dsaAlgorithm,
-        kemAlgorithm,
-        aeadAlgorithm,
-        message,
-        senderDsaSecretKey,
-        senderDsaPublicKey,
-        recipientMlkemPublicKey,
-        recipientX25519PublicKey,
-        associatedData
-      ],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiDsaApiDsaVerifyWithContextConstMeta =>
+      const TaskConstMeta(
+        debugName: "dsa_verify_with_context",
+        argNames: ["algorithm", "message", "signature", "publicKey", "context"],
+      );
+
+  @override
+  Future<EncryptThenSignPackageDto> crateApiSecureMessagingApiEncryptThenSign({
+    required TargetDsaAlgorithm dsaAlgorithm,
+    required TargetHybridKemAlgorithm kemAlgorithm,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> message,
+    required List<int> senderDsaSecretKey,
+    required List<int> senderDsaPublicKey,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(dsaAlgorithm, serializer);
+          sse_encode_target_hybrid_kem_algorithm(kemAlgorithm, serializer);
+          sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(senderDsaSecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 50,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_encrypt_then_sign_package_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSecureMessagingApiEncryptThenSignConstMeta,
+        argValues: [
+          dsaAlgorithm,
+          kemAlgorithm,
+          aeadAlgorithm,
+          message,
+          senderDsaSecretKey,
+          senderDsaPublicKey,
+          recipientMlkemPublicKey,
+          recipientX25519PublicKey,
+          associatedData,
+        ],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiSecureMessagingApiEncryptThenSignConstMeta =>
@@ -1745,28 +2684,35 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "senderDsaPublicKey",
           "recipientMlkemPublicKey",
           "recipientX25519PublicKey",
-          "associatedData"
+          "associatedData",
         ],
       );
 
   @override
-  Future<DsaKeyPairDto> crateApiDsaApiGenerateDsaKeypair(
-      {required TargetDsaAlgorithm algorithm}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_dsa_algorithm(algorithm, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 41, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_dsa_key_pair_dto,
-        decodeErrorData: sse_decode_String,
+  Future<DsaKeyPairDto> crateApiDsaApiGenerateDsaKeypair({
+    required TargetDsaAlgorithm algorithm,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(algorithm, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 51,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_dsa_key_pair_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiDsaApiGenerateDsaKeypairConstMeta,
+        argValues: [algorithm],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiDsaApiGenerateDsaKeypairConstMeta,
-      argValues: [algorithm],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiDsaApiGenerateDsaKeypairConstMeta =>
@@ -1776,23 +2722,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<HybridKeyPairDto> crateApiHybridKemApiGenerateHybridKemKeypair(
-      {required TargetHybridKemAlgorithm algorithm}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_hybrid_kem_algorithm(algorithm, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 42, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_hybrid_key_pair_dto,
-        decodeErrorData: sse_decode_String,
+  Future<HybridKeyPairDto> crateApiHybridKemApiGenerateHybridKemKeypair({
+    required TargetHybridKemAlgorithm algorithm,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_hybrid_kem_algorithm(algorithm, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 52,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_hybrid_key_pair_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiHybridKemApiGenerateHybridKemKeypairConstMeta,
+        argValues: [algorithm],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiHybridKemApiGenerateHybridKemKeypairConstMeta,
-      argValues: [algorithm],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiHybridKemApiGenerateHybridKemKeypairConstMeta =>
@@ -1802,23 +2755,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<KeyPairDto> crateApiKemApiGenerateKemKeypair(
-      {required TargetKemAlgorithm algorithm}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_kem_algorithm(algorithm, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 43, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_key_pair_dto,
-        decodeErrorData: sse_decode_String,
+  Future<KeyPairDto> crateApiKemApiGenerateKemKeypair({
+    required TargetKemAlgorithm algorithm,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_kem_algorithm(algorithm, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 53,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_key_pair_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKemApiGenerateKemKeypairConstMeta,
+        argValues: [algorithm],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKemApiGenerateKemKeypairConstMeta,
-      argValues: [algorithm],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKemApiGenerateKemKeypairConstMeta =>
@@ -1829,51 +2789,61 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<Uint8List> crateApiSeedKeygenApiGenerateMasterSeed() {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 44, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 54,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSeedKeygenApiGenerateMasterSeedConstMeta,
+        argValues: [],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSeedKeygenApiGenerateMasterSeedConstMeta,
-      argValues: [],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSeedKeygenApiGenerateMasterSeedConstMeta =>
-      const TaskConstMeta(
-        debugName: "generate_master_seed",
-        argNames: [],
-      );
+      const TaskConstMeta(debugName: "generate_master_seed", argNames: []);
 
   @override
-  Future<NativeKey> crateApiNativeKeysApiGenerateNativeKey(
-      {required NativeKeyAlgorithm algorithm,
-      required bool exportable,
-      List<NativeKeyUsage>? usage}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_native_key_algorithm(algorithm, serializer);
-        sse_encode_bool(exportable, serializer);
-        sse_encode_opt_list_native_key_usage(usage, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 45, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
-        decodeErrorData: sse_decode_String,
+  Future<NativeKey> crateApiNativeKeysApiGenerateNativeKey({
+    required NativeKeyAlgorithm algorithm,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_native_key_algorithm(algorithm, serializer);
+          sse_encode_bool(exportable, serializer);
+          sse_encode_opt_list_native_key_usage(usage, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 55,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiGenerateNativeKeyConstMeta,
+        argValues: [algorithm, exportable, usage],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiGenerateNativeKeyConstMeta,
-      argValues: [algorithm, exportable, usage],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiGenerateNativeKeyConstMeta =>
@@ -1883,23 +2853,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<SlhDsaKeyPairDto> crateApiSlhDsaApiGenerateSlhDsaKeypair(
-      {required TargetSlhDsaAlgorithm algorithm}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 46, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_slh_dsa_key_pair_dto,
-        decodeErrorData: sse_decode_String,
+  Future<SlhDsaKeyPairDto> crateApiSlhDsaApiGenerateSlhDsaKeypair({
+    required TargetSlhDsaAlgorithm algorithm,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 56,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_slh_dsa_key_pair_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiGenerateSlhDsaKeypairConstMeta,
+        argValues: [algorithm],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSlhDsaApiGenerateSlhDsaKeypairConstMeta,
-      argValues: [algorithm],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSlhDsaApiGenerateSlhDsaKeypairConstMeta =>
@@ -1909,112 +2886,138 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiHashApiHashData(
-      {required TargetHashAlgorithm algorithm, required List<int> data}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_hash_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(data, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 47, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: null,
+  Future<Uint8List> crateApiHashApiHashData({
+    required TargetHashAlgorithm algorithm,
+    required List<int> data,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_hash_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(data, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 57,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiHashApiHashDataConstMeta,
+        argValues: [algorithm, data],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiHashApiHashDataConstMeta,
-      argValues: [algorithm, data],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiHashApiHashDataConstMeta => const TaskConstMeta(
-        debugName: "hash_data",
-        argNames: ["algorithm", "data"],
-      );
+    debugName: "hash_data",
+    argNames: ["algorithm", "data"],
+  );
 
   @override
-  Future<Uint8List> crateApiKeySerializationApiHexToBytes(
-      {required String hex}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(hex, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 48, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiKeySerializationApiHexToBytes({
+    required String hex,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(hex, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 58,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKeySerializationApiHexToBytesConstMeta,
+        argValues: [hex],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKeySerializationApiHexToBytesConstMeta,
-      argValues: [hex],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKeySerializationApiHexToBytesConstMeta =>
-      const TaskConstMeta(
-        debugName: "hex_to_bytes",
-        argNames: ["hex"],
-      );
+      const TaskConstMeta(debugName: "hex_to_bytes", argNames: ["hex"]);
 
   @override
-  Future<Uint8List> crateApiKdfApiHkdfDerive(
-      {required List<int> sharedSecret,
-      required List<int> salt,
-      required List<int> info,
-      required int outputLen}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(sharedSecret, serializer);
-        sse_encode_list_prim_u_8_loose(salt, serializer);
-        sse_encode_list_prim_u_8_loose(info, serializer);
-        sse_encode_u_32(outputLen, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 49, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiKdfApiHkdfDerive({
+    required List<int> sharedSecret,
+    required List<int> salt,
+    required List<int> info,
+    required int outputLen,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(sharedSecret, serializer);
+          sse_encode_list_prim_u_8_loose(salt, serializer);
+          sse_encode_list_prim_u_8_loose(info, serializer);
+          sse_encode_u_32(outputLen, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 59,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKdfApiHkdfDeriveConstMeta,
+        argValues: [sharedSecret, salt, info, outputLen],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKdfApiHkdfDeriveConstMeta,
-      argValues: [sharedSecret, salt, info, outputLen],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKdfApiHkdfDeriveConstMeta => const TaskConstMeta(
-        debugName: "hkdf_derive",
-        argNames: ["sharedSecret", "salt", "info", "outputLen"],
-      );
+    debugName: "hkdf_derive",
+    argNames: ["sharedSecret", "salt", "info", "outputLen"],
+  );
 
   @override
-  Future<List<Uint8List>> crateApiKdfApiHkdfDeriveMulti(
-      {required List<int> sharedSecret,
-      required List<int> salt,
-      required List<String> infoStrings,
-      required int keyLength}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(sharedSecret, serializer);
-        sse_encode_list_prim_u_8_loose(salt, serializer);
-        sse_encode_list_String(infoStrings, serializer);
-        sse_encode_u_32(keyLength, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 50, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<List<Uint8List>> crateApiKdfApiHkdfDeriveMulti({
+    required List<int> sharedSecret,
+    required List<int> salt,
+    required List<String> infoStrings,
+    required int keyLength,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(sharedSecret, serializer);
+          sse_encode_list_prim_u_8_loose(salt, serializer);
+          sse_encode_list_String(infoStrings, serializer);
+          sse_encode_u_32(keyLength, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 60,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKdfApiHkdfDeriveMultiConstMeta,
+        argValues: [sharedSecret, salt, infoStrings, keyLength],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKdfApiHkdfDeriveMultiConstMeta,
-      argValues: [sharedSecret, salt, infoStrings, keyLength],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKdfApiHkdfDeriveMultiConstMeta =>
@@ -2024,31 +3027,38 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<List<Uint8List>> crateApiKdfApiHkdfDeriveMultiWithHash(
-      {required List<int> sharedSecret,
-      required List<int> salt,
-      required List<String> infoStrings,
-      required int keyLength,
-      required TargetHkdfHash hash}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(sharedSecret, serializer);
-        sse_encode_list_prim_u_8_loose(salt, serializer);
-        sse_encode_list_String(infoStrings, serializer);
-        sse_encode_u_32(keyLength, serializer);
-        sse_encode_target_hkdf_hash(hash, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 51, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<List<Uint8List>> crateApiKdfApiHkdfDeriveMultiWithHash({
+    required List<int> sharedSecret,
+    required List<int> salt,
+    required List<String> infoStrings,
+    required int keyLength,
+    required TargetHkdfHash hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(sharedSecret, serializer);
+          sse_encode_list_prim_u_8_loose(salt, serializer);
+          sse_encode_list_String(infoStrings, serializer);
+          sse_encode_u_32(keyLength, serializer);
+          sse_encode_target_hkdf_hash(hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 61,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKdfApiHkdfDeriveMultiWithHashConstMeta,
+        argValues: [sharedSecret, salt, infoStrings, keyLength, hash],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKdfApiHkdfDeriveMultiWithHashConstMeta,
-      argValues: [sharedSecret, salt, infoStrings, keyLength, hash],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKdfApiHkdfDeriveMultiWithHashConstMeta =>
@@ -2058,31 +3068,38 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiKdfApiHkdfDeriveWithHash(
-      {required List<int> sharedSecret,
-      required List<int> salt,
-      required List<int> info,
-      required int outputLen,
-      required TargetHkdfHash hash}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(sharedSecret, serializer);
-        sse_encode_list_prim_u_8_loose(salt, serializer);
-        sse_encode_list_prim_u_8_loose(info, serializer);
-        sse_encode_u_32(outputLen, serializer);
-        sse_encode_target_hkdf_hash(hash, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 52, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiKdfApiHkdfDeriveWithHash({
+    required List<int> sharedSecret,
+    required List<int> salt,
+    required List<int> info,
+    required int outputLen,
+    required TargetHkdfHash hash,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(sharedSecret, serializer);
+          sse_encode_list_prim_u_8_loose(salt, serializer);
+          sse_encode_list_prim_u_8_loose(info, serializer);
+          sse_encode_u_32(outputLen, serializer);
+          sse_encode_target_hkdf_hash(hash, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 62,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKdfApiHkdfDeriveWithHashConstMeta,
+        argValues: [sharedSecret, salt, info, outputLen, hash],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKdfApiHkdfDeriveWithHashConstMeta,
-      argValues: [sharedSecret, salt, info, outputLen, hash],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKdfApiHkdfDeriveWithHashConstMeta =>
@@ -2092,43 +3109,50 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiHybridKemApiHybridKemDecapsulate(
-      {required TargetHybridKemAlgorithm algorithm,
-      required List<int> mlkemCiphertext,
-      required List<int> x25519EphemeralPk,
-      required List<int> mlkemSecretKey,
-      required List<int> x25519SecretKey,
-      required List<int> mlkemPublicKey,
-      required List<int> x25519PublicKey}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_hybrid_kem_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(mlkemCiphertext, serializer);
-        sse_encode_list_prim_u_8_loose(x25519EphemeralPk, serializer);
-        sse_encode_list_prim_u_8_loose(mlkemSecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(x25519SecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(mlkemPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(x25519PublicKey, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 53, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiHybridKemApiHybridKemDecapsulate({
+    required TargetHybridKemAlgorithm algorithm,
+    required List<int> mlkemCiphertext,
+    required List<int> x25519EphemeralPk,
+    required List<int> mlkemSecretKey,
+    required List<int> x25519SecretKey,
+    required List<int> mlkemPublicKey,
+    required List<int> x25519PublicKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_hybrid_kem_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(mlkemCiphertext, serializer);
+          sse_encode_list_prim_u_8_loose(x25519EphemeralPk, serializer);
+          sse_encode_list_prim_u_8_loose(mlkemSecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(x25519SecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(mlkemPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(x25519PublicKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 63,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiHybridKemApiHybridKemDecapsulateConstMeta,
+        argValues: [
+          algorithm,
+          mlkemCiphertext,
+          x25519EphemeralPk,
+          mlkemSecretKey,
+          x25519SecretKey,
+          mlkemPublicKey,
+          x25519PublicKey,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiHybridKemApiHybridKemDecapsulateConstMeta,
-      argValues: [
-        algorithm,
-        mlkemCiphertext,
-        x25519EphemeralPk,
-        mlkemSecretKey,
-        x25519SecretKey,
-        mlkemPublicKey,
-        x25519PublicKey
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiHybridKemApiHybridKemDecapsulateConstMeta =>
@@ -2141,32 +3165,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "mlkemSecretKey",
           "x25519SecretKey",
           "mlkemPublicKey",
-          "x25519PublicKey"
+          "x25519PublicKey",
         ],
       );
 
   @override
-  Future<HybridEncapsulationDto> crateApiHybridKemApiHybridKemEncapsulate(
-      {required TargetHybridKemAlgorithm algorithm,
-      required List<int> mlkemPublicKey,
-      required List<int> x25519PublicKey}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_hybrid_kem_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(mlkemPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(x25519PublicKey, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 54, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_hybrid_encapsulation_dto,
-        decodeErrorData: sse_decode_String,
+  Future<HybridEncapsulationDto> crateApiHybridKemApiHybridKemEncapsulate({
+    required TargetHybridKemAlgorithm algorithm,
+    required List<int> mlkemPublicKey,
+    required List<int> x25519PublicKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_hybrid_kem_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(mlkemPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(x25519PublicKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 64,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_hybrid_encapsulation_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiHybridKemApiHybridKemEncapsulateConstMeta,
+        argValues: [algorithm, mlkemPublicKey, x25519PublicKey],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiHybridKemApiHybridKemEncapsulateConstMeta,
-      argValues: [algorithm, mlkemPublicKey, x25519PublicKey],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiHybridKemApiHybridKemEncapsulateConstMeta =>
@@ -2176,44 +3207,51 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<NativeKey> crateApiNativeKeysApiImportNativeKey(
-      {required NativeKeyAlgorithm algorithm,
-      required List<int> secretKey,
-      required List<int> secondarySecretKey,
-      required List<int> publicKey,
-      required List<int> secondaryPublicKey,
-      required bool exportable,
-      List<NativeKeyUsage>? usage}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_native_key_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(secretKey, serializer);
-        sse_encode_list_prim_u_8_loose(secondarySecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(publicKey, serializer);
-        sse_encode_list_prim_u_8_loose(secondaryPublicKey, serializer);
-        sse_encode_bool(exportable, serializer);
-        sse_encode_opt_list_native_key_usage(usage, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 55, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
-        decodeErrorData: sse_decode_String,
+  Future<NativeKey> crateApiNativeKeysApiImportNativeKey({
+    required NativeKeyAlgorithm algorithm,
+    required List<int> secretKey,
+    required List<int> secondarySecretKey,
+    required List<int> publicKey,
+    required List<int> secondaryPublicKey,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_native_key_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          sse_encode_list_prim_u_8_loose(secondarySecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          sse_encode_list_prim_u_8_loose(secondaryPublicKey, serializer);
+          sse_encode_bool(exportable, serializer);
+          sse_encode_opt_list_native_key_usage(usage, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 65,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiImportNativeKeyConstMeta,
+        argValues: [
+          algorithm,
+          secretKey,
+          secondarySecretKey,
+          publicKey,
+          secondaryPublicKey,
+          exportable,
+          usage,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiImportNativeKeyConstMeta,
-      argValues: [
-        algorithm,
-        secretKey,
-        secondarySecretKey,
-        publicKey,
-        secondaryPublicKey,
-        exportable,
-        usage
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiImportNativeKeyConstMeta =>
@@ -2226,32 +3264,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "publicKey",
           "secondaryPublicKey",
           "exportable",
-          "usage"
+          "usage",
         ],
       );
 
   @override
-  Future<Uint8List> crateApiKemApiKemDecapsulate(
-      {required TargetKemAlgorithm algorithm,
-      required List<int> ciphertext,
-      required List<int> secretKey}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_kem_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(ciphertext, serializer);
-        sse_encode_list_prim_u_8_loose(secretKey, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 56, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiKemApiKemDecapsulate({
+    required TargetKemAlgorithm algorithm,
+    required List<int> ciphertext,
+    required List<int> secretKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_kem_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(ciphertext, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 66,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKemApiKemDecapsulateConstMeta,
+        argValues: [algorithm, ciphertext, secretKey],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKemApiKemDecapsulateConstMeta,
-      argValues: [algorithm, ciphertext, secretKey],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKemApiKemDecapsulateConstMeta =>
@@ -2261,24 +3306,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<EncapsulationDto> crateApiKemApiKemEncapsulate(
-      {required TargetKemAlgorithm algorithm, required List<int> publicKey}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_kem_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(publicKey, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 57, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_encapsulation_dto,
-        decodeErrorData: sse_decode_String,
+  Future<EncapsulationDto> crateApiKemApiKemEncapsulate({
+    required TargetKemAlgorithm algorithm,
+    required List<int> publicKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_kem_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 67,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_encapsulation_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKemApiKemEncapsulateConstMeta,
+        argValues: [algorithm, publicKey],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiKemApiKemEncapsulateConstMeta,
-      argValues: [algorithm, publicKey],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiKemApiKemEncapsulateConstMeta =>
@@ -2288,30 +3341,72 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<NativeEncapsulationDto> crateApiNativeKeysApiNativeEncapsulate(
-      {required NativeKeyAlgorithm algorithm,
-      required List<int> publicKey,
-      required List<int> secondaryPublicKey,
-      required bool exportable}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_native_key_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(publicKey, serializer);
-        sse_encode_list_prim_u_8_loose(secondaryPublicKey, serializer);
-        sse_encode_bool(exportable, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 58, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto,
-        decodeErrorData: sse_decode_String,
+  Future<KeyPairDto> crateApiKemApiKemKeypairFromSeed({
+    required TargetKemAlgorithm algorithm,
+    required List<int> seed,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_kem_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(seed, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 68,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_key_pair_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiKemApiKemKeypairFromSeedConstMeta,
+        argValues: [algorithm, seed],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiNativeKeysApiNativeEncapsulateConstMeta,
-      argValues: [algorithm, publicKey, secondaryPublicKey, exportable],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiKemApiKemKeypairFromSeedConstMeta =>
+      const TaskConstMeta(
+        debugName: "kem_keypair_from_seed",
+        argNames: ["algorithm", "seed"],
+      );
+
+  @override
+  Future<NativeEncapsulationDto> crateApiNativeKeysApiNativeEncapsulate({
+    required NativeKeyAlgorithm algorithm,
+    required List<int> publicKey,
+    required List<int> secondaryPublicKey,
+    required bool exportable,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_native_key_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          sse_encode_list_prim_u_8_loose(secondaryPublicKey, serializer);
+          sse_encode_bool(exportable, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 69,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeEncapsulateConstMeta,
+        argValues: [algorithm, publicKey, secondaryPublicKey, exportable],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiNativeKeysApiNativeEncapsulateConstMeta =>
@@ -2321,32 +3416,79 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "algorithm",
           "publicKey",
           "secondaryPublicKey",
-          "exportable"
+          "exportable",
         ],
       );
 
   @override
-  Future<BenchmarkSuiteResult> crateApiBenchmarkApiRunBenchmarkSuite(
-      {required int kemIterations,
-      required int dsaIterations,
-      required int aeadIterations}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_u_32(kemIterations, serializer);
-        sse_encode_u_32(dsaIterations, serializer);
-        sse_encode_u_32(aeadIterations, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 59, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_benchmark_suite_result,
-        decodeErrorData: sse_decode_String,
+  Future<NativeKey> crateApiNativeKeysApiNativeKeyFromSeed({
+    required NativeKeyAlgorithm algorithm,
+    required List<int> seed,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_native_key_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(seed, serializer);
+          sse_encode_bool(exportable, serializer);
+          sse_encode_opt_list_native_key_usage(usage, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 70,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiNativeKeysApiNativeKeyFromSeedConstMeta,
+        argValues: [algorithm, seed, exportable, usage],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiBenchmarkApiRunBenchmarkSuiteConstMeta,
-      argValues: [kemIterations, dsaIterations, aeadIterations],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiNativeKeysApiNativeKeyFromSeedConstMeta =>
+      const TaskConstMeta(
+        debugName: "native_key_from_seed",
+        argNames: ["algorithm", "seed", "exportable", "usage"],
+      );
+
+  @override
+  Future<BenchmarkSuiteResult> crateApiBenchmarkApiRunBenchmarkSuite({
+    required int kemIterations,
+    required int dsaIterations,
+    required int aeadIterations,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_u_32(kemIterations, serializer);
+          sse_encode_u_32(dsaIterations, serializer);
+          sse_encode_u_32(aeadIterations, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 71,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_benchmark_suite_result,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiBenchmarkApiRunBenchmarkSuiteConstMeta,
+        argValues: [kemIterations, dsaIterations, aeadIterations],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiBenchmarkApiRunBenchmarkSuiteConstMeta =>
@@ -2356,49 +3498,56 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<SecurePackageDto> crateApiSecureMessagingApiSignThenEncrypt(
-      {required TargetDsaAlgorithm dsaAlgorithm,
-      required TargetHybridKemAlgorithm kemAlgorithm,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> message,
-      required List<int> senderDsaSecretKey,
-      required List<int> senderDsaPublicKey,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_dsa_algorithm(dsaAlgorithm, serializer);
-        sse_encode_target_hybrid_kem_algorithm(kemAlgorithm, serializer);
-        sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_list_prim_u_8_loose(senderDsaSecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 60, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_secure_package_dto,
-        decodeErrorData: sse_decode_String,
+  Future<SecurePackageDto> crateApiSecureMessagingApiSignThenEncrypt({
+    required TargetDsaAlgorithm dsaAlgorithm,
+    required TargetHybridKemAlgorithm kemAlgorithm,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> message,
+    required List<int> senderDsaSecretKey,
+    required List<int> senderDsaPublicKey,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_dsa_algorithm(dsaAlgorithm, serializer);
+          sse_encode_target_hybrid_kem_algorithm(kemAlgorithm, serializer);
+          sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(senderDsaSecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 72,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_secure_package_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSecureMessagingApiSignThenEncryptConstMeta,
+        argValues: [
+          dsaAlgorithm,
+          kemAlgorithm,
+          aeadAlgorithm,
+          message,
+          senderDsaSecretKey,
+          senderDsaPublicKey,
+          recipientMlkemPublicKey,
+          recipientX25519PublicKey,
+          associatedData,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSecureMessagingApiSignThenEncryptConstMeta,
-      argValues: [
-        dsaAlgorithm,
-        kemAlgorithm,
-        aeadAlgorithm,
-        message,
-        senderDsaSecretKey,
-        senderDsaPublicKey,
-        recipientMlkemPublicKey,
-        recipientX25519PublicKey,
-        associatedData
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSecureMessagingApiSignThenEncryptConstMeta =>
@@ -2413,32 +3562,142 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "senderDsaPublicKey",
           "recipientMlkemPublicKey",
           "recipientX25519PublicKey",
-          "associatedData"
+          "associatedData",
         ],
       );
 
   @override
-  Future<Uint8List> crateApiSlhDsaApiSlhDsaSign(
-      {required TargetSlhDsaAlgorithm algorithm,
-      required List<int> message,
-      required List<int> secretKey}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_list_prim_u_8_loose(secretKey, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 61, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<SlhDsaKeyPairDto> crateApiSlhDsaApiSlhDsaKeypairFromSeed({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> seed,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(seed, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 73,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_slh_dsa_key_pair_dto,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaKeypairFromSeedConstMeta,
+        argValues: [algorithm, seed],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSlhDsaApiSlhDsaSignConstMeta,
-      argValues: [algorithm, message, secretKey],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiSlhDsaApiSlhDsaKeypairFromSeedConstMeta =>
+      const TaskConstMeta(
+        debugName: "slh_dsa_keypair_from_seed",
+        argNames: ["algorithm", "seed"],
+      );
+
+  @override
+  Future<SignatureMetadataDto> crateApiSlhDsaApiSlhDsaMetadata({
+    required TargetSlhDsaAlgorithm algorithm,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 74,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_signature_metadata_dto,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaMetadataConstMeta,
+        argValues: [algorithm],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSlhDsaApiSlhDsaMetadataConstMeta =>
+      const TaskConstMeta(
+        debugName: "slh_dsa_metadata",
+        argNames: ["algorithm"],
+      );
+
+  @override
+  Future<Uint8List> crateApiSlhDsaApiSlhDsaPublicKey({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> secretKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 75,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaPublicKeyConstMeta,
+        argValues: [algorithm, secretKey],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSlhDsaApiSlhDsaPublicKeyConstMeta =>
+      const TaskConstMeta(
+        debugName: "slh_dsa_public_key",
+        argNames: ["algorithm", "secretKey"],
+      );
+
+  @override
+  Future<Uint8List> crateApiSlhDsaApiSlhDsaSign({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> secretKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 76,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaSignConstMeta,
+        argValues: [algorithm, message, secretKey],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiSlhDsaApiSlhDsaSignConstMeta =>
@@ -2448,29 +3707,133 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<bool> crateApiSlhDsaApiSlhDsaVerify(
-      {required TargetSlhDsaAlgorithm algorithm,
-      required List<int> message,
-      required List<int> signature,
-      required List<int> publicKey}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_list_prim_u_8_loose(signature, serializer);
-        sse_encode_list_prim_u_8_loose(publicKey, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 62, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_bool,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiSlhDsaApiSlhDsaSignPrehashed({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> secretKey,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(digest, serializer);
+          sse_encode_target_hash_algorithm(hash, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          sse_encode_target_signature_randomness(randomness, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 77,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaSignPrehashedConstMeta,
+        argValues: [algorithm, digest, hash, secretKey, context, randomness],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSlhDsaApiSlhDsaVerifyConstMeta,
-      argValues: [algorithm, message, signature, publicKey],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiSlhDsaApiSlhDsaSignPrehashedConstMeta =>
+      const TaskConstMeta(
+        debugName: "slh_dsa_sign_prehashed",
+        argNames: [
+          "algorithm",
+          "digest",
+          "hash",
+          "secretKey",
+          "context",
+          "randomness",
+        ],
+      );
+
+  @override
+  Future<Uint8List> crateApiSlhDsaApiSlhDsaSignWithOptions({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> secretKey,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(secretKey, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          sse_encode_target_signature_randomness(randomness, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 78,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaSignWithOptionsConstMeta,
+        argValues: [algorithm, message, secretKey, context, randomness],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSlhDsaApiSlhDsaSignWithOptionsConstMeta =>
+      const TaskConstMeta(
+        debugName: "slh_dsa_sign_with_options",
+        argNames: [
+          "algorithm",
+          "message",
+          "secretKey",
+          "context",
+          "randomness",
+        ],
+      );
+
+  @override
+  Future<bool> crateApiSlhDsaApiSlhDsaVerify({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> signature,
+    required List<int> publicKey,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(signature, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 79,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaVerifyConstMeta,
+        argValues: [algorithm, message, signature, publicKey],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiSlhDsaApiSlhDsaVerifyConstMeta =>
@@ -2480,24 +3843,123 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiStreamingApiStreamAeadDecrypt(
-      {required List<int> key, required List<int> encryptedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(key, serializer);
-        sse_encode_list_prim_u_8_loose(encryptedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 63, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<bool> crateApiSlhDsaApiSlhDsaVerifyPrehashed({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> signature,
+    required List<int> publicKey,
+    required List<int> context,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(digest, serializer);
+          sse_encode_target_hash_algorithm(hash, serializer);
+          sse_encode_list_prim_u_8_loose(signature, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 80,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaVerifyPrehashedConstMeta,
+        argValues: [algorithm, digest, hash, signature, publicKey, context],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiStreamingApiStreamAeadDecryptConstMeta,
-      argValues: [key, encryptedData],
-      apiImpl: this,
-    ));
+    );
+  }
+
+  TaskConstMeta get kCrateApiSlhDsaApiSlhDsaVerifyPrehashedConstMeta =>
+      const TaskConstMeta(
+        debugName: "slh_dsa_verify_prehashed",
+        argNames: [
+          "algorithm",
+          "digest",
+          "hash",
+          "signature",
+          "publicKey",
+          "context",
+        ],
+      );
+
+  @override
+  Future<bool> crateApiSlhDsaApiSlhDsaVerifyWithContext({
+    required TargetSlhDsaAlgorithm algorithm,
+    required List<int> message,
+    required List<int> signature,
+    required List<int> publicKey,
+    required List<int> context,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_slh_dsa_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_list_prim_u_8_loose(signature, serializer);
+          sse_encode_list_prim_u_8_loose(publicKey, serializer);
+          sse_encode_list_prim_u_8_loose(context, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 81,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSlhDsaApiSlhDsaVerifyWithContextConstMeta,
+        argValues: [algorithm, message, signature, publicKey, context],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSlhDsaApiSlhDsaVerifyWithContextConstMeta =>
+      const TaskConstMeta(
+        debugName: "slh_dsa_verify_with_context",
+        argNames: ["algorithm", "message", "signature", "publicKey", "context"],
+      );
+
+  @override
+  Future<Uint8List> crateApiStreamingApiStreamAeadDecrypt({
+    required List<int> key,
+    required List<int> encryptedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(key, serializer);
+          sse_encode_list_prim_u_8_loose(encryptedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 82,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiStreamingApiStreamAeadDecryptConstMeta,
+        argValues: [key, encryptedData],
+        apiImpl: this,
+      ),
+    );
   }
 
   TaskConstMeta get kCrateApiStreamingApiStreamAeadDecryptConstMeta =>
@@ -2507,29 +3969,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiStreamingApiStreamAeadEncrypt(
-      {required TargetAeadAlgorithm algorithm,
-      required List<int> key,
-      required List<int> plaintext,
-      int? chunkSize}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_target_aead_algorithm(algorithm, serializer);
-        sse_encode_list_prim_u_8_loose(key, serializer);
-        sse_encode_list_prim_u_8_loose(plaintext, serializer);
-        sse_encode_opt_box_autoadd_u_32(chunkSize, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 64, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiStreamingApiStreamAeadEncrypt({
+    required TargetAeadAlgorithm algorithm,
+    required List<int> key,
+    required List<int> plaintext,
+    int? chunkSize,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_target_aead_algorithm(algorithm, serializer);
+          sse_encode_list_prim_u_8_loose(key, serializer);
+          sse_encode_list_prim_u_8_loose(plaintext, serializer);
+          sse_encode_opt_box_autoadd_u_32(chunkSize, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 83,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiStreamingApiStreamAeadEncryptConstMeta,
+        argValues: [algorithm, key, plaintext, chunkSize],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiStreamingApiStreamAeadEncryptConstMeta,
-      argValues: [algorithm, key, plaintext, chunkSize],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiStreamingApiStreamAeadEncryptConstMeta =>
@@ -2539,64 +4008,71 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<Uint8List> crateApiSecureMessagingApiVerifyThenDecrypt(
-      {required int version,
-      required List<int> packageMlkemCiphertext,
-      required List<int> packageX25519EphemeralPk,
-      required List<int> packageEncryptedPayload,
-      required List<int> packageSignature,
-      required TargetDsaAlgorithm dsaAlgorithm,
-      required TargetHybridKemAlgorithm kemAlgorithm,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> recipientMlkemSecretKey,
-      required List<int> recipientX25519SecretKey,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_u_8(version, serializer);
-        sse_encode_list_prim_u_8_loose(packageMlkemCiphertext, serializer);
-        sse_encode_list_prim_u_8_loose(packageX25519EphemeralPk, serializer);
-        sse_encode_list_prim_u_8_loose(packageEncryptedPayload, serializer);
-        sse_encode_list_prim_u_8_loose(packageSignature, serializer);
-        sse_encode_target_dsa_algorithm(dsaAlgorithm, serializer);
-        sse_encode_target_hybrid_kem_algorithm(kemAlgorithm, serializer);
-        sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
-        sse_encode_list_prim_u_8_loose(recipientMlkemSecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientX25519SecretKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
-        sse_encode_list_prim_u_8_loose(associatedData, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 65, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+  Future<Uint8List> crateApiSecureMessagingApiVerifyThenDecrypt({
+    required int version,
+    required List<int> packageMlkemCiphertext,
+    required List<int> packageX25519EphemeralPk,
+    required List<int> packageEncryptedPayload,
+    required List<int> packageSignature,
+    required TargetDsaAlgorithm dsaAlgorithm,
+    required TargetHybridKemAlgorithm kemAlgorithm,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> recipientMlkemSecretKey,
+    required List<int> recipientX25519SecretKey,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_u_8(version, serializer);
+          sse_encode_list_prim_u_8_loose(packageMlkemCiphertext, serializer);
+          sse_encode_list_prim_u_8_loose(packageX25519EphemeralPk, serializer);
+          sse_encode_list_prim_u_8_loose(packageEncryptedPayload, serializer);
+          sse_encode_list_prim_u_8_loose(packageSignature, serializer);
+          sse_encode_target_dsa_algorithm(dsaAlgorithm, serializer);
+          sse_encode_target_hybrid_kem_algorithm(kemAlgorithm, serializer);
+          sse_encode_target_aead_algorithm(aeadAlgorithm, serializer);
+          sse_encode_list_prim_u_8_loose(recipientMlkemSecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientX25519SecretKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientMlkemPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(recipientX25519PublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(senderDsaPublicKey, serializer);
+          sse_encode_list_prim_u_8_loose(associatedData, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 84,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSecureMessagingApiVerifyThenDecryptConstMeta,
+        argValues: [
+          version,
+          packageMlkemCiphertext,
+          packageX25519EphemeralPk,
+          packageEncryptedPayload,
+          packageSignature,
+          dsaAlgorithm,
+          kemAlgorithm,
+          aeadAlgorithm,
+          recipientMlkemSecretKey,
+          recipientX25519SecretKey,
+          recipientMlkemPublicKey,
+          recipientX25519PublicKey,
+          senderDsaPublicKey,
+          associatedData,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSecureMessagingApiVerifyThenDecryptConstMeta,
-      argValues: [
-        version,
-        packageMlkemCiphertext,
-        packageX25519EphemeralPk,
-        packageEncryptedPayload,
-        packageSignature,
-        dsaAlgorithm,
-        kemAlgorithm,
-        aeadAlgorithm,
-        recipientMlkemSecretKey,
-        recipientX25519SecretKey,
-        recipientMlkemPublicKey,
-        recipientX25519PublicKey,
-        senderDsaPublicKey,
-        associatedData
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSecureMessagingApiVerifyThenDecryptConstMeta =>
@@ -2616,82 +4092,93 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "recipientMlkemPublicKey",
           "recipientX25519PublicKey",
           "senderDsaPublicKey",
-          "associatedData"
+          "associatedData",
         ],
       );
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_NativeEncapsulationDto => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto;
+  get rust_arc_increment_strong_count_NativeEncapsulationDto => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_NativeEncapsulationDto => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto;
+  get rust_arc_decrement_strong_count_NativeEncapsulationDto => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_NativeKey => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey;
+  get rust_arc_increment_strong_count_NativeKey => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_NativeKey => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey;
+  get rust_arc_decrement_strong_count_NativeKey => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey;
 
   @protected
   NativeEncapsulationDto
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeEncapsulationDtoImpl.frbInternalDcoDecode(
-        raw as List<dynamic>);
+      raw as List<dynamic>,
+    );
   }
 
   @protected
   NativeKey
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeKeyImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   NativeEncapsulationDto
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          dynamic raw) {
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeEncapsulationDtoImpl.frbInternalDcoDecode(
-        raw as List<dynamic>);
+      raw as List<dynamic>,
+    );
   }
 
   @protected
   NativeEncapsulationDto
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          dynamic raw) {
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeEncapsulationDtoImpl.frbInternalDcoDecode(
-        raw as List<dynamic>);
+      raw as List<dynamic>,
+    );
   }
 
   @protected
   NativeKey
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          dynamic raw) {
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeKeyImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   NativeEncapsulationDto
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeEncapsulationDtoImpl.frbInternalDcoDecode(
-        raw as List<dynamic>);
+      raw as List<dynamic>,
+    );
   }
 
   @protected
   NativeKey
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return NativeKeyImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
@@ -2739,7 +4226,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   EncryptThenSignPackageDto
-      dco_decode_box_autoadd_encrypt_then_sign_package_dto(dynamic raw) {
+  dco_decode_box_autoadd_encrypt_then_sign_package_dto(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_encrypt_then_sign_package_dto(raw);
   }
@@ -2782,7 +4269,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   EncryptThenSignPackageDto dco_decode_encrypt_then_sign_package_dto(
-      dynamic raw) {
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
     if (arr.length != 8)
@@ -2940,6 +4428,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  SignatureMetadataDto dco_decode_signature_metadata_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return SignatureMetadataDto(
+      name: dco_decode_String(arr[0]),
+      publicKeyLength: dco_decode_u_32(arr[1]),
+      secretKeyLength: dco_decode_u_32(arr[2]),
+      signatureLength: dco_decode_u_32(arr[3]),
+      seedLength: dco_decode_u_32(arr[4]),
+      securityCategory: dco_decode_u_8(arr[5]),
+    );
+  }
+
+  @protected
   SlhDsaKeyPairDto dco_decode_slh_dsa_key_pair_dto(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -2994,6 +4498,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TargetSignatureRandomness dco_decode_target_signature_randomness(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return TargetSignatureRandomness.values[raw as int];
+  }
+
+  @protected
   TargetSlhDsaAlgorithm dco_decode_target_slh_dsa_algorithm(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return TargetSlhDsaAlgorithm.values[raw as int];
@@ -3031,65 +4543,86 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   NativeEncapsulationDto
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeEncapsulationDtoImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   NativeKey
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeKeyImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   NativeEncapsulationDto
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeEncapsulationDtoImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   NativeEncapsulationDto
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeEncapsulationDtoImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   NativeKey
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeKeyImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   NativeEncapsulationDto
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeEncapsulationDtoImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   NativeKey
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return NativeKeyImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
@@ -3109,25 +4642,28 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_avgUs = sse_decode_u_64(deserializer);
     var var_opsPerSec = sse_decode_f_64(deserializer);
     return BenchmarkResult(
-        operation: var_operation,
-        algorithm: var_algorithm,
-        iterations: var_iterations,
-        totalUs: var_totalUs,
-        avgUs: var_avgUs,
-        opsPerSec: var_opsPerSec);
+      operation: var_operation,
+      algorithm: var_algorithm,
+      iterations: var_iterations,
+      totalUs: var_totalUs,
+      avgUs: var_avgUs,
+      opsPerSec: var_opsPerSec,
+    );
   }
 
   @protected
   BenchmarkSuiteResult sse_decode_benchmark_suite_result(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_results = sse_decode_list_benchmark_result(deserializer);
     var var_platform = sse_decode_String(deserializer);
     var var_totalDurationMs = sse_decode_u_64(deserializer);
     return BenchmarkSuiteResult(
-        results: var_results,
-        platform: var_platform,
-        totalDurationMs: var_totalDurationMs);
+      results: var_results,
+      platform: var_platform,
+      totalDurationMs: var_totalDurationMs,
+    );
   }
 
   @protected
@@ -3138,15 +4674,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   EncryptThenSignPackageDto
-      sse_decode_box_autoadd_encrypt_then_sign_package_dto(
-          SseDeserializer deserializer) {
+  sse_decode_box_autoadd_encrypt_then_sign_package_dto(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_encrypt_then_sign_package_dto(deserializer));
   }
 
   @protected
   SecurePackageDto sse_decode_box_autoadd_secure_package_dto(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_secure_package_dto(deserializer));
   }
@@ -3171,12 +4709,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_ciphertext = sse_decode_list_prim_u_8_strict(deserializer);
     var var_sharedSecret = sse_decode_list_prim_u_8_strict(deserializer);
     return EncapsulationDto(
-        ciphertext: var_ciphertext, sharedSecret: var_sharedSecret);
+      ciphertext: var_ciphertext,
+      sharedSecret: var_sharedSecret,
+    );
   }
 
   @protected
   EncryptThenSignPackageDto sse_decode_encrypt_then_sign_package_dto(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_version = sse_decode_u_8(deserializer);
     var var_mlkemCiphertext = sse_decode_list_prim_u_8_strict(deserializer);
@@ -3187,14 +4728,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_kemAlgorithm = sse_decode_target_hybrid_kem_algorithm(deserializer);
     var var_aeadAlgorithm = sse_decode_target_aead_algorithm(deserializer);
     return EncryptThenSignPackageDto(
-        version: var_version,
-        mlkemCiphertext: var_mlkemCiphertext,
-        x25519EphemeralPk: var_x25519EphemeralPk,
-        encryptedPayload: var_encryptedPayload,
-        signature: var_signature,
-        dsaAlgorithm: var_dsaAlgorithm,
-        kemAlgorithm: var_kemAlgorithm,
-        aeadAlgorithm: var_aeadAlgorithm);
+      version: var_version,
+      mlkemCiphertext: var_mlkemCiphertext,
+      x25519EphemeralPk: var_x25519EphemeralPk,
+      encryptedPayload: var_encryptedPayload,
+      signature: var_signature,
+      dsaAlgorithm: var_dsaAlgorithm,
+      kemAlgorithm: var_kemAlgorithm,
+      aeadAlgorithm: var_aeadAlgorithm,
+    );
   }
 
   @protected
@@ -3205,30 +4747,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   HybridEncapsulationDto sse_decode_hybrid_encapsulation_dto(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_mlkemCiphertext = sse_decode_list_prim_u_8_strict(deserializer);
     var var_x25519EphemeralPk = sse_decode_list_prim_u_8_strict(deserializer);
     var var_sharedSecret = sse_decode_list_prim_u_8_strict(deserializer);
     return HybridEncapsulationDto(
-        mlkemCiphertext: var_mlkemCiphertext,
-        x25519EphemeralPk: var_x25519EphemeralPk,
-        sharedSecret: var_sharedSecret);
+      mlkemCiphertext: var_mlkemCiphertext,
+      x25519EphemeralPk: var_x25519EphemeralPk,
+      sharedSecret: var_sharedSecret,
+    );
   }
 
   @protected
   HybridKeyPairDto sse_decode_hybrid_key_pair_dto(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_mlkemPublicKey = sse_decode_list_prim_u_8_strict(deserializer);
     var var_x25519PublicKey = sse_decode_list_prim_u_8_strict(deserializer);
     var var_mlkemSecretKey = sse_decode_list_prim_u_8_strict(deserializer);
     var var_x25519SecretKey = sse_decode_list_prim_u_8_strict(deserializer);
     return HybridKeyPairDto(
-        mlkemPublicKey: var_mlkemPublicKey,
-        x25519PublicKey: var_x25519PublicKey,
-        mlkemSecretKey: var_mlkemSecretKey,
-        x25519SecretKey: var_x25519SecretKey);
+      mlkemPublicKey: var_mlkemPublicKey,
+      x25519PublicKey: var_x25519PublicKey,
+      mlkemSecretKey: var_mlkemSecretKey,
+      x25519SecretKey: var_x25519SecretKey,
+    );
   }
 
   @protected
@@ -3259,7 +4805,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<BenchmarkResult> sse_decode_list_benchmark_result(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -3272,7 +4819,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<Uint8List> sse_decode_list_list_prim_u_8_strict(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -3285,7 +4833,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<NativeKeyUsage> sse_decode_list_native_key_usage(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -3316,12 +4865,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_secretKey = sse_decode_list_prim_u_8_strict(deserializer);
     var var_secondarySecretKey = sse_decode_list_prim_u_8_strict(deserializer);
     return NativeExportDto(
-        secretKey: var_secretKey, secondarySecretKey: var_secondarySecretKey);
+      secretKey: var_secretKey,
+      secondarySecretKey: var_secondarySecretKey,
+    );
   }
 
   @protected
   NativeKeyAlgorithm sse_decode_native_key_algorithm(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return NativeKeyAlgorithm.values[inner];
@@ -3347,7 +4899,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<NativeKeyUsage>? sse_decode_opt_list_native_key_usage(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
@@ -3368,18 +4921,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_kemAlgorithm = sse_decode_target_hybrid_kem_algorithm(deserializer);
     var var_aeadAlgorithm = sse_decode_target_aead_algorithm(deserializer);
     return SecurePackageDto(
-        version: var_version,
-        mlkemCiphertext: var_mlkemCiphertext,
-        x25519EphemeralPk: var_x25519EphemeralPk,
-        encryptedPayload: var_encryptedPayload,
-        dsaAlgorithm: var_dsaAlgorithm,
-        kemAlgorithm: var_kemAlgorithm,
-        aeadAlgorithm: var_aeadAlgorithm);
+      version: var_version,
+      mlkemCiphertext: var_mlkemCiphertext,
+      x25519EphemeralPk: var_x25519EphemeralPk,
+      encryptedPayload: var_encryptedPayload,
+      dsaAlgorithm: var_dsaAlgorithm,
+      kemAlgorithm: var_kemAlgorithm,
+      aeadAlgorithm: var_aeadAlgorithm,
+    );
+  }
+
+  @protected
+  SignatureMetadataDto sse_decode_signature_metadata_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_publicKeyLength = sse_decode_u_32(deserializer);
+    var var_secretKeyLength = sse_decode_u_32(deserializer);
+    var var_signatureLength = sse_decode_u_32(deserializer);
+    var var_seedLength = sse_decode_u_32(deserializer);
+    var var_securityCategory = sse_decode_u_8(deserializer);
+    return SignatureMetadataDto(
+      name: var_name,
+      publicKeyLength: var_publicKeyLength,
+      secretKeyLength: var_secretKeyLength,
+      signatureLength: var_signatureLength,
+      seedLength: var_seedLength,
+      securityCategory: var_securityCategory,
+    );
   }
 
   @protected
   SlhDsaKeyPairDto sse_decode_slh_dsa_key_pair_dto(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_publicKey = sse_decode_list_prim_u_8_strict(deserializer);
     var var_secretKey = sse_decode_list_prim_u_8_strict(deserializer);
@@ -3388,7 +4964,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   TargetAeadAlgorithm sse_decode_target_aead_algorithm(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return TargetAeadAlgorithm.values[inner];
@@ -3396,7 +4973,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   TargetDsaAlgorithm sse_decode_target_dsa_algorithm(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return TargetDsaAlgorithm.values[inner];
@@ -3404,7 +4982,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   TargetHashAlgorithm sse_decode_target_hash_algorithm(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return TargetHashAlgorithm.values[inner];
@@ -3419,7 +4998,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   TargetHybridKemAlgorithm sse_decode_target_hybrid_kem_algorithm(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return TargetHybridKemAlgorithm.values[inner];
@@ -3427,7 +5007,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   TargetKemAlgorithm sse_decode_target_kem_algorithm(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return TargetKemAlgorithm.values[inner];
@@ -3441,8 +5022,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TargetSignatureRandomness sse_decode_target_signature_randomness(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return TargetSignatureRandomness.values[inner];
+  }
+
+  @protected
   TargetSlhDsaAlgorithm sse_decode_target_slh_dsa_algorithm(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return TargetSlhDsaAlgorithm.values[inner];
@@ -3479,69 +5070,93 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          NativeEncapsulationDto self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    NativeEncapsulationDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as NativeEncapsulationDtoImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as NativeEncapsulationDtoImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          NativeKey self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    NativeKey self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as NativeKeyImpl).frbInternalSseEncode(move: true), serializer);
+      (self as NativeKeyImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          NativeEncapsulationDto self, SseSerializer serializer) {
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    NativeEncapsulationDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as NativeEncapsulationDtoImpl).frbInternalSseEncode(move: false),
-        serializer);
+      (self as NativeEncapsulationDtoImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          NativeEncapsulationDto self, SseSerializer serializer) {
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    NativeEncapsulationDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as NativeEncapsulationDtoImpl).frbInternalSseEncode(move: false),
-        serializer);
+      (self as NativeEncapsulationDtoImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          NativeKey self, SseSerializer serializer) {
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    NativeKey self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as NativeKeyImpl).frbInternalSseEncode(move: false), serializer);
+      (self as NativeKeyImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
-          NativeEncapsulationDto self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeEncapsulationDto(
+    NativeEncapsulationDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as NativeEncapsulationDtoImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as NativeEncapsulationDtoImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
-          NativeKey self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNativeKey(
+    NativeKey self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as NativeKeyImpl).frbInternalSseEncode(move: null), serializer);
+      (self as NativeKeyImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
@@ -3552,7 +5167,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_benchmark_result(
-      BenchmarkResult self, SseSerializer serializer) {
+    BenchmarkResult self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.operation, serializer);
     sse_encode_String(self.algorithm, serializer);
@@ -3564,7 +5181,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_benchmark_suite_result(
-      BenchmarkSuiteResult self, SseSerializer serializer) {
+    BenchmarkSuiteResult self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_benchmark_result(self.results, serializer);
     sse_encode_String(self.platform, serializer);
@@ -3579,14 +5198,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_box_autoadd_encrypt_then_sign_package_dto(
-      EncryptThenSignPackageDto self, SseSerializer serializer) {
+    EncryptThenSignPackageDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_encrypt_then_sign_package_dto(self, serializer);
   }
 
   @protected
   void sse_encode_box_autoadd_secure_package_dto(
-      SecurePackageDto self, SseSerializer serializer) {
+    SecurePackageDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_secure_package_dto(self, serializer);
   }
@@ -3599,7 +5222,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_dsa_key_pair_dto(
-      DsaKeyPairDto self, SseSerializer serializer) {
+    DsaKeyPairDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(self.publicKey, serializer);
     sse_encode_list_prim_u_8_strict(self.secretKey, serializer);
@@ -3607,7 +5232,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_encapsulation_dto(
-      EncapsulationDto self, SseSerializer serializer) {
+    EncapsulationDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(self.ciphertext, serializer);
     sse_encode_list_prim_u_8_strict(self.sharedSecret, serializer);
@@ -3615,7 +5242,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_encrypt_then_sign_package_dto(
-      EncryptThenSignPackageDto self, SseSerializer serializer) {
+    EncryptThenSignPackageDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_8(self.version, serializer);
     sse_encode_list_prim_u_8_strict(self.mlkemCiphertext, serializer);
@@ -3635,7 +5264,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_hybrid_encapsulation_dto(
-      HybridEncapsulationDto self, SseSerializer serializer) {
+    HybridEncapsulationDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(self.mlkemCiphertext, serializer);
     sse_encode_list_prim_u_8_strict(self.x25519EphemeralPk, serializer);
@@ -3644,7 +5275,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_hybrid_key_pair_dto(
-      HybridKeyPairDto self, SseSerializer serializer) {
+    HybridKeyPairDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(self.mlkemPublicKey, serializer);
     sse_encode_list_prim_u_8_strict(self.x25519PublicKey, serializer);
@@ -3676,7 +5309,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_benchmark_result(
-      List<BenchmarkResult> self, SseSerializer serializer) {
+    List<BenchmarkResult> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -3686,7 +5321,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_list_prim_u_8_strict(
-      List<Uint8List> self, SseSerializer serializer) {
+    List<Uint8List> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -3696,7 +5333,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_native_key_usage(
-      List<NativeKeyUsage> self, SseSerializer serializer) {
+    List<NativeKeyUsage> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -3706,16 +5345,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_prim_u_8_loose(
-      List<int> self, SseSerializer serializer) {
+    List<int> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
-    serializer.buffer
-        .putUint8List(self is Uint8List ? self : Uint8List.fromList(self));
+    serializer.buffer.putUint8List(
+      self is Uint8List ? self : Uint8List.fromList(self),
+    );
   }
 
   @protected
   void sse_encode_list_prim_u_8_strict(
-      Uint8List self, SseSerializer serializer) {
+    Uint8List self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putUint8List(self);
@@ -3723,7 +5367,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_native_export_dto(
-      NativeExportDto self, SseSerializer serializer) {
+    NativeExportDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(self.secretKey, serializer);
     sse_encode_list_prim_u_8_strict(self.secondarySecretKey, serializer);
@@ -3731,14 +5377,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_native_key_algorithm(
-      NativeKeyAlgorithm self, SseSerializer serializer) {
+    NativeKeyAlgorithm self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
 
   @protected
   void sse_encode_native_key_usage(
-      NativeKeyUsage self, SseSerializer serializer) {
+    NativeKeyUsage self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
@@ -3755,7 +5405,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_opt_list_native_key_usage(
-      List<NativeKeyUsage>? self, SseSerializer serializer) {
+    List<NativeKeyUsage>? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -3766,7 +5418,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_secure_package_dto(
-      SecurePackageDto self, SseSerializer serializer) {
+    SecurePackageDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_8(self.version, serializer);
     sse_encode_list_prim_u_8_strict(self.mlkemCiphertext, serializer);
@@ -3778,8 +5432,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_signature_metadata_dto(
+    SignatureMetadataDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_u_32(self.publicKeyLength, serializer);
+    sse_encode_u_32(self.secretKeyLength, serializer);
+    sse_encode_u_32(self.signatureLength, serializer);
+    sse_encode_u_32(self.seedLength, serializer);
+    sse_encode_u_8(self.securityCategory, serializer);
+  }
+
+  @protected
   void sse_encode_slh_dsa_key_pair_dto(
-      SlhDsaKeyPairDto self, SseSerializer serializer) {
+    SlhDsaKeyPairDto self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(self.publicKey, serializer);
     sse_encode_list_prim_u_8_strict(self.secretKey, serializer);
@@ -3787,56 +5457,81 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_target_aead_algorithm(
-      TargetAeadAlgorithm self, SseSerializer serializer) {
+    TargetAeadAlgorithm self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
 
   @protected
   void sse_encode_target_dsa_algorithm(
-      TargetDsaAlgorithm self, SseSerializer serializer) {
+    TargetDsaAlgorithm self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
 
   @protected
   void sse_encode_target_hash_algorithm(
-      TargetHashAlgorithm self, SseSerializer serializer) {
+    TargetHashAlgorithm self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
 
   @protected
   void sse_encode_target_hkdf_hash(
-      TargetHkdfHash self, SseSerializer serializer) {
+    TargetHkdfHash self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
 
   @protected
   void sse_encode_target_hybrid_kem_algorithm(
-      TargetHybridKemAlgorithm self, SseSerializer serializer) {
+    TargetHybridKemAlgorithm self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
 
   @protected
   void sse_encode_target_kem_algorithm(
-      TargetKemAlgorithm self, SseSerializer serializer) {
+    TargetKemAlgorithm self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
 
   @protected
   void sse_encode_target_native_aead(
-      TargetNativeAead self, SseSerializer serializer) {
+    TargetNativeAead self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_target_signature_randomness(
+    TargetSignatureRandomness self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
 
   @protected
   void sse_encode_target_slh_dsa_algorithm(
-      TargetSlhDsaAlgorithm self, SseSerializer serializer) {
+    TargetSlhDsaAlgorithm self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
@@ -3876,59 +5571,72 @@ class NativeEncapsulationDtoImpl extends RustOpaque
     implements NativeEncapsulationDto {
   // Not to be used by end users
   NativeEncapsulationDtoImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   NativeEncapsulationDtoImpl.frbInternalSseDecode(
-      BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount: RustLib
-        .instance.api.rust_arc_increment_strong_count_NativeEncapsulationDto,
+        .instance
+        .api
+        .rust_arc_increment_strong_count_NativeEncapsulationDto,
     rustArcDecrementStrongCount: RustLib
-        .instance.api.rust_arc_decrement_strong_count_NativeEncapsulationDto,
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_NativeEncapsulationDto,
     rustArcDecrementStrongCountPtr: RustLib
-        .instance.api.rust_arc_decrement_strong_count_NativeEncapsulationDtoPtr,
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_NativeEncapsulationDtoPtr,
   );
 
   Uint8List get ciphertext => RustLib.instance.api
-          .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertext(
+      .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetCiphertext(
         that: this,
       );
 
   NativeKey get sharedSecret => RustLib.instance.api
-          .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecret(
+      .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetSharedSecret(
         that: this,
       );
 
   Uint8List get x25519EphemeralPk => RustLib.instance.api
-          .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPk(
+      .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorGetX25519EphemeralPk(
         that: this,
       );
 
   set ciphertext(Uint8List ciphertext) => RustLib.instance.api
       .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetCiphertext(
-          that: this, ciphertext: ciphertext);
+        that: this,
+        ciphertext: ciphertext,
+      );
 
   set sharedSecret(NativeKey sharedSecret) => RustLib.instance.api
       .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetSharedSecret(
-          that: this, sharedSecret: sharedSecret);
+        that: this,
+        sharedSecret: sharedSecret,
+      );
 
   set x25519EphemeralPk(Uint8List x25519EphemeralPk) => RustLib.instance.api
       .crateApiNativeKeysApiNativeEncapsulationDtoAutoAccessorSetX25519EphemeralPk(
-          that: this, x25519EphemeralPk: x25519EphemeralPk);
+        that: this,
+        x25519EphemeralPk: x25519EphemeralPk,
+      );
 }
 
 @sealed
 class NativeKeyImpl extends RustOpaque implements NativeKey {
   // Not to be used by end users
   NativeKeyImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   NativeKeyImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
@@ -3941,117 +5649,169 @@ class NativeKeyImpl extends RustOpaque implements NativeKey {
 
   /// Idempotent: waits for any current operation and zeroizes owned secret storage.
   Future<void> close() =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyClose(
-        that: this,
-      );
+      RustLib.instance.api.crateApiNativeKeysApiNativeKeyClose(that: this);
 
-  Future<NativeKey> decapsulate(
-          {required List<int> ciphertext,
-          required List<int> x25519EphemeralPk}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyDecapsulate(
-          that: this,
-          ciphertext: ciphertext,
-          x25519EphemeralPk: x25519EphemeralPk);
+  Future<NativeKey> decapsulate({
+    required List<int> ciphertext,
+    required List<int> x25519EphemeralPk,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyDecapsulate(
+    that: this,
+    ciphertext: ciphertext,
+    x25519EphemeralPk: x25519EphemeralPk,
+  );
 
-  Future<Uint8List> decrypt(
-          {required List<int> ciphertext, required List<int> associatedData}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyDecrypt(
-          that: this, ciphertext: ciphertext, associatedData: associatedData);
+  Future<Uint8List> decrypt({
+    required List<int> ciphertext,
+    required List<int> associatedData,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyDecrypt(
+    that: this,
+    ciphertext: ciphertext,
+    associatedData: associatedData,
+  );
 
-  Future<Uint8List> decryptAndVerify(
-          {required SecurePackageDto package,
-          required List<int> senderDsaPublicKey,
-          required List<int> associatedData}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyDecryptAndVerify(
-          that: this,
-          package: package,
-          senderDsaPublicKey: senderDsaPublicKey,
-          associatedData: associatedData);
+  Future<Uint8List> decryptAndVerify({
+    required SecurePackageDto package,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyDecryptAndVerify(
+    that: this,
+    package: package,
+    senderDsaPublicKey: senderDsaPublicKey,
+    associatedData: associatedData,
+  );
 
   /// Child output cannot be exported if the parent was non-exportable.
-  Future<NativeKey> deriveAead(
-          {required TargetNativeAead algorithm,
-          required List<int> context,
-          required int keyIndex,
-          required bool exportable}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyDeriveAead(
-          that: this,
-          algorithm: algorithm,
-          context: context,
-          keyIndex: keyIndex,
-          exportable: exportable);
+  Future<NativeKey> deriveAead({
+    required TargetNativeAead algorithm,
+    required List<int> context,
+    required int keyIndex,
+    required bool exportable,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyDeriveAead(
+    that: this,
+    algorithm: algorithm,
+    context: context,
+    keyIndex: keyIndex,
+    exportable: exportable,
+  );
 
-  Future<Uint8List> encrypt(
-          {required List<int> plaintext, required List<int> associatedData}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyEncrypt(
-          that: this, plaintext: plaintext, associatedData: associatedData);
+  /// Domain-separated PQC child generation; only master-seed handles can derive pairs.
+  Future<NativeKey> deriveKeyPair({
+    required NativeKeyAlgorithm algorithm,
+    required List<int> context,
+    required int keyIndex,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyDeriveKeyPair(
+    that: this,
+    algorithm: algorithm,
+    context: context,
+    keyIndex: keyIndex,
+    exportable: exportable,
+    usage: usage,
+  );
 
-  Future<EncryptThenSignPackageDto> encryptAndSign(
-          {required List<int> message,
-          required TargetHybridKemAlgorithm recipientAlgorithm,
-          required List<int> recipientMlkemPublicKey,
-          required List<int> recipientX25519PublicKey,
-          required TargetAeadAlgorithm aeadAlgorithm,
-          required List<int> associatedData}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyEncryptAndSign(
-          that: this,
-          message: message,
-          recipientAlgorithm: recipientAlgorithm,
-          recipientMlkemPublicKey: recipientMlkemPublicKey,
-          recipientX25519PublicKey: recipientX25519PublicKey,
-          aeadAlgorithm: aeadAlgorithm,
-          associatedData: associatedData);
+  Future<Uint8List> encrypt({
+    required List<int> plaintext,
+    required List<int> associatedData,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyEncrypt(
+    that: this,
+    plaintext: plaintext,
+    associatedData: associatedData,
+  );
 
-  Future<NativeExportDto> exportSecret() =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyExportSecret(
-        that: this,
-      );
+  Future<EncryptThenSignPackageDto> encryptAndSign({
+    required List<int> message,
+    required TargetHybridKemAlgorithm recipientAlgorithm,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> associatedData,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyEncryptAndSign(
+    that: this,
+    message: message,
+    recipientAlgorithm: recipientAlgorithm,
+    recipientMlkemPublicKey: recipientMlkemPublicKey,
+    recipientX25519PublicKey: recipientX25519PublicKey,
+    aeadAlgorithm: aeadAlgorithm,
+    associatedData: associatedData,
+  );
+
+  Future<NativeExportDto> exportSecret() => RustLib.instance.api
+      .crateApiNativeKeysApiNativeKeyExportSecret(that: this);
 
   Future<Uint8List> publicKey() =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyPublicKey(
-        that: this,
-      );
+      RustLib.instance.api.crateApiNativeKeysApiNativeKeyPublicKey(that: this);
 
-  Future<Uint8List> secondaryPublicKey() =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeySecondaryPublicKey(
-        that: this,
-      );
+  Future<Uint8List> secondaryPublicKey() => RustLib.instance.api
+      .crateApiNativeKeysApiNativeKeySecondaryPublicKey(that: this);
 
   Future<Uint8List> sign({required List<int> message}) => RustLib.instance.api
       .crateApiNativeKeysApiNativeKeySign(that: this, message: message);
 
-  Future<SecurePackageDto> signAndEncrypt(
-          {required List<int> message,
-          required TargetHybridKemAlgorithm recipientAlgorithm,
-          required List<int> recipientMlkemPublicKey,
-          required List<int> recipientX25519PublicKey,
-          required TargetAeadAlgorithm aeadAlgorithm,
-          required List<int> associatedData}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeySignAndEncrypt(
-          that: this,
-          message: message,
-          recipientAlgorithm: recipientAlgorithm,
-          recipientMlkemPublicKey: recipientMlkemPublicKey,
-          recipientX25519PublicKey: recipientX25519PublicKey,
-          aeadAlgorithm: aeadAlgorithm,
-          associatedData: associatedData);
+  Future<SecurePackageDto> signAndEncrypt({
+    required List<int> message,
+    required TargetHybridKemAlgorithm recipientAlgorithm,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> associatedData,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeySignAndEncrypt(
+    that: this,
+    message: message,
+    recipientAlgorithm: recipientAlgorithm,
+    recipientMlkemPublicKey: recipientMlkemPublicKey,
+    recipientX25519PublicKey: recipientX25519PublicKey,
+    aeadAlgorithm: aeadAlgorithm,
+    associatedData: associatedData,
+  );
+
+  Future<Uint8List> signPrehashed({
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeySignPrehashed(
+    that: this,
+    digest: digest,
+    hash: hash,
+    context: context,
+    randomness: randomness,
+  );
+
+  Future<Uint8List> signWithOptions({
+    required List<int> message,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeySignWithOptions(
+    that: this,
+    message: message,
+    context: context,
+    randomness: randomness,
+  );
 
   Future<Uint8List> streamDecrypt({required List<int> ciphertext}) =>
       RustLib.instance.api.crateApiNativeKeysApiNativeKeyStreamDecrypt(
-          that: this, ciphertext: ciphertext);
+        that: this,
+        ciphertext: ciphertext,
+      );
 
-  Future<Uint8List> streamEncrypt(
-          {required List<int> plaintext, int? chunkSize}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyStreamEncrypt(
-          that: this, plaintext: plaintext, chunkSize: chunkSize);
+  Future<Uint8List> streamEncrypt({
+    required List<int> plaintext,
+    int? chunkSize,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyStreamEncrypt(
+    that: this,
+    plaintext: plaintext,
+    chunkSize: chunkSize,
+  );
 
-  Future<Uint8List> verifyAndDecrypt(
-          {required EncryptThenSignPackageDto package,
-          required List<int> senderDsaPublicKey,
-          required List<int> associatedData}) =>
-      RustLib.instance.api.crateApiNativeKeysApiNativeKeyVerifyAndDecrypt(
-          that: this,
-          package: package,
-          senderDsaPublicKey: senderDsaPublicKey,
-          associatedData: associatedData);
+  Future<Uint8List> verifyAndDecrypt({
+    required EncryptThenSignPackageDto package,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  }) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyVerifyAndDecrypt(
+    that: this,
+    package: package,
+    senderDsaPublicKey: senderDsaPublicKey,
+    associatedData: associatedData,
+  );
 }

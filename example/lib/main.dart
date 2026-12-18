@@ -106,7 +106,7 @@ Future<void> runExample({void Function(String) writeLog = log}) async {
   );
 
   // =========================================================
-  // 3. SPHINCS+ (historical SLH-DSA API names) [NEW in 0.0.2]
+  // 3. SLH-DSA (FIPS 205)
   // =========================================================
   writeLog('--- 3. SLH-DSA (FIPS 205) ---');
   final slhAlgo = SlhDsaAlgorithm.slhDsaSha2_128f; // NIST Security Category 1
@@ -413,7 +413,7 @@ Future<void> runExample({void Function(String) writeLog = log}) async {
     '[SCOPE] These logs confirm only the displayed operations and rejection cases.',
   );
   writeLog(
-    '[SCOPE] They do not establish full standards conformance, complete memory erasure, or closure of every prior finding.',
+    '[SCOPE] See doc/security-verification.md for the complete release test matrix.',
   );
 
   writeLog('=============================================');

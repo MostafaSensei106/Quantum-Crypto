@@ -4,47 +4,139 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
+import 'hash_api.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+import 'signature_api.dart';
 
 // These functions are ignored because they are not marked as `pub`: `strategy`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `eq`, `fmt`, `from`, `from`
 
 /// Generate an SLH-DSA key pair for `algorithm`.
-Future<SlhDsaKeyPairDto> generateSlhDsaKeypair(
-        {required TargetSlhDsaAlgorithm algorithm}) =>
-    RustLib.instance.api
-        .crateApiSlhDsaApiGenerateSlhDsaKeypair(algorithm: algorithm);
+Future<SlhDsaKeyPairDto> generateSlhDsaKeypair({
+  required TargetSlhDsaAlgorithm algorithm,
+}) => RustLib.instance.api.crateApiSlhDsaApiGenerateSlhDsaKeypair(
+  algorithm: algorithm,
+);
 
 /// Sign `message`; returns detached signature bytes (message NOT included).
-Future<Uint8List> slhDsaSign(
-        {required TargetSlhDsaAlgorithm algorithm,
-        required List<int> message,
-        required List<int> secretKey}) =>
-    RustLib.instance.api.crateApiSlhDsaApiSlhDsaSign(
-        algorithm: algorithm, message: message, secretKey: secretKey);
+Future<Uint8List> slhDsaSign({
+  required TargetSlhDsaAlgorithm algorithm,
+  required List<int> message,
+  required List<int> secretKey,
+}) => RustLib.instance.api.crateApiSlhDsaApiSlhDsaSign(
+  algorithm: algorithm,
+  message: message,
+  secretKey: secretKey,
+);
 
 /// Verify a detached `signature` over `message`.
 /// Returns `Ok(false)`  not an error  when the signature is invalid.
-Future<bool> slhDsaVerify(
-        {required TargetSlhDsaAlgorithm algorithm,
-        required List<int> message,
-        required List<int> signature,
-        required List<int> publicKey}) =>
-    RustLib.instance.api.crateApiSlhDsaApiSlhDsaVerify(
-        algorithm: algorithm,
-        message: message,
-        signature: signature,
-        publicKey: publicKey);
+Future<bool> slhDsaVerify({
+  required TargetSlhDsaAlgorithm algorithm,
+  required List<int> message,
+  required List<int> signature,
+  required List<int> publicKey,
+}) => RustLib.instance.api.crateApiSlhDsaApiSlhDsaVerify(
+  algorithm: algorithm,
+  message: message,
+  signature: signature,
+  publicKey: publicKey,
+);
+
+/// Describe the canonical algorithm encodings.
+Future<SignatureMetadataDto> slhDsaMetadata({
+  required TargetSlhDsaAlgorithm algorithm,
+}) =>
+    RustLib.instance.api.crateApiSlhDsaApiSlhDsaMetadata(algorithm: algorithm);
+
+/// Reproduce a key pair from the canonical algorithm seed.
+Future<SlhDsaKeyPairDto> slhDsaKeypairFromSeed({
+  required TargetSlhDsaAlgorithm algorithm,
+  required List<int> seed,
+}) => RustLib.instance.api.crateApiSlhDsaApiSlhDsaKeypairFromSeed(
+  algorithm: algorithm,
+  seed: seed,
+);
+
+/// Recover the public key from a serialized signing key.
+Future<Uint8List> slhDsaPublicKey({
+  required TargetSlhDsaAlgorithm algorithm,
+  required List<int> secretKey,
+}) => RustLib.instance.api.crateApiSlhDsaApiSlhDsaPublicKey(
+  algorithm: algorithm,
+  secretKey: secretKey,
+);
+
+/// Detached signature with an explicit FIPS context and randomness policy.
+Future<Uint8List> slhDsaSignWithOptions({
+  required TargetSlhDsaAlgorithm algorithm,
+  required List<int> message,
+  required List<int> secretKey,
+  required List<int> context,
+  required TargetSignatureRandomness randomness,
+}) => RustLib.instance.api.crateApiSlhDsaApiSlhDsaSignWithOptions(
+  algorithm: algorithm,
+  message: message,
+  secretKey: secretKey,
+  context: context,
+  randomness: randomness,
+);
+
+/// Verify a detached signature in the supplied FIPS context.
+Future<bool> slhDsaVerifyWithContext({
+  required TargetSlhDsaAlgorithm algorithm,
+  required List<int> message,
+  required List<int> signature,
+  required List<int> publicKey,
+  required List<int> context,
+}) => RustLib.instance.api.crateApiSlhDsaApiSlhDsaVerifyWithContext(
+  algorithm: algorithm,
+  message: message,
+  signature: signature,
+  publicKey: publicKey,
+  context: context,
+);
+
+/// Sign a precomputed digest; this function does not hash the input again.
+Future<Uint8List> slhDsaSignPrehashed({
+  required TargetSlhDsaAlgorithm algorithm,
+  required List<int> digest,
+  required TargetHashAlgorithm hash,
+  required List<int> secretKey,
+  required List<int> context,
+  required TargetSignatureRandomness randomness,
+}) => RustLib.instance.api.crateApiSlhDsaApiSlhDsaSignPrehashed(
+  algorithm: algorithm,
+  digest: digest,
+  hash: hash,
+  secretKey: secretKey,
+  context: context,
+  randomness: randomness,
+);
+
+/// Verify a HashML-DSA or HashSLH-DSA signature over a precomputed digest.
+Future<bool> slhDsaVerifyPrehashed({
+  required TargetSlhDsaAlgorithm algorithm,
+  required List<int> digest,
+  required TargetHashAlgorithm hash,
+  required List<int> signature,
+  required List<int> publicKey,
+  required List<int> context,
+}) => RustLib.instance.api.crateApiSlhDsaApiSlhDsaVerifyPrehashed(
+  algorithm: algorithm,
+  digest: digest,
+  hash: hash,
+  signature: signature,
+  publicKey: publicKey,
+  context: context,
+);
 
 /// FFI-safe SLH-DSA key pair: raw public bytes + raw secret bytes.
 class SlhDsaKeyPairDto {
   final Uint8List publicKey;
   final Uint8List secretKey;
 
-  const SlhDsaKeyPairDto({
-    required this.publicKey,
-    required this.secretKey,
-  });
+  const SlhDsaKeyPairDto({required this.publicKey, required this.secretKey});
 
   @override
   int get hashCode => publicKey.hashCode ^ secretKey.hashCode;
@@ -60,13 +152,16 @@ class SlhDsaKeyPairDto {
 
 /// SLH-DSA SHA-2 fast parameter sets (FIPS 205).
 enum TargetSlhDsaAlgorithm {
-  /// SLH-DSA-SHA2-128f  NIST security level 1.
   slhDsaSha2128F,
-
-  /// SLH-DSA-SHA2-192f  NIST security level 3.
   slhDsaSha2192F,
-
-  /// SLH-DSA-SHA2-256f  NIST security level 5.
   slhDsaSha2256F,
-  ;
+  slhDsaSha2128S,
+  slhDsaSha2192S,
+  slhDsaSha2256S,
+  slhDsaShake128F,
+  slhDsaShake128S,
+  slhDsaShake192F,
+  slhDsaShake192S,
+  slhDsaShake256F,
+  slhDsaShake256S,
 }

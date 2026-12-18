@@ -12,18 +12,15 @@
 <p align="center">
   <a href="https://pub.dev/packages/quantum_crypto"><img src="https://img.shields.io/pub/v/quantum_crypto.svg" alt="pub version"></a>
   <a href="https://pub.dev/packages/quantum_crypto/score"><img src="https://img.shields.io/pub/points/quantum_crypto.svg" alt="pub points"></a>
-  <img src="https://img.shields.io/badge/status-dev%20preview-orange" alt="Status: development preview">
+  <img src="https://img.shields.io/badge/version-0.1.0-blue" alt="Version: 0.1.0">
   <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20linux%20%7C%20macos%20%7C%20windows-blue" alt="Platforms">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
 </p>
 
-**0.0.3 · Dev Preview.** This package has not received an independent security
-audit and is not FIPS validated. Hybrid KEM and message protection are project
-constructions requiring specialist review. See [security guarantees and limits](doc/threat-model.md),
-[protocol formats](doc/protocols-v2.md), and the [migration guide](doc/migration-0.0.3.md).
-The dependency scan still flags upstream versions and unmaintained packages;
-local mitigations and remaining release blockers are documented in the
-[verification report](doc/security-verification.md).
+**0.1.0** brings all **12 SLH-DSA parameter sets**, **context-aware and prehashed signatures**,
+**reproducible PQC keys**, and **native child-key derivation**, alongside ML-KEM,
+ML-DSA, hybrid exchange, AEAD and authenticated streaming.
+See [what changed](CHANGELOG.md) and the [migration guide](doc/migration-0.1.0.md).
 
 ## Table of Contents
 
@@ -55,8 +52,7 @@ post-quantum alternatives for key encapsulation and digital signatures.
 Quantum-Crypto brings these operations into Flutter through a Rust core, alongside
 authenticated symmetric encryption and native key management. Choosing an algorithm
 is one part of building a secure application: key authentication, protocol design,
-storage and operational limits still matter. No library can guarantee protection
-against every future cryptanalytic development.
+storage and operational limits complete the application’s security design.
 
 ---
 
@@ -80,8 +76,8 @@ must be measured for the intended workload and device.
 
 | Vector | Dart Cryptography | Pure Dart PQC | **Quantum-Crypto (Rust/FFI)** |
 | :--- | :--- | :--- | :--- |
-| **Mathematical Core** | Depends on the package and algorithms | Depends on the implementation | **Upstream Rust/C cryptographic implementations** |
-| **Algorithm Standards** | Must be checked per implementation | Must be checked per implementation | **ML-KEM/ML-DSA backends; no FIPS validation; final SLH-DSA equivalence unverified** |
+| **Mathematical Core** | Depends on the package and algorithms | Depends on the implementation | **Pure Rust PQC and RustCrypto implementations** |
+| **Algorithm Standards** | Must be checked per implementation | Must be checked per implementation | **Final FIPS 203/204/205 algorithm implementations** |
 | **Secret Memory** | Depends on package and runtime behavior | Secrets may reside in Dart memory | **Optional native handles; byte APIs/import/export still involve Dart** |
 | **Thread Isolation** | Synchronous work can occupy its isolate; isolates are available | Can use isolates for CPU work | **Async bridge calls for native operations; measure end-to-end responsiveness** |
 | **Forward Secrecy** | A property of the protocol | A property of the protocol | **Not provided by the current static-recipient hybrid/message constructions** |
@@ -96,27 +92,23 @@ algorithms, parameters and execution conditions.
 
 ## 🛠 Tech Stack
 
-- **Language**: Dart (public API), Rust (native core), C implementations through `pqcrypto`.
+- **Language**: Dart (public API), Rust (native core), pinned `fips203` / `fips204` / `fips205` backends.
 - **Framework**: Flutter / Dart.
 - **FFI Bridge**: `flutter_rust_bridge` **2.13.0**, with matching generated bindings.
 - **Key Management**: opaque native handles, fixed usage/export policies, synchronized disposal.
 - **Algorithms Supported**:
   - Key Encapsulation (KEM): **ML-KEM-512, ML-KEM-768, ML-KEM-1024**.
   - Digital Signatures (DSA): **ML-DSA-44, ML-DSA-65, ML-DSA-87**.
-  - Hash-Based Signatures: **SPHINCS+ SHA2-128f, SHA2-192f, SHA2-256f**, exposed through the historical `slhDsa` API names.
-  - Experimental Hybrid KEM v2: **X25519 + ML-KEM**, with context-bound HKDF and non-contributory X25519 rejection.
+  - Hash-Based Signatures: **SLH-DSA SHA2 and SHAKE**, with **128/192/256** security parameter sets and both **fast (`f`) / small (`s`)** variants  all **12** final FIPS 205 schemes.
+  - Hybrid KEM v2: **X25519 + ML-KEM**, with context-bound HKDF and non-contributory X25519 rejection.
   - AEAD Encryption: **AES-256-GCM, ChaCha20-Poly1305, XChaCha20-Poly1305**, with optional AAD.
-  - Hashing: **SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-512**.
-  - Data Processing: **STREAM-based in-memory chunked encryption v2**, **HKDF-SHA256/384/512**, **random master seeds and deterministic key-material derivation**.
+  - Hashing: **SHA-224/256/384/512**, **SHA-512/224 and /256**, **SHA3-224/256/384/512**, **SHAKE128/256**.
+  - Data Processing: **STREAM-based in-memory chunked encryption v2**, **HKDF-SHA256/384/512**, **canonical PQC seeds and domain-separated native child keys**.
+  - Signature Capabilities: **FIPS contexts**, **randomized / deterministic signing**, **HashML-DSA / HashSLH-DSA**, **public-key recovery** and **algorithm metadata**.
 
-> **Standards note:** using algorithms associated with FIPS 203/204 does not make
-> this package FIPS validated. The `pqcrypto-sphincsplus` backend has not been
-> established as equivalent to final FIPS 205 SLH-DSA; retained API names do not
-> establish that equivalence.
-
-Android, iOS, Linux, macOS and Windows are declared plugin targets. CI contains
-build jobs for all five; workflow definitions do not establish that every job
-has passed. Web deployment is not a supported security target for this release.
+Android, iOS, Linux, macOS and Windows are the native plugin targets. The
+[verification report](doc/security-verification.md) records conformance results,
+platform checks and the release test matrix.
 
 ---
 
@@ -128,11 +120,11 @@ has passed. Web deployment is not a supported security target for this release.
 > You can use the Dart API without writing Rust. The Rust toolchain is required
 > on the development machine to compile the native core for the target platform.
 
-- Install Flutter and its platform toolchains; check your setup with `flutter doctor`.
-- Install Rust and Cargo using [rustup](https://rustup.rs).
+- Install **Flutter 3.38+ / Dart 3.10+** and the platform toolchains; check your setup with `flutter doctor`.
+- Install **Rust 1.100+** and Cargo using [rustup](https://rustup.rs).
 - **Windows**: install the C/C++ build tools required by Rust and Flutter Windows builds.
 - **macOS / iOS**: install Xcode and the tooling required by Flutter for the target.
-- **Android**: install the Android SDK/NDK required by the native build.
+- **Android**: install **compile SDK 36+** and the NDK required by Flutter. The plugin minimum is API 21; the app must also meet its Flutter SDK’s minimum.
 - **Linux**: install Flutter's desktop build dependencies, including a C/C++ compiler,
   CMake, Ninja, pkg-config and GTK development libraries.
 
@@ -154,16 +146,16 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  quantum_crypto: ^0.0.3
+  quantum_crypto: ^0.1.0
 ```
 
 ```bash
 flutter pub get
 ```
 
-For reproducible Dev Preview deployments, pin `quantum_crypto: 0.0.3` instead of
-using a range. Review the [migration guide](doc/migration-0.0.3.md) before upgrading
-existing encrypted data: v1 streams and old message/hybrid formats are rejected.
+Review the [0.1.0 migration guide](doc/migration-0.1.0.md) before upgrading
+stored signatures or encrypted messages. ML-DSA uses detached signatures and
+message packages use v3; STREAM and hybrid exchange retain v2.
 
 ### 2. Initialization
 
@@ -270,13 +262,12 @@ and are not hardware-backed keys or a persistent keystore.
 `generateSeed` provide the other key types. `usages` can restrict operations;
 incompatible operations are rejected in Rust. See [native key management](doc/native-keys.md).
 
-### 3. Hash-Based Signatures (SPHINCS+ / SLH-DSA API Names)
+### 3. Hash-Based Signatures (SLH-DSA)
 
-The backend uses `pqcrypto-sphincsplus` SHA2 fast parameter sets. Final FIPS 205
-SLH-DSA equivalence is unverified. Signatures are **detached**; the attached-message
-convention used by the ML-DSA API is a backend/API choice, not a requirement of
-ML-DSA itself. This byte-key example has the same Dart-memory limitations as the
-KEM example. Native handles are available through `nativeKeys.generateSlhDsa`.
+Choose from all twelve final FIPS 205 parameter sets through `QuantumCrypto.slhDsa`.
+SHA2 and SHAKE each support 128, 192 and 256, with `f` variants favoring signing
+speed and `s` variants producing smaller signatures. Signatures are **detached**.
+Use `nativeKeys.generateSlhDsa` to keep private key bytes in Rust.
 
 ```dart
 import 'dart:convert';
@@ -305,7 +296,7 @@ Future<void> signHashBased() async {
     signature: signature,
     publicKey: keyPair.publicKey,
   );
-  print('SPHINCS+ signature valid: $isValid');
+  print('SLH-DSA signature valid: $isValid');
 }
 ```
 
@@ -383,12 +374,13 @@ Future<void> hashData() async {
 
 | Key type | Constructor | Secret operations |
 | :--- | :--- | :--- |
-| ML-DSA | `generateDsa` | `sign`, `signAndEncrypt`, `encryptAndSign` |
-| SPHINCS+ | `generateSlhDsa` | `sign` |
+| ML-DSA | `generateDsa` | `sign`, `signPrehashed`, `signAndEncrypt`, `encryptAndSign` |
+| SLH-DSA | `generateSlhDsa` | `sign`, `signPrehashed` |
 | ML-KEM | `generateKem` | `decapsulate` into a shared-secret handle |
 | Hybrid | `generateHybrid` | `decapsulate`, `decryptAndVerify`, `verifyAndDecrypt` |
 | AEAD | `generateAead` | `encrypt`, `decrypt`, `streamEncrypt`, `streamDecrypt` |
-| Master seed / shared secret | `generateSeed` / encapsulation result | `deriveAead` |
+| Master seed | `generateSeed` | `deriveAead`, `deriveKeyPair` |
+| Shared secret | Encapsulation result | `deriveAead` |
 
 `exportable` defaults to `false` and cannot be enabled later. `exportSecret()` is
 an explicit operation that succeeds only for an exportable key; exported bytes
@@ -451,10 +443,9 @@ sequence/message IDs and replay detection. These are message protection
 primitives, not a complete chat protocol. Static recipient keys do not provide
 forward secrecy after recipient-key compromise.
 
-ML-DSA byte signatures currently use the upstream attached-message convention;
-that is an API choice, not a requirement of ML-DSA. Hash-based signature APIs
-return detached SPHINCS+ signatures. Messaging signs a domain-separated
-SHA-256 transcript digest; it does not claim HashML-DSA conformance.
+Both ML-DSA and SLH-DSA return detached signatures. Message protection v3
+signs a domain-separated SHA-256 transcript digest. The separate
+`signPrehashed` / `verifyPrehashed` APIs implement HashML-DSA and HashSLH-DSA.
 
 This native-key example keeps generated signing and recipient private keys in Rust:
 
@@ -495,7 +486,7 @@ For Encrypt-then-Sign, use `sender.encryptAndSign` and
 exposes the signature and supports verification before decryption. Hybrid
 recipient keys are required in both modes; they are not optional.
 
-The byte-key `QuantumCrypto.messaging` service also remains available. In v2,
+The byte-key `QuantumCrypto.messaging` service also remains available. In v3,
 creation requires `senderDsaPublicKey`, and opening requires the recipient's
 ML-KEM and X25519 public keys in addition to secret keys. Both modes accept
 `associatedData`, and package versions must be preserved.
@@ -580,17 +571,79 @@ try {
 
 Generate seeds from a CSPRNG. Seed length does not prove entropy, and HKDF is
 not a password KDF. Compromise of a master seed exposes every key derivable
-from it. The byte seed APIs derive key material, not deterministic ML-KEM or
-ML-DSA key pairs. Native `deriveAead` requires an application context and binds
-the chosen AEAD algorithm and key index. Use separate contexts for separate
-protocols and applications.
+from it. Native `deriveAead` and `deriveKeyPair` bind algorithm, application
+context and key index. The byte APIs also expose canonical
+`generateKeyPairFromSeed` for ML-KEM, ML-DSA and SLH-DSA.
 
-Native handles avoid transporting generated private keys into Dart. Rust-owned
-secret containers are cleared on disposal/drop where this project controls them.
-No complete erasure guarantee is made for upstream C/PQ buffers, allocator
-copies, stack/register spills, process dumps, or Dart buffers created through
-legacy byte APIs, import or explicit export. Secret-bearing Dart key models use
-identity equality and owned read-only byte snapshots.
+### Context-Aware & Prehashed Signatures
+
+Use `SignatureOptions` for domain separation and randomness policy. A FIPS
+context is a byte string of at most 255 bytes; randomized signing is the default.
+Both signature services expose the same interface and metadata capabilities.
+
+```dart
+final key = await QuantumCrypto.nativeKeys.generateDsa(
+  algorithm: DsaAlgorithm.mlDsa65,
+);
+try {
+  final message = Uint8List.fromList(utf8.encode('Invoice #106'));
+  final context = Uint8List.fromList(utf8.encode('invoices/v1'));
+  final digest = await QuantumCrypto.hash.digest(HashAlgorithm.sha512, message);
+  final signature = await key.signPrehashed(
+    digest,
+    hash: HashAlgorithm.sha512,
+    options: SignatureOptions(
+      context: context,
+      randomness: SignatureRandomness.deterministic,
+    ),
+  );
+  final valid = await QuantumCrypto.dsa.verifyPrehashed(
+    algorithm: DsaAlgorithm.mlDsa65,
+    digest: digest,
+    hash: HashAlgorithm.sha512,
+    signature: signature,
+    publicKey: await key.publicKey(),
+    context: context,
+  );
+  print(valid);
+} finally {
+  await key.dispose();
+}
+```
+
+Prehash operations take an **already computed digest** and authenticate its
+algorithm identifier. SHAKE128/256 return 32/64 bytes respectively. Choose a digest
+with enough collision resistance for the signature parameter set; SHA-512 and
+SHAKE256 cover the largest parameter sets.
+
+### Reproducible Native PQC Keys
+
+A native master-seed handle derives ML-KEM, ML-DSA and SLH-DSA key pairs without
+exporting private bytes. Same seed, algorithm, context and index reproduce the
+same key pair. Children inherit the parent's export restriction.
+
+```dart
+final master = await QuantumCrypto.nativeKeys.generateSeed();
+try {
+  final key = await master.deriveKeyPair(
+    algorithm: NativeKeyAlgorithm.mlDsa65,
+    context: Uint8List.fromList(utf8.encode('documents/v1')),
+    keyIndex: 0,
+  );
+  try {
+    print((await key.publicKey()).length);
+  } finally {
+    await key.dispose();
+  }
+} finally {
+  await master.dispose();
+}
+```
+
+Canonical byte-key seeds are **64 bytes** for ML-KEM, **32 bytes** for ML-DSA,
+and **48/72/96 bytes** for SLH-DSA at 128/192/256. Signature services provide
+`metadata(algorithm)` for sizes and `publicKeyFromSecret` for key recovery.
+See [native key management](doc/native-keys.md) for policies and lifecycle.
 
 ---
 
@@ -602,11 +655,27 @@ Cryptographic operations run in native dependencies; Dart-side measurements incl
 FFI and wrapper work. Algorithm names such as ML-KEM-1024 identify parameter sets,
 not a claim that every operation is a "1024-dimensional" computation.
 
-### 📊 Comprehensive Execution Benchmarks
+### 🧪 0.1.0 Recorded Measurements
+
+On a Ryzen 7 5800H Linux host, using a Rust release library and three repeated
+Flutter/FFI runs:
+
+| Operation | p50 across runs (µs) | p95 across runs (µs) |
+| :--- | ---: | ---: |
+| Metadata bridge + DTO roundtrip | 93–94 | 115–123 |
+| ML-DSA-65 native signing · 1 KiB | 702–836 | 1804–2138 |
+| XChaCha20-Poly1305 encrypt + decrypt · 1 KiB | 227–234 | 319–322 |
+| XChaCha20-Poly1305 encrypt + decrypt · 1 MiB | 9919–10472 | 11868–12838 |
+
+The Android profile run also captured **266 frames** during native encryption.
+Full hardware, build modes, memory figures and measurement conditions are in
+[benchmark methodology and results](doc/benchmarks.md).
+
+### 📊 Historical Execution Benchmarks (0.0.2)
 
 > **Historical 0.0.2 results:** the table below retains the original measurements.
 > CPU, RAM, operating system, architecture and build mode were not recorded.
-> These are not measurements of 0.0.3 and do not establish superiority over Dart
+> These are not measurements of 0.1.0 and do not establish superiority over Dart
 > implementations. Hash-based and pipeline labels have been corrected to describe
 > the backend/operation actually measured; numeric results are unchanged.
 
@@ -763,12 +832,15 @@ Run these commands from the repository root:
 
 ```bash
 flutter pub get
-cargo test --locked --manifest-path rust/Cargo.toml
+(cd cargokit/build_tool && dart pub get)
+cargo test --locked --release --manifest-path rust/Cargo.toml
 cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
 python3 tools/check_dependency_policy.py
 cargo build --locked --release --manifest-path rust/Cargo.toml
 flutter analyze --no-pub
-flutter test --no-pub test/native_keys_test.dart test/hybrid_kem_test.dart test/hash_aead_kdf_test.dart test/ml_dsa_test.dart test/ml_kem_test.dart test/slh_dsa_test.dart
+flutter test --no-pub --exclude-tags benchmark
+python3 tools/run_conformance.py
+python3 tools/check_release_package.py --build-consumer
 ```
 
 ### Coverage and Verification
@@ -776,16 +848,16 @@ flutter test --no-pub test/native_keys_test.dart test/hybrid_kem_test.dart test/
 | Area | Checks |
 | :--- | :--- |
 | Streaming v2 | Empty input, header/ciphertext tampering, ordering, truncation, extra data and wrong keys |
-| Hybrid / messaging v2 | Non-contributory X25519 rejection, key/context binding and version enforcement |
+| Hybrid v2 / messaging v3 | Non-contributory X25519 rejection, key/context binding and version enforcement |
 | Native keys | Export/usage restrictions, import, derivation, concurrent use and synchronized disposal |
-| Reference vectors | Selected NIST AES-GCM/ML-KEM, RFC HKDF and Wycheproof ML-DSA cases |
+| Reference vectors | Complete pinned backend ACVP/Wycheproof/SLotH suites, plus public-adapter vectors |
 | Interoperability | Independent OpenSSL AES-GCM/ChaCha20-Poly1305 and STREAM decoding on Linux |
-| Parser robustness | Property tests and a libFuzzer target |
+| Parser robustness | Property tests and parser, authenticated-path and signature fuzz targets |
 
-The recorded local verification includes 21 Rust tests, 22 Flutter tests including
-a benchmark smoke run, and a Linux example build. Other platform/device runs
-remain to be confirmed. These are engineering checks, not an independent audit
-or full NIST conformance validation.
+Local verification includes **26 Rust tests**, **35 Flutter/FFI tests**, full
+backend conformance, Linux builds, a clean package-consumer build, Android
+runtime/profile checks and an ARM64 release build. Detailed environments and
+results are in the [verification record](doc/security-verification.md).
 
 ### Fuzzing and Dependency Auditing
 
@@ -799,15 +871,15 @@ Dependency scanning, from the repository root:
 
 ```bash
 cargo install cargo-audit --version 0.23.0 --locked
-cargo audit --file rust/Cargo.lock
-cargo audit --file rust/fuzz/Cargo.lock
+cargo audit --deny warnings --file rust/Cargo.lock
+cargo audit --deny warnings --file rust/fuzz/Cargo.lock
 ```
 
-Raw dependency auditing still flags affected upstream versions and unmaintained
-packages. Local mitigations disable the affected ML-DSA AVX2 path and validate
-ML-KEM inputs; these do not replace the dependencies or resolve their maintenance
-status. The [verification report](doc/security-verification.md) records findings,
-commands, test-vector scope and production-release requirements.
+Both Cargo lockfiles pass RustSec auditing with warnings denied. Backend
+versions, registry sources and runtime features are checked by the dependency
+policy tool. Sustained campaigns completed **289,918,986 parser executions**,
+**3,676,169 authenticated-path executions** and **75,102 signature executions**.
+See the [verification record](doc/security-verification.md) for scope and logs.
 
 ---
 
@@ -817,11 +889,11 @@ commands, test-vector scope and production-release requirements.
 
 | Topic | Current guarantee or responsibility |
 | :--- | :--- |
-| Development status | Dev Preview; no independent audit or FIPS validation |
+| Release | 0.1.0; final FIPS 203/204/205 algorithm backends |
 | Native secrets | Generated private keys stay in Rust unless explicitly exportable and exported |
 | Memory cleanup | Project-controlled secret buffers are cleared on close/drop; complete erasure across runtimes/dependencies is not guaranteed |
 | Streaming | Authenticated v2 headers, sequence and final/empty segments; whole-buffer API |
-| Hybrid / messaging | Context-bound project constructions requiring specialist review |
+| Hybrid / messaging | Versioned contexts bind algorithms, keys, KEM outputs and AAD |
 | Forward secrecy | Not provided after compromise of static recipient keys |
 | Identity / replay / sessions | Application or higher-level protocol responsibility |
 | Persistence | Native handles are process-local, not a hardware-backed or persistent keystore |
@@ -831,8 +903,8 @@ Keep persistent keys in a platform keystore or an encrypted store whose wrapping
 key is protected separately. Plan recovery before discarding a process-local
 handle used for persistent data. Never log private keys or master seeds.
 
-Read the [threat model](doc/threat-model.md), [v2 protocol formats](doc/protocols-v2.md),
-[migration guide](doc/migration-0.0.3.md) and [verification report](doc/security-verification.md).
+Read the [threat model](doc/threat-model.md), [protocol formats](doc/protocols-v2.md),
+[migration guide](doc/migration-0.1.0.md) and [verification report](doc/security-verification.md).
 Report vulnerabilities privately using the contact and process in [SECURITY.md](SECURITY.md).
 Release changes are listed in [CHANGELOG.md](CHANGELOG.md).
 

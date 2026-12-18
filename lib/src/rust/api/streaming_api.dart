@@ -10,19 +10,23 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 /// Encrypt `plaintext` in chunks.
 ///
 /// * `chunk_size`  chunk size in bytes; defaults to 64 KiB when `None`.
-Future<Uint8List> streamAeadEncrypt(
-        {required TargetAeadAlgorithm algorithm,
-        required List<int> key,
-        required List<int> plaintext,
-        int? chunkSize}) =>
-    RustLib.instance.api.crateApiStreamingApiStreamAeadEncrypt(
-        algorithm: algorithm,
-        key: key,
-        plaintext: plaintext,
-        chunkSize: chunkSize);
+Future<Uint8List> streamAeadEncrypt({
+  required TargetAeadAlgorithm algorithm,
+  required List<int> key,
+  required List<int> plaintext,
+  int? chunkSize,
+}) => RustLib.instance.api.crateApiStreamingApiStreamAeadEncrypt(
+  algorithm: algorithm,
+  key: key,
+  plaintext: plaintext,
+  chunkSize: chunkSize,
+);
 
 /// Decrypt a stream produced by [`stream_aead_encrypt`].
-Future<Uint8List> streamAeadDecrypt(
-        {required List<int> key, required List<int> encryptedData}) =>
-    RustLib.instance.api.crateApiStreamingApiStreamAeadDecrypt(
-        key: key, encryptedData: encryptedData);
+Future<Uint8List> streamAeadDecrypt({
+  required List<int> key,
+  required List<int> encryptedData,
+}) => RustLib.instance.api.crateApiStreamingApiStreamAeadDecrypt(
+  key: key,
+  encryptedData: encryptedData,
+);

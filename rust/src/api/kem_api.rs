@@ -89,3 +89,14 @@ pub fn kem_decapsulate(
     let secret_key = zeroize::Zeroizing::new(secret_key);
     KemFactory::create_strategy(algorithm.into()).decapsulate(&ciphertext, &secret_key)
 }
+
+/// Generate a key pair from the canonical 64-byte FIPS 203 seed (d || z).
+pub fn kem_keypair_from_seed(
+    algorithm: TargetKemAlgorithm,
+    seed: Vec<u8>,
+) -> Result<KeyPairDto, String> {
+    let seed = zeroize::Zeroizing::new(seed);
+    KemFactory::create_strategy(algorithm.into())
+        .generate_from_seed(&seed)
+        .map(KeyPairDto::from)
+}

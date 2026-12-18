@@ -44,8 +44,6 @@ def main():
         command = ['cargo', 'test', '--release', '--manifest-path', str(source / 'Cargo.toml')]
         if locked.exists():
             command += ['--locked']
-        if name == 'fips205':
-            command += ['--no-default-features', '--features', 'default-rng,slh-dsa-sha2-128f,slh-dsa-sha2-192f,slh-dsa-sha2-256f']
         for target in targets:
             command += ['--test', target]
         command += ['--', '--nocapture']

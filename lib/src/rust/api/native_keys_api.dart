@@ -6,49 +6,69 @@
 import '../frb_generated.dart';
 import 'aead_api.dart';
 import 'dsa_api.dart';
+import 'hash_api.dart';
 import 'hybrid_kem_api.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'secure_messaging_api.dart';
+import 'signature_api.dart';
 
-// These functions are ignored because they are not marked as `pub`: `aead`, `allowed`, `dsa`, `hybrid`, `kem`, `lock`, `new`, `require`, `shared_key`, `slh`
+// These functions are ignored because they are not marked as `pub`: `aead`, `allowed`, `dsa`, `hybrid`, `kem`, `lock`, `new`, `require`, `shared_key`, `signature_strategy`, `slh`, `validate_usage`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Material`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
 
-Future<NativeKey> generateNativeKey(
-        {required NativeKeyAlgorithm algorithm,
-        required bool exportable,
-        List<NativeKeyUsage>? usage}) =>
-    RustLib.instance.api.crateApiNativeKeysApiGenerateNativeKey(
-        algorithm: algorithm, exportable: exportable, usage: usage);
+Future<NativeKey> generateNativeKey({
+  required NativeKeyAlgorithm algorithm,
+  required bool exportable,
+  List<NativeKeyUsage>? usage,
+}) => RustLib.instance.api.crateApiNativeKeysApiGenerateNativeKey(
+  algorithm: algorithm,
+  exportable: exportable,
+  usage: usage,
+);
 
 /// Import explicitly crosses the Dart/native secret boundary. Validates key pairing.
-Future<NativeKey> importNativeKey(
-        {required NativeKeyAlgorithm algorithm,
-        required List<int> secretKey,
-        required List<int> secondarySecretKey,
-        required List<int> publicKey,
-        required List<int> secondaryPublicKey,
-        required bool exportable,
-        List<NativeKeyUsage>? usage}) =>
-    RustLib.instance.api.crateApiNativeKeysApiImportNativeKey(
-        algorithm: algorithm,
-        secretKey: secretKey,
-        secondarySecretKey: secondarySecretKey,
-        publicKey: publicKey,
-        secondaryPublicKey: secondaryPublicKey,
-        exportable: exportable,
-        usage: usage);
+Future<NativeKey> importNativeKey({
+  required NativeKeyAlgorithm algorithm,
+  required List<int> secretKey,
+  required List<int> secondarySecretKey,
+  required List<int> publicKey,
+  required List<int> secondaryPublicKey,
+  required bool exportable,
+  List<NativeKeyUsage>? usage,
+}) => RustLib.instance.api.crateApiNativeKeysApiImportNativeKey(
+  algorithm: algorithm,
+  secretKey: secretKey,
+  secondarySecretKey: secondarySecretKey,
+  publicKey: publicKey,
+  secondaryPublicKey: secondaryPublicKey,
+  exportable: exportable,
+  usage: usage,
+);
 
-Future<NativeEncapsulationDto> nativeEncapsulate(
-        {required NativeKeyAlgorithm algorithm,
-        required List<int> publicKey,
-        required List<int> secondaryPublicKey,
-        required bool exportable}) =>
-    RustLib.instance.api.crateApiNativeKeysApiNativeEncapsulate(
-        algorithm: algorithm,
-        publicKey: publicKey,
-        secondaryPublicKey: secondaryPublicKey,
-        exportable: exportable);
+Future<NativeEncapsulationDto> nativeEncapsulate({
+  required NativeKeyAlgorithm algorithm,
+  required List<int> publicKey,
+  required List<int> secondaryPublicKey,
+  required bool exportable,
+}) => RustLib.instance.api.crateApiNativeKeysApiNativeEncapsulate(
+  algorithm: algorithm,
+  publicKey: publicKey,
+  secondaryPublicKey: secondaryPublicKey,
+  exportable: exportable,
+);
+
+/// Canonical algorithm seed import; secrets remain native unless export was allowed.
+Future<NativeKey> nativeKeyFromSeed({
+  required NativeKeyAlgorithm algorithm,
+  required List<int> seed,
+  required bool exportable,
+  List<NativeKeyUsage>? usage,
+}) => RustLib.instance.api.crateApiNativeKeysApiNativeKeyFromSeed(
+  algorithm: algorithm,
+  seed: seed,
+  exportable: exportable,
+  usage: usage,
+);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NativeEncapsulationDto>>
 abstract class NativeEncapsulationDto implements RustOpaqueInterface {
@@ -70,34 +90,52 @@ abstract class NativeKey implements RustOpaqueInterface {
   /// Idempotent: waits for any current operation and zeroizes owned secret storage.
   Future<void> close();
 
-  Future<NativeKey> decapsulate(
-      {required List<int> ciphertext, required List<int> x25519EphemeralPk});
+  Future<NativeKey> decapsulate({
+    required List<int> ciphertext,
+    required List<int> x25519EphemeralPk,
+  });
 
-  Future<Uint8List> decrypt(
-      {required List<int> ciphertext, required List<int> associatedData});
+  Future<Uint8List> decrypt({
+    required List<int> ciphertext,
+    required List<int> associatedData,
+  });
 
-  Future<Uint8List> decryptAndVerify(
-      {required SecurePackageDto package,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData});
+  Future<Uint8List> decryptAndVerify({
+    required SecurePackageDto package,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  });
 
   /// Child output cannot be exported if the parent was non-exportable.
-  Future<NativeKey> deriveAead(
-      {required TargetNativeAead algorithm,
-      required List<int> context,
-      required int keyIndex,
-      required bool exportable});
+  Future<NativeKey> deriveAead({
+    required TargetNativeAead algorithm,
+    required List<int> context,
+    required int keyIndex,
+    required bool exportable,
+  });
 
-  Future<Uint8List> encrypt(
-      {required List<int> plaintext, required List<int> associatedData});
+  /// Domain-separated PQC child generation; only master-seed handles can derive pairs.
+  Future<NativeKey> deriveKeyPair({
+    required NativeKeyAlgorithm algorithm,
+    required List<int> context,
+    required int keyIndex,
+    required bool exportable,
+    List<NativeKeyUsage>? usage,
+  });
 
-  Future<EncryptThenSignPackageDto> encryptAndSign(
-      {required List<int> message,
-      required TargetHybridKemAlgorithm recipientAlgorithm,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> associatedData});
+  Future<Uint8List> encrypt({
+    required List<int> plaintext,
+    required List<int> associatedData,
+  });
+
+  Future<EncryptThenSignPackageDto> encryptAndSign({
+    required List<int> message,
+    required TargetHybridKemAlgorithm recipientAlgorithm,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> associatedData,
+  });
 
   Future<NativeExportDto> exportSecret();
 
@@ -107,23 +145,40 @@ abstract class NativeKey implements RustOpaqueInterface {
 
   Future<Uint8List> sign({required List<int> message});
 
-  Future<SecurePackageDto> signAndEncrypt(
-      {required List<int> message,
-      required TargetHybridKemAlgorithm recipientAlgorithm,
-      required List<int> recipientMlkemPublicKey,
-      required List<int> recipientX25519PublicKey,
-      required TargetAeadAlgorithm aeadAlgorithm,
-      required List<int> associatedData});
+  Future<SecurePackageDto> signAndEncrypt({
+    required List<int> message,
+    required TargetHybridKemAlgorithm recipientAlgorithm,
+    required List<int> recipientMlkemPublicKey,
+    required List<int> recipientX25519PublicKey,
+    required TargetAeadAlgorithm aeadAlgorithm,
+    required List<int> associatedData,
+  });
+
+  Future<Uint8List> signPrehashed({
+    required List<int> digest,
+    required TargetHashAlgorithm hash,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  });
+
+  Future<Uint8List> signWithOptions({
+    required List<int> message,
+    required List<int> context,
+    required TargetSignatureRandomness randomness,
+  });
 
   Future<Uint8List> streamDecrypt({required List<int> ciphertext});
 
-  Future<Uint8List> streamEncrypt(
-      {required List<int> plaintext, int? chunkSize});
+  Future<Uint8List> streamEncrypt({
+    required List<int> plaintext,
+    int? chunkSize,
+  });
 
-  Future<Uint8List> verifyAndDecrypt(
-      {required EncryptThenSignPackageDto package,
-      required List<int> senderDsaPublicKey,
-      required List<int> associatedData});
+  Future<Uint8List> verifyAndDecrypt({
+    required EncryptThenSignPackageDto package,
+    required List<int> senderDsaPublicKey,
+    required List<int> associatedData,
+  });
 }
 
 class NativeExportDto {
@@ -160,26 +215,22 @@ enum NativeKeyAlgorithm {
   sphincsSha2128F,
   sphincsSha2192F,
   sphincsSha2256F,
+  slhDsaSha2128S,
+  slhDsaSha2192S,
+  slhDsaSha2256S,
+  slhDsaShake128F,
+  slhDsaShake128S,
+  slhDsaShake192F,
+  slhDsaShake192S,
+  slhDsaShake256F,
+  slhDsaShake256S,
   aes256Gcm,
   chaCha20Poly1305,
   xChaCha20Poly1305,
   seed,
   sharedSecret,
-  ;
 }
 
-enum NativeKeyUsage {
-  sign,
-  decapsulate,
-  encrypt,
-  decrypt,
-  derive,
-  ;
-}
+enum NativeKeyUsage { sign, decapsulate, encrypt, decrypt, derive }
 
-enum TargetNativeAead {
-  aes256Gcm,
-  chaCha20Poly1305,
-  xChaCha20Poly1305,
-  ;
-}
+enum TargetNativeAead { aes256Gcm, chaCha20Poly1305, xChaCha20Poly1305 }

@@ -17,3 +17,5 @@ pub mod secure_messaging_api;
 pub mod seed_keygen_api;
 pub mod slh_dsa_api;
 pub mod streaming_api;
+
+pub mod signature_api;

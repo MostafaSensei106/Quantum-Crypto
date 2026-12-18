@@ -11,3 +11,5 @@ pub mod slhdsa;
 pub mod streaming;
 pub mod traits;
 pub mod zeroize;
+
+pub mod signatures;

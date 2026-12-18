@@ -1,8 +1,7 @@
-# Version 2 formats and constructions
+# Protocol formats: STREAM/hybrid v2 and messages v3
 
-These are project formats. Streaming uses RustCrypto's published STREAM
-construction; the hybrid and message compositions remain unaudited project
-constructions. No standards-conformance claim is made for those compositions.
+Streaming uses RustCrypto STREAM-BE32. Hybrid and message protection use the
+project constructions specified here.
 Integers below are unsigned, big-endian; `field(x)` is `u32(len(x)) || x`.
 Names are literal ASCII bytes, without a trailing NUL. Unknown versions fail.
 
@@ -52,7 +51,7 @@ See [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html) and
 
 ## Message protection
 
-Both DTOs include explicit `version=2`, ML-KEM ciphertext, X25519 ephemeral
+Both DTOs include explicit `version=3`, ML-KEM ciphertext, X25519 ephemeral
 public key, encrypted payload and suite enums. Encrypt-then-Sign also includes
 a signature. Public keys and application AAD are supplied by callers and must
 match at both ends. Their authenticity is an application responsibility.
@@ -60,18 +59,18 @@ match at both ends. Their authenticity is an application responsibility.
 DSA IDs: ML-DSA-44=0, 65=1, 87=2. KEM/AEAD IDs are those above. Composition
 IDs: Sign-then-Encrypt=0, Encrypt-then-Sign=1.
 
-Canonical context is `"Quantum-Crypto/Message/v2" || 2:u8 || mode:u8 || dsa:u8
+Canonical context is `"Quantum-Crypto/Message/v3" || 3:u8 || mode:u8 || dsa:u8
 || kem:u8 || aead:u8 || field(sender_dsa_pk) || field(recipient_mlkem_pk)
 || field(recipient_x25519_pk) || field(versioned_mlkem_ct)
 || field(ephemeral_x25519_pk) || field(application_aad)`.
 Let `C = SHA256(canonical_context)`.
 
-The signed input is `SHA256("Quantum-Crypto/Message/v2/signature" || C
+The signed input is `SHA256("Quantum-Crypto/Message/v3/signature" || C
 || body_length:u64 || body)`. This application transcript hashing is not
-HashML-DSA. The existing attached ML-DSA API signs the 32-byte digest.
+HashML-DSA. The detached ML-DSA API signs the 32-byte digest with an empty FIPS context.
 
 - Sign-then-Encrypt: `body=message`; plaintext payload is
-  `message_length:u32 || message || attached_signature`. Encrypt using the hybrid
+  `message_length:u32 || message || detached_signature`. Encrypt using the hybrid
   shared secret, the selected AEAD and AAD `C`.
 - Encrypt-then-Sign: encrypt message using the shared secret and AAD `C`;
   `body=full_encrypted_payload` including nonce and tag. Verify the signature

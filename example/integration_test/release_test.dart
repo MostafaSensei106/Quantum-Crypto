@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
@@ -12,7 +11,8 @@ import 'package:quantum_crypto/quantum_crypto.dart';
 import 'package:quantum_crypto_example/main.dart' as example;
 
 void main() {
-  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized()
+    ..framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
   testWidgets('0.1.0 native tour and UI responsiveness', (tester) async {
     final logs = <String>[];
     await example.runExample(writeLog: logs.add);

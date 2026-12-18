@@ -8,7 +8,12 @@ use crate::api::{
     slh_dsa_api::TargetSlhDsaAlgorithm,
 };
 use crate::core::{
-    aead::AeadEngine, hybrid_kem::HybridKemEngine, security::*, slhdsa::SlhDsaStrategy, streaming,
+    aead::AeadEngine,
+    hybrid_kem::HybridKemEngine,
+    security::*,
+    signatures::{ContextualSignature, SeededSignature, SignatureOptions},
+    slhdsa::SlhDsaStrategy,
+    streaming,
     traits::DsaStrategy,
 };
 use crate::factory::{dsa_factory::DsaFactory, kem_factory::KemFactory};
@@ -34,6 +39,15 @@ pub enum NativeKeyAlgorithm {
     SphincsSha2_128f,
     SphincsSha2_192f,
     SphincsSha2_256f,
+    SlhDsaSha2_128s,
+    SlhDsaSha2_192s,
+    SlhDsaSha2_256s,
+    SlhDsaShake128f,
+    SlhDsaShake128s,
+    SlhDsaShake192f,
+    SlhDsaShake192s,
+    SlhDsaShake256f,
+    SlhDsaShake256s,
     Aes256Gcm,
     ChaCha20Poly1305,
     XChaCha20Poly1305,
@@ -103,7 +117,16 @@ impl NativeKeyAlgorithm {
             Self::SphincsSha2_128f => Ok(TargetSlhDsaAlgorithm::SlhDsaSha2_128f),
             Self::SphincsSha2_192f => Ok(TargetSlhDsaAlgorithm::SlhDsaSha2_192f),
             Self::SphincsSha2_256f => Ok(TargetSlhDsaAlgorithm::SlhDsaSha2_256f),
-            _ => Err("Requires SPHINCS+ key".into()),
+            Self::SlhDsaSha2_128s => Ok(TargetSlhDsaAlgorithm::SlhDsaSha2_128s),
+            Self::SlhDsaSha2_192s => Ok(TargetSlhDsaAlgorithm::SlhDsaSha2_192s),
+            Self::SlhDsaSha2_256s => Ok(TargetSlhDsaAlgorithm::SlhDsaSha2_256s),
+            Self::SlhDsaShake128f => Ok(TargetSlhDsaAlgorithm::SlhDsaShake128f),
+            Self::SlhDsaShake128s => Ok(TargetSlhDsaAlgorithm::SlhDsaShake128s),
+            Self::SlhDsaShake192f => Ok(TargetSlhDsaAlgorithm::SlhDsaShake192f),
+            Self::SlhDsaShake192s => Ok(TargetSlhDsaAlgorithm::SlhDsaShake192s),
+            Self::SlhDsaShake256f => Ok(TargetSlhDsaAlgorithm::SlhDsaShake256f),
+            Self::SlhDsaShake256s => Ok(TargetSlhDsaAlgorithm::SlhDsaShake256s),
+            _ => Err("Requires SLH-DSA key".into()),
         }
     }
     fn aead(self) -> Result<TargetAeadAlgorithm, String> {
@@ -126,6 +149,20 @@ impl NativeKeyAlgorithm {
         }
     }
 }
+fn validate_usage(
+    algorithm: NativeKeyAlgorithm,
+    usage: &Option<Vec<NativeKeyUsage>>,
+) -> Result<(), String> {
+    if let Some(usage) = usage {
+        if usage.len() > 5 {
+            return Err("Too many key usages".into());
+        }
+        if usage.iter().any(|u| !algorithm.allowed().contains(u)) {
+            return Err("Usage incompatible with algorithm".into());
+        }
+    }
+    Ok(())
+}
 impl NativeKey {
     fn new(
         algorithm: NativeKeyAlgorithm,
@@ -133,14 +170,8 @@ impl NativeKey {
         usage: Option<Vec<NativeKeyUsage>>,
         material: Material,
     ) -> Result<Self, String> {
-        if usage.as_ref().is_some_and(|v| v.len() > 5) {
-            return Err("Too many key usages".into());
-        }
-        let allowed = algorithm.allowed();
-        let usage = usage.unwrap_or_else(|| allowed.clone());
-        if usage.iter().any(|u| !allowed.contains(u)) {
-            return Err("Usage incompatible with algorithm".into());
-        }
+        validate_usage(algorithm, &usage)?;
+        let usage = usage.unwrap_or_else(|| algorithm.allowed());
         Ok(Self {
             algorithm,
             exportable,
@@ -202,6 +233,100 @@ impl NativeKey {
         } else {
             SlhDsaStrategy::new(self.algorithm.slh()?.into()).sign(&message, &m.primary)
         }
+    }
+
+    fn signature_strategy(
+        &self,
+    ) -> Result<Box<dyn crate::core::signatures::SignatureStrategy>, String> {
+        if let Ok(d) = self.algorithm.dsa() {
+            Ok(DsaFactory::create_strategy(d.into()))
+        } else {
+            Ok(Box::new(SlhDsaStrategy::new(self.algorithm.slh()?.into())))
+        }
+    }
+    pub fn sign_with_options(
+        &self,
+        message: Vec<u8>,
+        context: Vec<u8>,
+        randomness: crate::api::signature_api::TargetSignatureRandomness,
+    ) -> Result<Vec<u8>, String> {
+        let message = Zeroizing::new(message);
+        self.require(NativeKeyUsage::Sign)?;
+        let g = self.lock()?;
+        self.signature_strategy()?.sign_with_options(
+            &message,
+            &g.as_ref().ok_or("Disposed")?.primary,
+            SignatureOptions {
+                context: &context,
+                randomness: randomness.into(),
+            },
+        )
+    }
+    pub fn sign_prehashed(
+        &self,
+        digest: Vec<u8>,
+        hash: crate::api::hash_api::TargetHashAlgorithm,
+        context: Vec<u8>,
+        randomness: crate::api::signature_api::TargetSignatureRandomness,
+    ) -> Result<Vec<u8>, String> {
+        self.require(NativeKeyUsage::Sign)?;
+        let g = self.lock()?;
+        self.signature_strategy()?.sign_prehashed(
+            &digest,
+            hash.into(),
+            &g.as_ref().ok_or("Disposed")?.primary,
+            SignatureOptions {
+                context: &context,
+                randomness: randomness.into(),
+            },
+        )
+    }
+    /// Domain-separated PQC child generation; only master-seed handles can derive pairs.
+    pub fn derive_key_pair(
+        &self,
+        algorithm: NativeKeyAlgorithm,
+        context: Vec<u8>,
+        key_index: u32,
+        exportable: bool,
+        usage: Option<Vec<NativeKeyUsage>>,
+    ) -> Result<NativeKey, String> {
+        self.require(NativeKeyUsage::Derive)?;
+        if self.algorithm != NativeKeyAlgorithm::Seed {
+            return Err("PQC derivation requires a master seed".into());
+        }
+        if exportable && !self.exportable {
+            return Err("Non-exportable parent cannot derive exportable key".into());
+        }
+        bounded(context.len(), MAX_AAD)?;
+        if context.is_empty() {
+            return Err("Derivation context must not be empty".into());
+        }
+        let (label, size) = if let Ok(d) = algorithm.dsa() {
+            let info = DsaFactory::create_strategy(d.into()).metadata();
+            (info.name, info.seed_len)
+        } else if let Ok(s) = algorithm.slh() {
+            let info = SlhDsaStrategy::new(s.into()).metadata();
+            (info.name, info.seed_len)
+        } else {
+            match algorithm.kem()? {
+                TargetKemAlgorithm::MlKem512 => ("ML-KEM-512", 64),
+                TargetKemAlgorithm::MlKem768 => ("ML-KEM-768", 64),
+                TargetKemAlgorithm::MlKem1024 => ("ML-KEM-1024", 64),
+            }
+        };
+        let g = self.lock()?;
+        let mut info = b"Quantum-Crypto/PQC-KeyGen/v1".to_vec();
+        append_field(&mut info, label.as_bytes())?;
+        append_field(&mut info, &context)?;
+        info.extend_from_slice(&key_index.to_be_bytes());
+        let mut seed = Zeroizing::new(vec![0; size]);
+        Hkdf::<Sha256>::new(
+            Some(b"Quantum-Crypto/PQC-KeyGen/v1/extract"),
+            &g.as_ref().ok_or("Disposed")?.primary,
+        )
+        .expand(&info, &mut seed)
+        .map_err(|_| "PQC seed derivation failed")?;
+        native_key_from_seed(algorithm, std::mem::take(&mut *seed), exportable, usage)
     }
     pub fn encrypt(&self, plaintext: Vec<u8>, associated_data: Vec<u8>) -> Result<Vec<u8>, String> {
         let plaintext = Zeroizing::new(plaintext);
@@ -495,9 +620,7 @@ pub fn generate_native_key(
     exportable: bool,
     usage: Option<Vec<NativeKeyUsage>>,
 ) -> Result<NativeKey, String> {
-    if usage.as_ref().is_some_and(|v| v.len() > 5) {
-        return Err("Too many key usages".into());
-    }
+    validate_usage(algorithm, &usage)?;
     let material = if let Ok(d) = algorithm.dsa() {
         let p = DsaFactory::create_strategy(d.into()).generate_keypair()?;
         Material {
@@ -552,30 +675,31 @@ pub fn import_native_key(
     algorithm: NativeKeyAlgorithm,
     secret_key: Vec<u8>,
     secondary_secret_key: Vec<u8>,
-    public_key: Vec<u8>,
+    mut public_key: Vec<u8>,
     secondary_public_key: Vec<u8>,
     exportable: bool,
     usage: Option<Vec<NativeKeyUsage>>,
 ) -> Result<NativeKey, String> {
     let primary = Zeroizing::new(secret_key);
     let secondary = Zeroizing::new(secondary_secret_key);
+    validate_usage(algorithm, &usage)?;
     bounded(primary.len(), 65536)?;
     bounded(public_key.len(), 65536)?;
     bounded(secondary.len(), 32)?;
     bounded(secondary_public_key.len(), 32)?;
-    let challenge = b"Quantum-Crypto/native-import/key-binding/v2";
     if let Ok(d) = algorithm.dsa() {
         let signer = DsaFactory::create_strategy(d.into());
-        let sig = signer.sign(challenge, &primary)?;
-        if !signer.verify(challenge, &sig, &public_key)? {
+        let recovered = signer.public_key_from_secret(&primary)?;
+        if !public_key.is_empty() && public_key != recovered {
             return Err("Key binding mismatch".into());
         }
+        public_key = recovered;
     } else if let Ok(s) = algorithm.slh() {
-        let signer = SlhDsaStrategy::new(s.into());
-        let sig = signer.sign(challenge, &primary)?;
-        if !signer.verify(challenge, &sig, &public_key)? {
+        let recovered = SlhDsaStrategy::new(s.into()).public_key_from_secret(&primary)?;
+        if !public_key.is_empty() && public_key != recovered {
             return Err("Key binding mismatch".into());
         }
+        public_key = recovered;
     } else if let Ok(k) = algorithm.kem() {
         let kem = KemFactory::create_strategy(k.into());
         let enc = kem.encapsulate(&public_key)?;
@@ -642,4 +766,36 @@ pub fn native_encapsulate(
             shared_secret: shared_key(e.shared_secret, exportable)?,
         })
     }
+}
+
+/// Canonical algorithm seed import; secrets remain native unless export was allowed.
+pub fn native_key_from_seed(
+    algorithm: NativeKeyAlgorithm,
+    seed: Vec<u8>,
+    exportable: bool,
+    usage: Option<Vec<NativeKeyUsage>>,
+) -> Result<NativeKey, String> {
+    let seed = Zeroizing::new(seed);
+    validate_usage(algorithm, &usage)?;
+    let (public, secret) = if let Ok(d) = algorithm.dsa() {
+        let p = DsaFactory::create_strategy(d.into()).generate_from_seed(&seed)?;
+        (p.public_key, p.secret_key.into_bytes())
+    } else if let Ok(s) = algorithm.slh() {
+        let p = SlhDsaStrategy::new(s.into()).generate_from_seed(&seed)?;
+        (p.public_key, p.secret_key.into_bytes())
+    } else {
+        let p = KemFactory::create_strategy(algorithm.kem()?.into()).generate_from_seed(&seed)?;
+        (p.public_key, p.secret_key.into_bytes())
+    };
+    NativeKey::new(
+        algorithm,
+        exportable,
+        usage,
+        Material {
+            primary: Zeroizing::new(secret),
+            secondary: Zeroizing::new(vec![]),
+            public,
+            public_secondary: vec![],
+        },
+    )
 }

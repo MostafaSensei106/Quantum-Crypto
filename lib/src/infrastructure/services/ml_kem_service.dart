@@ -7,6 +7,7 @@ import 'package:quantum_crypto/src/core/models/encapsulation_result.dart';
 import 'package:quantum_crypto/src/core/models/key_pair.dart';
 
 import '../../rust/api/kem_api.dart' as rust_api;
+import 'api_conversions.dart';
 
 /// Adapter between the Dart facade and generated Rust bindings.
 final class MlKemService implements KemService {
@@ -63,5 +64,13 @@ final class MlKemService implements KemService {
       KemAlgorithm.mlKem768 => rust_api.TargetKemAlgorithm.mlKem768,
       KemAlgorithm.mlKem1024 => rust_api.TargetKemAlgorithm.mlKem1024,
     };
+  }
+
+  @override
+  Future<PqcKeyPair> generateKeyPairFromSeed(
+      {required KemAlgorithm algorithm, required Uint8List seed}) async {
+    final dto = await rust_api.kemKeypairFromSeed(
+        algorithm: algorithm.rust, seed: seed);
+    return PqcKeyPair(publicKey: dto.publicKey, secretKey: dto.secretKey);
   }
 }

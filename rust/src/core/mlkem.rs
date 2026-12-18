@@ -150,3 +150,45 @@ impl KemStrategy for MlKemStrategy {
         }
     }
 }
+
+impl crate::core::traits::SeededKem for MlKemStrategy {
+    fn generate_from_seed(&self, seed: &[u8]) -> Result<KeyPair, String> {
+        if seed.len() != 64 {
+            return Err("ML-KEM seed must be 64 bytes (d || z)".into());
+        }
+        let d = Zeroizing::new(<[u8; 32]>::try_from(&seed[..32]).map_err(|_| "Invalid seed")?);
+        let z = Zeroizing::new(<[u8; 32]>::try_from(&seed[32..]).map_err(|_| "Invalid seed")?);
+        match self.variant {
+            MlKemVariant::MlKem512 => {
+                let (pk, sk) = fips203::ml_kem_512::KG::keygen_from_seed(*d, *z);
+                let secret = Zeroizing::new(sk.into_bytes());
+                Ok(KeyPair {
+                    public_key: pk.into_bytes().to_vec(),
+                    secret_key: SecretKeyContainer {
+                        bytes: secret.to_vec(),
+                    },
+                })
+            }
+            MlKemVariant::MlKem768 => {
+                let (pk, sk) = fips203::ml_kem_768::KG::keygen_from_seed(*d, *z);
+                let secret = Zeroizing::new(sk.into_bytes());
+                Ok(KeyPair {
+                    public_key: pk.into_bytes().to_vec(),
+                    secret_key: SecretKeyContainer {
+                        bytes: secret.to_vec(),
+                    },
+                })
+            }
+            MlKemVariant::MlKem1024 => {
+                let (pk, sk) = fips203::ml_kem_1024::KG::keygen_from_seed(*d, *z);
+                let secret = Zeroizing::new(sk.into_bytes());
+                Ok(KeyPair {
+                    public_key: pk.into_bytes().to_vec(),
+                    secret_key: SecretKeyContainer {
+                        bytes: secret.to_vec(),
+                    },
+                })
+            }
+        }
+    }
+}

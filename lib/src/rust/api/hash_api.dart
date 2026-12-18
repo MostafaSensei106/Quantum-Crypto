@@ -9,26 +9,26 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `eq`, `fmt`, `from`
 
 /// Compute the digest of `data` with `algorithm`.
-Future<Uint8List> hashData(
-        {required TargetHashAlgorithm algorithm, required List<int> data}) =>
-    RustLib.instance.api
-        .crateApiHashApiHashData(algorithm: algorithm, data: data);
+Future<Uint8List> hashData({
+  required TargetHashAlgorithm algorithm,
+  required List<int> data,
+}) => RustLib.instance.api.crateApiHashApiHashData(
+  algorithm: algorithm,
+  data: data,
+);
 
 /// Digest algorithm selection.
 enum TargetHashAlgorithm {
-  /// SHA-256  32-byte digest (default interop choice).
   sha256,
-
-  /// SHA-384  48-byte digest.
   sha384,
-
-  /// SHA-512  64-byte digest.
   sha512,
-
-  /// SHA3-256  32-byte digest (NIST FIPS 202).
   sha3256,
-
-  /// SHA3-512  64-byte digest (NIST FIPS 202).
   sha3512,
-  ;
+  sha224,
+  sha512224,
+  sha512256,
+  sha3224,
+  sha3384,
+  shake128,
+  shake256,
 }

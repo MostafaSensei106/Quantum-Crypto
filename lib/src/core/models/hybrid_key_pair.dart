@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 /// A Hybrid Key Pair combining classical (X25519) and PQC (ML-KEM) keys.
 ///
-/// Experimental hybrid composition. No forward-secrecy guarantee.
+/// Used by the context-bound hybrid KEM v2 construction.
 final class HybridKeyPair {
   /// The ML-KEM public key bytes.
   final Uint8List mlKemPublicKey;

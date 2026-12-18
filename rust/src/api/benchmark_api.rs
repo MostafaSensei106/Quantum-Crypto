@@ -111,6 +111,15 @@ fn resolve_slh_dsa(name: &str) -> Result<SlhDsaVariant, String> {
         "SLH-DSA-SHA2-128f" => Ok(SlhDsaVariant::Sha2_128f),
         "SLH-DSA-SHA2-192f" => Ok(SlhDsaVariant::Sha2_192f),
         "SLH-DSA-SHA2-256f" => Ok(SlhDsaVariant::Sha2_256f),
+        "SLH-DSA-SHA2-128s" => Ok(SlhDsaVariant::Sha2_128s),
+        "SLH-DSA-SHA2-192s" => Ok(SlhDsaVariant::Sha2_192s),
+        "SLH-DSA-SHA2-256s" => Ok(SlhDsaVariant::Sha2_256s),
+        "SLH-DSA-SHAKE-128f" => Ok(SlhDsaVariant::Shake128f),
+        "SLH-DSA-SHAKE-128s" => Ok(SlhDsaVariant::Shake128s),
+        "SLH-DSA-SHAKE-192f" => Ok(SlhDsaVariant::Shake192f),
+        "SLH-DSA-SHAKE-192s" => Ok(SlhDsaVariant::Shake192s),
+        "SLH-DSA-SHAKE-256f" => Ok(SlhDsaVariant::Shake256f),
+        "SLH-DSA-SHAKE-256s" => Ok(SlhDsaVariant::Shake256s),
         _ => Err(format!("Unknown SLH-DSA algorithm: {name}")),
     }
 }
@@ -145,11 +154,11 @@ fn resolve_hash(name: &str) -> Result<HashAlgorithm, String> {
 }
 
 fn kem_strategy(name: &str) -> Result<Box<dyn KemStrategy>, String> {
-    resolve_kem(name).map(KemFactory::create_strategy)
+    resolve_kem(name).map(|a| KemFactory::create_strategy(a) as Box<dyn KemStrategy>)
 }
 
 fn dsa_strategy(name: &str) -> Result<Box<dyn DsaStrategy>, String> {
-    resolve_dsa(name).map(DsaFactory::create_strategy)
+    resolve_dsa(name).map(|a| DsaFactory::create_strategy(a) as Box<dyn DsaStrategy>)
 }
 
 // --- Per-family benchmark sets ---

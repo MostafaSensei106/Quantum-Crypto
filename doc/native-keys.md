@@ -3,15 +3,16 @@
 `QuantumCrypto.nativeKeys` returns a `NativeKey` whose secret lives in Rust.
 The public facade supports `generateDsa`, `generateSlhDsa`, `generateKem`,
 `generateHybrid`, `generateAead`, `generateSeed`, generic `generate`, and
-explicit `importKey`. Generated/imported keys have immutable algorithm,
+canonical-seed `fromSeed`, and explicit `importKey`. Generated/imported keys have immutable algorithm,
 exportability and usage policies. `usages: []` permits no secret operations.
 
 | Key type | Default usages | Operations |
 | --- | --- | --- |
-| ML-DSA / SPHINCS+ | sign | `sign`; ML-DSA also supports message protection |
+| ML-DSA / SLH-DSA | sign | `sign`, `signPrehashed`; ML-DSA also supports message protection |
 | ML-KEM / hybrid | decapsulate | `decapsulate`; hybrid also opens message packages |
 | AEAD | encrypt, decrypt | `encrypt`, `decrypt`, `streamEncrypt`, `streamDecrypt` |
-| Seed / shared secret | derive | `deriveAead` |
+| Seed | derive | `deriveAead`, `deriveKeyPair` |
+| Shared secret | derive | `deriveAead` |
 
 All types provide `publicKey`, `secondaryPublicKey`, `exportSecret`, `dispose`.
 Symmetric keys and seeds return an empty public key. Hybrid keys expose their
@@ -53,3 +54,22 @@ revoked by later disposal.
 Handles are process-local software secrets, not platform keystore references,
 hardware isolation, encrypted persistence or guaranteed locked memory. A process
 attacker can still read native memory. See [threat model](threat-model.md).
+
+## Signature options and recoverable keys
+
+`sign` and `signPrehashed` accept `SignatureOptions`: a 0–255 byte FIPS context
+and randomized (default) or deterministic signing. `signPrehashed` additionally
+requires the digest algorithm. Native usage policy checks apply to both paths.
+
+For ML-DSA/SLH-DSA imports, `publicKey` can be omitted. Rust recovers the public
+encoding and performs a deterministic signing self-check. A supplied public key must match.
+Historical `sphincsSha2*F` native enum names select final FIPS 205 SHA2-f schemes.
+
+`fromSeed` accepts the canonical algorithm seed and creates a native key without
+exporting its private bytes. Importing that seed has already exposed it to Dart.
+For a fully native path, a master-seed handle's `deriveKeyPair` binds the target
+algorithm name, nonempty application context and index through HKDF before
+canonical key generation. Only seed handles can derive PQC pairs. Allowed target
+families are ML-KEM, ML-DSA and SLH-DSA; hybrid/symmetric targets use their existing
+APIs. The child has its own usage policy and cannot increase export privileges.
+See [migration](migration-0.1.0.md) for the stable derivation encoding.

@@ -302,7 +302,7 @@ fn rfc5869_case1() {
     )
     .unwrap();
     assert_eq!(
-        quantum_crypto::api::key_serialization_api::bytes_to_hex(out),
+        quantum_crypto::api::key_serialization_api::bytes_to_hex(out).unwrap(),
         "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865"
     );
 }
@@ -338,12 +338,13 @@ proptest::proptest! {
 #[test]
 fn independent_openssl_interoperability() {
     use quantum_crypto::{
-        api::key_serialization_api::bytes_to_hex as hex,
+        api::key_serialization_api::bytes_to_hex,
         core::{
             aead::{AeadAlgorithmVariant as V, AeadEngine},
             streaming::*,
         },
     };
+    let hex = |data| bytes_to_hex(data).unwrap();
     for (id, variant) in [(0, V::Aes256Gcm), (1, V::ChaCha20Poly1305)] {
         for message in [vec![], vec![0x21; 257]] {
             let key = vec![0x6b; 32];
