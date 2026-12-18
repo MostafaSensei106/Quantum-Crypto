@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-12-18T11:53:14.359723+00:00",
+  "updated_utc": "2026-12-18T12:00:44.861250+00:00",
   "phase": "measure",
   "trial": 1,
   "layer": "dart_aot",
-  "completed_cases_in_worker": 35,
+  "completed_cases_in_worker": 123,
   "cases_in_worker": 182,
-  "last_case": "hkdf__HKDF-SHA512__Derive__32__0"
+  "last_case": "hybrid__ML-KEM-512+X25519__Roundtrip__0__0"
 }
