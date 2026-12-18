@@ -1,0 +1,1840 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "registered_utc": "2026-12-18T11:28:28.257344+00:00",
+  "trials_per_layer": 30,
+  "benchmark_cpu": 14,
+  "controller_cpu": 0,
+  "smt_siblings": [
+    14,
+    15
+  ],
+  "source_commit": "9f70d062e69017a7b39110c4d70f4532e03e8242",
+  "working_tree_dirty": true,
+  "measurement_fingerprint": {
+    "sources": {
+      "lib/quantum_crypto.dart": "188c721a3d19444511843c6f190a35152f5e20ab685b6d26ba8ef7ef0edb2075",
+      "lib/src/core/enums/aead_algorithm.dart": "c7203d3efbc345cf118ac8a3c03045191df5310d74b07b90aac420ba38531c54",
+      "lib/src/core/enums/dsa_algorithm.dart": "2503408d9316ef7612b4bf85f678298e56757856396bd258859d39be99823c40",
+      "lib/src/core/enums/hash_algorithm.dart": "11777ef9c313547217f04a23bf2e7e9b3fa9b72f10d42202cf4c6965722d1e36",
+      "lib/src/core/enums/hkdf_hash.dart": "9135a8b0d8330b15a296e35a52d20511d0ba3048f0ad415dbbd2e112754d3588",
+      "lib/src/core/enums/hybrid_kem_algorithm.dart": "a8c1eb72eb508c4ffc7da4bd11034e6e6e0914948380c2f3a6d8f9a3d7c15348",
+      "lib/src/core/enums/kem_algorithm.dart": "7774fdeec903e5e308f6b3a417e28ce6fb7aad26c9970d1627c7b1518403d0e2",
+      "lib/src/core/enums/slh_dsa_algorithm.dart": "e8b70198cf5c918d9bd1b8f2df9a47a78aa637a8889fd30feb7fd9fb3fc3d98a",
+      "lib/src/core/interfaces/aead_service.dart": "3337c1ff142efeb1fbb81c3b2f544f335d60a8963f056e58523691322755e333",
+      "lib/src/core/interfaces/benchmark_service.dart": "ad6f0419e0096a5bc6f8205553ea1251b3ddd71d1d74d7f3d78b81b81cdb682f",
+      "lib/src/core/interfaces/dsa_service.dart": "26f57a4d4d0a078ab8f3c639646faf49c5b691d6905dc73a0c69bea968a0448b",
+      "lib/src/core/interfaces/hash_service.dart": "42c65e1d58a7a4d8606bdf410daed60b8e559544da5640693b7e482296ff6cff",
+      "lib/src/core/interfaces/hybrid_kem_service.dart": "8cddda6e043355613d255e82d88d7e4d5836dc72199304fec4c74d03a0bd199f",
+      "lib/src/core/interfaces/kdf_service.dart": "d58eebcdd3a1d9b3352fddd52735ff068c7c2ff8f66b1f478223149423d9351e",
+      "lib/src/core/interfaces/kem_service.dart": "9411e8c6b9beb2d5220701d80e28af277eb93d3601da7511470b01ecc47be540",
+      "lib/src/core/interfaces/key_serialization_service.dart": "234a4e85f996caf86866431f54964f3a3b7e1aa89309cdfc7ceb63aac60bb978",
+      "lib/src/core/interfaces/secure_messaging_service.dart": "4483334ffd869ecf6103a4be6c432898701873be1f18ec9edc7d87cdd958c232",
+      "lib/src/core/interfaces/seed_service.dart": "6408ecb6fd68c3c933421525873d1c94add373098d6fd377d15b97559e3dea9f",
+      "lib/src/core/interfaces/signature_service.dart": "3bd8afd8d97bd2b40756937495a21d813775aa85d3503b8dbf9c8f7567353082",
+      "lib/src/core/interfaces/slh_dsa_service.dart": "8fa0fd4d7df6e26625d1d10b94ed188f3555c1393a8b29256f6c9de20de22049",
+      "lib/src/core/interfaces/streaming_service.dart": "8907c52e2b8eb944e8b768a46ac224247463e3d0caf64b62e6691984c02c2a27",
+      "lib/src/core/models/benchmark_result.dart": "4f6ede80899fd7f3ac875b813907b0bcddadcfca8f13e410081d1166ba32fdf6",
+      "lib/src/core/models/encapsulation_result.dart": "3f45efc30a18424bfa1606da637f66d510bf10ebf0c29744282534f8dfb5df5e",
+      "lib/src/core/models/encrypt_then_sign_package.dart": "36ce557e02849c21d375f8a1c8d7dff8c7beec9f9bee6717ceff1d2c977b1159",
+      "lib/src/core/models/hybrid_encapsulation_result.dart": "de1c04fc1a48db538b0145ae8e1f6c13d99158ecc911d95afa713d8c0a7cd4a9",
+      "lib/src/core/models/hybrid_key_pair.dart": "a0038a5cb054acc03a236e6f1d7ae373c352f382ddf3ec3234b78a7105a482f7",
+      "lib/src/core/models/key_pair.dart": "833903393ed4f3c6c43eb03a7f8b828b39c7f34abd0929cdaf621050e9f575c7",
+      "lib/src/core/models/secure_package.dart": "1387870f0b566bf8a1db6fbe3ea30f825d06f006702b85a87d1b029b6ee52904",
+      "lib/src/core/models/signature_metadata.dart": "8521dd3d9496e9d64746dd8d85a9f55c5e2e3093584fd1b6059283f9e3d38bf2",
+      "lib/src/core/models/signature_options.dart": "7086cdc9f5e9e1d20671d83bcf23033e8d22b7f040fd68cfe1805ca704b1e6b1",
+      "lib/src/crypto.dart": "2287fad9a4d71fd17a9261c28769040d65a5359b76c22aa079ae06771c98c000",
+      "lib/src/crypto_web.dart": "3b991a058e100211436594f8045fce08737e54e57231372a44a2d0d97f520b79",
+      "lib/src/infrastructure/services/aead_service_impl.dart": "7768245000e43c604e8d7d9425b22831128220eebcb49a2a60a418581f5a69f1",
+      "lib/src/infrastructure/services/api_conversions.dart": "bab1b4d00a23c4b7470d1c8313549329a52ecf40121aa2e550d488c8b2c1d14a",
+      "lib/src/infrastructure/services/benchmark_service_impl.dart": "d17b90b43ff626d96838edef3e6abb107cc363bcdb29896454a88d58f02e7b6a",
+      "lib/src/infrastructure/services/hash_service_impl.dart": "454b37ec37d93d7b33f48dbb617ca052b693aa8adcb9074b428e793489fd455d",
+      "lib/src/infrastructure/services/hybrid_kem_service_impl.dart": "7164a8288a973216d43e46b4afcf7e23049d921313195aabdacfdea7b964153d",
+      "lib/src/infrastructure/services/kdf_service_impl.dart": "c29215eba8f90b87d478dd4e6324a027d40adfcde66048c38f06133c29c3db2c",
+      "lib/src/infrastructure/services/key_serialization_service_impl.dart": "1f49b4cd3caf74e0bcd9d6f2c912a4102f9ca62e53a1de32ff681d4867ee91d1",
+      "lib/src/infrastructure/services/ml_dsa_service.dart": "03f5ec9f326b9b09418e627e0ba1146d0d9249526ab0f95f80dcabd0bb72749b",
+      "lib/src/infrastructure/services/ml_kem_service.dart": "6fb6e123788b76a3c9825c26c069d50132b122d0a94aafb27a906cc172f85c9d",
+      "lib/src/infrastructure/services/secure_messaging_service_impl.dart": "62968cc1fe9ff440567907cedd4f1bab68589f9ebc488cfd529bcd1516ea2807",
+      "lib/src/infrastructure/services/seed_service_impl.dart": "e8af02eb6b01faf1bff31cc13a36d028ad20d3a5ef879271554152ea1b2e9a42",
+      "lib/src/infrastructure/services/slh_dsa_service.dart": "690f30d5dea313f7460b3713ffbfedf6acf40537ac769bd753f1bdf4ac902b03",
+      "lib/src/infrastructure/services/streaming_service_impl.dart": "391f6cdfe60f92db704c01c740af831690b154c4ebfec9b76e5fdad5c40fb5e7",
+      "lib/src/native/native_keys.dart": "3d57f2a3bf3277dfacfa190b6c82af4dd01a10f606353972b18f6394ac2ddd86",
+      "lib/src/rust/api/aead_api.dart": "f28bba05e1016af1ac25e37570ff8d5d84b3d78cfaf31c7ea70c95268937dea0",
+      "lib/src/rust/api/benchmark_api.dart": "27a350cd100e5d7899426121ca5f4f883cd803cc73726612b828aad361daf16c",
+      "lib/src/rust/api/dsa_api.dart": "4cacb1eaea0fc02b2aff2aaea21711e6a9b9fc7dfe78ce87456a0d55a62d48cc",
+      "lib/src/rust/api/hash_api.dart": "469da4377ce02a53ea2c68576a64938f9ac3800fc0759dbc82ccf1b66ecd0810",
+      "lib/src/rust/api/hybrid_kem_api.dart": "6b02a610e4d9a53a7069f853daa795a85ebd631833966f84be223d7de7c9e8ac",
+      "lib/src/rust/api/kdf_api.dart": "67fb2a4fc536ec59aa1a4a4ff9e7a3d9230c9aa12f08130ef8dd784df1838db6",
+      "lib/src/rust/api/kem_api.dart": "804b83fd34e874dfea4d88d87bef3141ce9371ac2bbbdbaa9fc94085fd6edcc2",
+      "lib/src/rust/api/key_serialization_api.dart": "0351dd5e29686b1da9d29a2e31996fbf2dd341e9d74a86ab8e0f84fe0c869980",
+      "lib/src/rust/api/native_keys_api.dart": "2464ff79f4968529e071974fe067c333d7f6ee7fd1bba01724c4f50b22097220",
+      "lib/src/rust/api/secure_messaging_api.dart": "f0464dc2459f61ab60421d521b81b081951c35b5f72965168821f4aecafabbd3",
+      "lib/src/rust/api/seed_keygen_api.dart": "bd965e330b0205ffd6af03ad2ad22ee7482cd78f613dca0c3c83c5ddec7a45c0",
+      "lib/src/rust/api/signature_api.dart": "366601ed83c1d499d37d99d7dedef32f6765b96e7c9917cea99560cd3adedb48",
+      "lib/src/rust/api/slh_dsa_api.dart": "d400fda6aae7726ae94786f0b2df7ecc16cc2abd08c24d0ae751c88e15996307",
+      "lib/src/rust/api/streaming_api.dart": "6a0b4a284a56fb01b529b0b723f6010242561d02df135fa89f6afd325eb71665",
+      "lib/src/rust/frb_generated.dart": "8c6201067da279256c664a27a2f7f2feb062cc5deb6ef4b0431f3bc83150e282",
+      "lib/src/rust/frb_generated.io.dart": "3cdac736c9091803ad07bd8018ee4c9b2b17f7a9a08f985f30e4792262bdd54c",
+      "lib/src/rust/frb_generated.web.dart": "d7dd4cf155266fb3ba58210b89edbc2a38ee15ac1f221cfeee5f5218a172763a",
+      "pubspec.lock": "e3dfa631ec5e595b90863359004326196bf72c4acb9d67166aee40ed6639a64a",
+      "pubspec.yaml": "e5a186f40aff14b6e810a872dc8ce910cb1c816552749609af4d6fbcd928d448",
+      "rust/Cargo.lock": "f867d7595a0c0dbd1dde3816057401bb56ac3996ae4ce567739de2e2adb5a2c0",
+      "rust/Cargo.toml": "53d73171aaf67031600352190fc33536092637f38dd3cc1d32d98cd720c75e58",
+      "rust/src/api/aead_api.rs": "05554327ce7ee72bf6fa52ec9a4ca0dae93ff5912c9e3b427f8ef3d36b2d5389",
+      "rust/src/api/benchmark_api.rs": "1fecd969c8d009ed7802ae54890b2016737df86b9e367beec20369dc506df492",
+      "rust/src/api/dsa_api.rs": "ef7c5bf98c0ecde119497f4c5cbcaf6e8e6717fffa4de4b3d70b26ad4e222fca",
+      "rust/src/api/hash_api.rs": "d296c46dd2e8f266d35b07cb52221ef1dfab58ec52e562c4088430d519f83fd0",
+      "rust/src/api/hybrid_kem_api.rs": "64176ca03349fb599e9e4fe16bdc627231e14f832882a4ec58198b1eea1e85a7",
+      "rust/src/api/kdf_api.rs": "731ca3b813e318650528fedc10f7dcec0c71c35e2c6a1207bf93d3dcf5e8ab1b",
+      "rust/src/api/kem_api.rs": "faa2c4b8d755697e8ab5c5cba49f39619477ec0dff56805306044900240741a7",
+      "rust/src/api/key_serialization_api.rs": "48bcfaff9a5aeaa4baa64c950b5eedb49eaae89005374cc261580201819dc320",
+      "rust/src/api/mod.rs": "11c922d33c909878c1e1af013a74fbb01b30bd734c25fe3a88e9cb576e01ac45",
+      "rust/src/api/native_keys_api.rs": "de9f85bf89d7b5194d62ee43fda2936f24e611904ef0b74e415f2309ebce7d12",
+      "rust/src/api/secure_messaging_api.rs": "c35eb8962f0955aa6a52f070eeacc18f83bed480b5250a22fda4abf7ba2c8619",
+      "rust/src/api/seed_keygen_api.rs": "d3a96e559dd620eb335a948c6ee03443ea22cb5640cc44315d8d8e66b81d5d5a",
+      "rust/src/api/signature_api.rs": "741757b66bb139d700652386acdb3a48cc99145b39bd5cfb913059c59a7277ce",
+      "rust/src/api/slh_dsa_api.rs": "10ea54b0d5c77c8cc276ec76833382099e0f65684d26c6e9f90de67dcc11b29a",
+      "rust/src/api/streaming_api.rs": "75d73ec921c4ee783f57a104c05341341acb3de7304825ca794b3efbf9d0464c",
+      "rust/src/core/aead.rs": "d9be1b3e859e22cb038b3747dc6b8e5354b921e8c4b59d06fa8f3a7a49c3e48b",
+      "rust/src/core/error.rs": "ede3203ac03bb513142a57043d2a162a9e2752f89f203c77a5ca271c2f7b5b47",
+      "rust/src/core/hash.rs": "13af6041f74d95664255ac8e2ef376a9aa340c7925d75dadf8eb3d3f1dbd76c0",
+      "rust/src/core/hybrid_kem.rs": "0da5bb19cdfcff6cced895b25410de9c6470f1b527551157b627628acb931394",
+      "rust/src/core/mldsa.rs": "c34a34585bdeb9af85f23321014ea95a320bdf91d0470c457f571aef735f3f8c",
+      "rust/src/core/mlkem.rs": "c5dbf4e7e27e51cc2378636531b4f04c69f5eaf2b53f5fc31edea8b6da082165",
+      "rust/src/core/mlkem_validation.rs": "bd3fcd720821cc7c72d2e44f01cf6f8a7a7a1efae0fdbfd03cb293a27044eff5",
+      "rust/src/core/mod.rs": "13dae42f1650bdd7c97e53be433ccf9db31eb7c69066257d45579677f552573d",
+      "rust/src/core/security.rs": "8765dddb9a2fbc1d84c3064ccf5b86887920fa3409c1853c55ecd5f58a26cde4",
+      "rust/src/core/seed_keygen.rs": "573bbc14693f5c19862958773298ecd8ee5b0711cbea60831b71b9396828021b",
+      "rust/src/core/signatures.rs": "df179b0fd5247d2eb5736422a3b07ed6b9ca298cb9ce042d6b3a1d767af88f58",
+      "rust/src/core/slhdsa.rs": "15c1ee22a2e90e4f383a2681610baf14a90ddc681f4845b2e39390f176c55fef",
+      "rust/src/core/streaming.rs": "a75dfb20d3d6bad294f4308756aa9fc3b5b88bacce40a84b313ac07089935a8e",
+      "rust/src/core/traits.rs": "69e84392eed389222a7af833f32b693a8b12f727ca25e5b17964a798f4df26e4",
+      "rust/src/core/zeroize.rs": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "rust/src/factory/dsa_factory.rs": "3a9e91428ede71db71fd69fe1264b3fa91062ca3db5561a93bd55ed85ea682d8",
+      "rust/src/factory/kem_factory.rs": "4b60801ae199f5e6097b916f95c40dcc39f8045a78b6c3b4326b15cd84aeaeb0",
+      "rust/src/factory/mod.rs": "549cbe24820798264b65eb0a47dab727be5617ce0a3d4c6cd829aa705e5eb31c",
+      "rust/src/frb_generated.rs": "45965ac59400455c0c8dc473204325298a1057069848c812cdbf9717a8a3e5bb",
+      "rust/src/lib.rs": "f03c978f18d42329963834713143857ce80e1517199e22ef2d5c4c4bb5319143",
+      "tools/benchmarks/aot.dart": "428f2fcd28f63c4675d0b95b16277a51090666c792ff63734d7dd5ee02ec8939",
+      "tools/benchmarks/aot_workloads.dart": "06f9cd2be31c3995f11d84b321098a0d242e7bfe00ae07cd69bb7ccf586f4b96",
+      "tools/benchmarks/campaign.py": "e05c264b4c8a324ce7fb102961ecab4a2928212f93b52c985bb0473042086698",
+      "tools/benchmarks/matrix.py": "05f1486c85d5b5def1068e53b8edfa46c9dc002af6385e3d63e59d213c4fb516",
+      "tools/benchmarks/native/Cargo.lock": "3c5cc4314babfca8d55c47043b3ac39b9046dd8899c5e6bfc6b975bf2ae92e5c",
+      "tools/benchmarks/native/Cargo.toml": "db894e9afbb2bbcaea33998a1c977f849a74877e04dd05b775fb7821e1ba1368",
+      "tools/benchmarks/native/src/main.rs": "0a30a04daaf65021960b72bcb652921960e357fc8d2acc0e6425aafd1a8b2e98",
+      "tools/benchmarks/native/src/workloads.rs": "ec400745b8ebe8ba7f999e3b1250b4ac1a6ad3ec08dc7fc9ace391eda35c9875"
+    },
+    "binaries": {
+      "rust": "6dd56548038c534562ad30afd08ae51507277ae1b55c6c05e974e1e016f4e797",
+      "dart_aot": "ec41f834e7d11c12c2598b42cd95d7eee60484cc7821e8b88e260b9aa86f6d07",
+      "shared_library": "30e8798278943a9b0a772d3b7f73c416521613d32cae28317d347e290b618643"
+    }
+  },
+  "matrix": [
+    {
+      "id": "kem__ML-KEM-512__KeyGen__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-512",
+      "operation": "KeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-512__Encapsulate__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-512",
+      "operation": "Encapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-512__Decapsulate__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-512",
+      "operation": "Decapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-512__Roundtrip__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-512",
+      "operation": "Roundtrip",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-512__SeededKeyGen__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-512",
+      "operation": "SeededKeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-768__KeyGen__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-768",
+      "operation": "KeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-768__Encapsulate__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-768",
+      "operation": "Encapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-768__Decapsulate__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-768",
+      "operation": "Decapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-768__Roundtrip__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-768",
+      "operation": "Roundtrip",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-768__SeededKeyGen__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-768",
+      "operation": "SeededKeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-1024__KeyGen__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-1024",
+      "operation": "KeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-1024__Encapsulate__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-1024",
+      "operation": "Encapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-1024__Decapsulate__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-1024",
+      "operation": "Decapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-1024__Roundtrip__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-1024",
+      "operation": "Roundtrip",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "kem__ML-KEM-1024__SeededKeyGen__0__0",
+      "family": "kem",
+      "algorithm": "ML-KEM-1024",
+      "operation": "SeededKeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-44__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-44",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-44__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-44",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-44__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-44",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-44__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-44",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-65__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-65",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-65__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-65",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-65__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-65",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-65__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-65",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-87__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-87",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-87__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-87",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-87__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-87",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-87__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-87",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-128f__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-128f__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-128f__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-128f__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-128s__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-128s__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-128s__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-128s__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-192f__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-192f",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-192f__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-192f",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-192f__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-192f",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-192f__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-192f",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-192s__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-192s",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-192s__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-192s",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-192s__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-192s",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-192s__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-192s",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-256f__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-256f",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-256f__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-256f",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-256f__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-256f",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-256f__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-256f",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-256s__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-256s__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-256s__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHA2-256s__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHA2-256s",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128f__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128f__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128f__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128f__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128s__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128s",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128s__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128s",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128s__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128s",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128s__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128s",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-192f__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-192f",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-192f__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-192f",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-192f__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-192f",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-192f__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-192f",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-192s__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-192s",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-192s__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-192s",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-192s__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-192s",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-192s__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-192s",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-256f__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-256f",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-256f__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-256f",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-256f__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-256f",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-256f__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-256f",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-256s__KeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-256s",
+      "operation": "KeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-256s__Sign__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-256s",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-256s__Verify__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-256s",
+      "operation": "Verify",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-256s__Roundtrip__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-256s",
+      "operation": "Roundtrip",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__ML-DSA-65__SeededKeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-65",
+      "operation": "SeededKeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-65__SignDeterministic__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-65",
+      "operation": "SignDeterministic",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-65__SignPrehashed__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-65",
+      "operation": "SignPrehashed",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__ML-DSA-65__VerifyPrehashed__1024__0",
+      "family": "signature",
+      "algorithm": "ML-DSA-65",
+      "operation": "VerifyPrehashed",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128f__SeededKeyGen__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "SeededKeyGen",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128f__SignDeterministic__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "SignDeterministic",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128f__SignPrehashed__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "SignPrehashed",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "signature__SLH-DSA-SHAKE-128f__VerifyPrehashed__1024__0",
+      "family": "signature",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "VerifyPrehashed",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": true
+    },
+    {
+      "id": "hybrid__ML-KEM-512+X25519__KeyGen__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-512+X25519",
+      "operation": "KeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-512+X25519__Encapsulate__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-512+X25519",
+      "operation": "Encapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-512+X25519__Decapsulate__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-512+X25519",
+      "operation": "Decapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-512+X25519__Roundtrip__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-512+X25519",
+      "operation": "Roundtrip",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-768+X25519__KeyGen__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-768+X25519",
+      "operation": "KeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-768+X25519__Encapsulate__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-768+X25519",
+      "operation": "Encapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-768+X25519__Decapsulate__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-768+X25519",
+      "operation": "Decapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-768+X25519__Roundtrip__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-768+X25519",
+      "operation": "Roundtrip",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-1024+X25519__KeyGen__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-1024+X25519",
+      "operation": "KeyGen",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-1024+X25519__Encapsulate__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-1024+X25519",
+      "operation": "Encapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-1024+X25519__Decapsulate__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-1024+X25519",
+      "operation": "Decapsulate",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hybrid__ML-KEM-1024+X25519__Roundtrip__0__0",
+      "family": "hybrid",
+      "algorithm": "ML-KEM-1024+X25519",
+      "operation": "Roundtrip",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__AES-256-GCM__Encrypt__64__0",
+      "family": "aead",
+      "algorithm": "AES-256-GCM",
+      "operation": "Encrypt",
+      "size": 64,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__AES-256-GCM__Decrypt__64__0",
+      "family": "aead",
+      "algorithm": "AES-256-GCM",
+      "operation": "Decrypt",
+      "size": 64,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__AES-256-GCM__Encrypt__1024__0",
+      "family": "aead",
+      "algorithm": "AES-256-GCM",
+      "operation": "Encrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__AES-256-GCM__Decrypt__1024__0",
+      "family": "aead",
+      "algorithm": "AES-256-GCM",
+      "operation": "Decrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__AES-256-GCM__Encrypt__65536__0",
+      "family": "aead",
+      "algorithm": "AES-256-GCM",
+      "operation": "Encrypt",
+      "size": 65536,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__AES-256-GCM__Decrypt__65536__0",
+      "family": "aead",
+      "algorithm": "AES-256-GCM",
+      "operation": "Decrypt",
+      "size": 65536,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__AES-256-GCM__Encrypt__1048576__0",
+      "family": "aead",
+      "algorithm": "AES-256-GCM",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__AES-256-GCM__Decrypt__1048576__0",
+      "family": "aead",
+      "algorithm": "AES-256-GCM",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "stream__AES-256-GCM__Encrypt__1048576__4096",
+      "family": "stream",
+      "algorithm": "AES-256-GCM",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 4096,
+      "expensive": false
+    },
+    {
+      "id": "stream__AES-256-GCM__Decrypt__1048576__4096",
+      "family": "stream",
+      "algorithm": "AES-256-GCM",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 4096,
+      "expensive": false
+    },
+    {
+      "id": "stream__AES-256-GCM__Encrypt__1048576__65536",
+      "family": "stream",
+      "algorithm": "AES-256-GCM",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 65536,
+      "expensive": false
+    },
+    {
+      "id": "stream__AES-256-GCM__Decrypt__1048576__65536",
+      "family": "stream",
+      "algorithm": "AES-256-GCM",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 65536,
+      "expensive": false
+    },
+    {
+      "id": "native__AES-256-GCM__Encrypt__1024__0",
+      "family": "native",
+      "algorithm": "AES-256-GCM",
+      "operation": "Encrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__AES-256-GCM__Decrypt__1024__0",
+      "family": "native",
+      "algorithm": "AES-256-GCM",
+      "operation": "Decrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__AES-256-GCM__Encrypt__1048576__0",
+      "family": "native",
+      "algorithm": "AES-256-GCM",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__AES-256-GCM__Decrypt__1048576__0",
+      "family": "native",
+      "algorithm": "AES-256-GCM",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__ChaCha20-Poly1305__Encrypt__64__0",
+      "family": "aead",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 64,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__ChaCha20-Poly1305__Decrypt__64__0",
+      "family": "aead",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 64,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__ChaCha20-Poly1305__Encrypt__1024__0",
+      "family": "aead",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__ChaCha20-Poly1305__Decrypt__1024__0",
+      "family": "aead",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__ChaCha20-Poly1305__Encrypt__65536__0",
+      "family": "aead",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 65536,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__ChaCha20-Poly1305__Decrypt__65536__0",
+      "family": "aead",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 65536,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__ChaCha20-Poly1305__Encrypt__1048576__0",
+      "family": "aead",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__ChaCha20-Poly1305__Decrypt__1048576__0",
+      "family": "aead",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "stream__ChaCha20-Poly1305__Encrypt__1048576__4096",
+      "family": "stream",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 4096,
+      "expensive": false
+    },
+    {
+      "id": "stream__ChaCha20-Poly1305__Decrypt__1048576__4096",
+      "family": "stream",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 4096,
+      "expensive": false
+    },
+    {
+      "id": "stream__ChaCha20-Poly1305__Encrypt__1048576__65536",
+      "family": "stream",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 65536,
+      "expensive": false
+    },
+    {
+      "id": "stream__ChaCha20-Poly1305__Decrypt__1048576__65536",
+      "family": "stream",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 65536,
+      "expensive": false
+    },
+    {
+      "id": "native__ChaCha20-Poly1305__Encrypt__1024__0",
+      "family": "native",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__ChaCha20-Poly1305__Decrypt__1024__0",
+      "family": "native",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__ChaCha20-Poly1305__Encrypt__1048576__0",
+      "family": "native",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__ChaCha20-Poly1305__Decrypt__1048576__0",
+      "family": "native",
+      "algorithm": "ChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__XChaCha20-Poly1305__Encrypt__64__0",
+      "family": "aead",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 64,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__XChaCha20-Poly1305__Decrypt__64__0",
+      "family": "aead",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 64,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__XChaCha20-Poly1305__Encrypt__1024__0",
+      "family": "aead",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__XChaCha20-Poly1305__Decrypt__1024__0",
+      "family": "aead",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__XChaCha20-Poly1305__Encrypt__65536__0",
+      "family": "aead",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 65536,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__XChaCha20-Poly1305__Decrypt__65536__0",
+      "family": "aead",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 65536,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__XChaCha20-Poly1305__Encrypt__1048576__0",
+      "family": "aead",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "aead__XChaCha20-Poly1305__Decrypt__1048576__0",
+      "family": "aead",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "stream__XChaCha20-Poly1305__Encrypt__1048576__4096",
+      "family": "stream",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 4096,
+      "expensive": false
+    },
+    {
+      "id": "stream__XChaCha20-Poly1305__Decrypt__1048576__4096",
+      "family": "stream",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 4096,
+      "expensive": false
+    },
+    {
+      "id": "stream__XChaCha20-Poly1305__Encrypt__1048576__65536",
+      "family": "stream",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 65536,
+      "expensive": false
+    },
+    {
+      "id": "stream__XChaCha20-Poly1305__Decrypt__1048576__65536",
+      "family": "stream",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 65536,
+      "expensive": false
+    },
+    {
+      "id": "native__XChaCha20-Poly1305__Encrypt__1024__0",
+      "family": "native",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__XChaCha20-Poly1305__Decrypt__1024__0",
+      "family": "native",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__XChaCha20-Poly1305__Encrypt__1048576__0",
+      "family": "native",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Encrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__XChaCha20-Poly1305__Decrypt__1048576__0",
+      "family": "native",
+      "algorithm": "XChaCha20-Poly1305",
+      "operation": "Decrypt",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hkdf__HKDF-SHA256__Derive__32__0",
+      "family": "hkdf",
+      "algorithm": "HKDF-SHA256",
+      "operation": "Derive",
+      "size": 32,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hkdf__HKDF-SHA384__Derive__32__0",
+      "family": "hkdf",
+      "algorithm": "HKDF-SHA384",
+      "operation": "Derive",
+      "size": 32,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hkdf__HKDF-SHA512__Derive__32__0",
+      "family": "hkdf",
+      "algorithm": "HKDF-SHA512",
+      "operation": "Derive",
+      "size": 32,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-224__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA-224",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-224__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA-224",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-256__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA-256",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-256__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA-256",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-384__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA-384",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-384__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA-384",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-512__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA-512",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-512__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA-512",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-512-224__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA-512/224",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-512-224__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA-512/224",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-512-256__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA-512/256",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA-512-256__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA-512/256",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA3-224__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA3-224",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA3-224__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA3-224",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA3-256__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA3-256",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA3-256__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA3-256",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA3-384__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA3-384",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA3-384__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA3-384",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA3-512__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHA3-512",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHA3-512__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHA3-512",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHAKE128__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHAKE128",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHAKE128__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHAKE128",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHAKE256__Digest__1024__0",
+      "family": "hash",
+      "algorithm": "SHAKE256",
+      "operation": "Digest",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "hash__SHAKE256__Digest__1048576__0",
+      "family": "hash",
+      "algorithm": "SHAKE256",
+      "operation": "Digest",
+      "size": 1048576,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "messaging__Sign-then-Encrypt-v3__Protect__1024__0",
+      "family": "messaging",
+      "algorithm": "Sign-then-Encrypt-v3",
+      "operation": "Protect",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "messaging__Sign-then-Encrypt-v3__Open__1024__0",
+      "family": "messaging",
+      "algorithm": "Sign-then-Encrypt-v3",
+      "operation": "Open",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "messaging__Encrypt-then-Sign-v3__Protect__1024__0",
+      "family": "messaging",
+      "algorithm": "Encrypt-then-Sign-v3",
+      "operation": "Protect",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "messaging__Encrypt-then-Sign-v3__Open__1024__0",
+      "family": "messaging",
+      "algorithm": "Encrypt-then-Sign-v3",
+      "operation": "Open",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__ML-DSA-65__Sign__1024__0",
+      "family": "native",
+      "algorithm": "ML-DSA-65",
+      "operation": "Sign",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__ML-DSA-65__SignDeterministic__1024__0",
+      "family": "native",
+      "algorithm": "ML-DSA-65",
+      "operation": "SignDeterministic",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "native__ML-DSA-65__SignPrehashed__1024__0",
+      "family": "native",
+      "algorithm": "ML-DSA-65",
+      "operation": "SignPrehashed",
+      "size": 1024,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "seed__OS-CSPRNG__Generate__32__0",
+      "family": "seed",
+      "algorithm": "OS-CSPRNG",
+      "operation": "Generate",
+      "size": 32,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "seed__HKDF-SHA256__DeriveBytes__32__0",
+      "family": "seed",
+      "algorithm": "HKDF-SHA256",
+      "operation": "DeriveBytes",
+      "size": 32,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "seed__ML-KEM-768__DeriveKeyPair__0__0",
+      "family": "seed",
+      "algorithm": "ML-KEM-768",
+      "operation": "DeriveKeyPair",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "seed__ML-DSA-65__DeriveKeyPair__0__0",
+      "family": "seed",
+      "algorithm": "ML-DSA-65",
+      "operation": "DeriveKeyPair",
+      "size": 0,
+      "chunk": 0,
+      "expensive": false
+    },
+    {
+      "id": "seed__SLH-DSA-SHAKE-128f__DeriveKeyPair__0__0",
+      "family": "seed",
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "operation": "DeriveKeyPair",
+      "size": 0,
+      "chunk": 0,
+      "expensive": true
+    }
+  ],
+  "environment": {
+    "utc": "2026-12-18T11:28:28.263152+00:00",
+    "frequency_khz": "3267231",
+    "governor": "performance",
+    "driver": "amd-pstate-epp",
+    "energy_performance_preference": "performance",
+    "boost": "1",
+    "smt": "on",
+    "cpu_temperature_c": {
+      "k10temp:Tctl": 43.875
+    },
+    "ac_online": {
+      "hidpp_battery_0": "1",
+      "ACAD": "1"
+    },
+    "loadavg": "0.44 0.60 0.64 1/1237 146836",
+    "cpu_stat": [
+      "cpu  1773678 116961 574427 24136272 880874 65234 15434 0 71527 0"
+    ],
+    "cpu_pressure": "some avg10=0.00 avg60=0.00 avg300=0.02 total=226671644\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+  },
+  "os_release": "NAME=\"CachyOS Linux\"\nPRETTY_NAME=\"CachyOS\"\nID=cachyos\nID_LIKE=arch\nBUILD_ID=rolling\nANSI_COLOR=\"38;2;23;147;209\"\nHOME_URL=\"https://cachyos.org/\"\nDOCUMENTATION_URL=\"https://wiki.cachyos.org/\"\nSUPPORT_URL=\"https://discuss.cachyos.org/\"\nBUG_REPORT_URL=\"https://github.com/cachyos\"\nPRIVACY_POLICY_URL=\"https://terms.archlinux.org/docs/privacy-policy/\"\nLOGO=cachyos",
+  "kernel": "Linux 7.3.9-1-cachyos x86_64 GNU/Linux",
+  "lscpu": "{\n   \"lscpu\": [\n      {\n         \"field\": \"Architecture:\",\n         \"data\": \"x86_64\"\n      },{\n         \"field\": \"CPU op-mode(s):\",\n         \"data\": \"32-bit, 64-bit\"\n      },{\n         \"field\": \"Address sizes:\",\n         \"data\": \"48 bits physical, 48 bits virtual\"\n      },{\n         \"field\": \"Byte Order:\",\n         \"data\": \"Little Endian\"\n      },{\n         \"field\": \"CPU(s):\",\n         \"data\": \"16\"\n      },{\n         \"field\": \"On-line CPU(s) list:\",\n         \"data\": \"0-15\"\n      },{\n         \"field\": \"Vendor ID:\",\n         \"data\": \"AuthenticAMD\"\n      },{\n         \"field\": \"Model name:\",\n         \"data\": \"AMD Ryzen 7 5800H with Radeon Graphics\"\n      },{\n         \"field\": \"CPU family:\",\n         \"data\": \"25\"\n      },{\n         \"field\": \"Model:\",\n         \"data\": \"80\"\n      },{\n         \"field\": \"Thread(s) per core:\",\n         \"data\": \"2\"\n      },{\n         \"field\": \"Core(s) per socket:\",\n         \"data\": \"8\"\n      },{\n         \"field\": \"Socket(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"Stepping:\",\n         \"data\": \"0\"\n      },{\n         \"field\": \"Microcode version:\",\n         \"data\": \"0xa500012\"\n      },{\n         \"field\": \"Frequency boost:\",\n         \"data\": \"enabled\"\n      },{\n         \"field\": \"CPU(s) scaling MHz:\",\n         \"data\": \"51%\"\n      },{\n         \"field\": \"CPU max MHz:\",\n         \"data\": \"4465.2612\"\n      },{\n         \"field\": \"CPU min MHz:\",\n         \"data\": \"403.4880\"\n      },{\n         \"field\": \"BogoMIPS:\",\n         \"data\": \"6387.93\"\n      },{\n         \"field\": \"Flags:\",\n         \"data\": \"fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap\"\n      },{\n         \"field\": \"Virtualization:\",\n         \"data\": \"AMD-V\"\n      },{\n         \"field\": \"L1d cache:\",\n         \"data\": \"256 KiB (8 instances)\"\n      },{\n         \"field\": \"L1i cache:\",\n         \"data\": \"256 KiB (8 instances)\"\n      },{\n         \"field\": \"L2 cache:\",\n         \"data\": \"4 MiB (8 instances)\"\n      },{\n         \"field\": \"L3 cache:\",\n         \"data\": \"16 MiB (1 instance)\"\n      },{\n         \"field\": \"NUMA node(s):\",\n         \"data\": \"1\"\n      },{\n         \"field\": \"NUMA node0 CPU(s):\",\n         \"data\": \"0-15\"\n      },{\n         \"field\": \"Vulnerability Gather data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Ghostwrite:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Indirect target selection:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Itlb multihit:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability L1tf:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Mds:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Meltdown:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Mmio stale data:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Old microcode:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Reg file data sampling:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Retbleed:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Spec rstack overflow:\",\n         \"data\": \"Mitigation; Safe RET\"\n      },{\n         \"field\": \"Vulnerability Spec store bypass:\",\n         \"data\": \"Mitigation; Speculative Store Bypass disabled via prctl\"\n      },{\n         \"field\": \"Vulnerability Spectre v1:\",\n         \"data\": \"Mitigation; usercopy/swapgs barriers and __user pointer sanitization\"\n      },{\n         \"field\": \"Vulnerability Spectre v2:\",\n         \"data\": \"Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\"\n      },{\n         \"field\": \"Vulnerability Srbds:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Tsa:\",\n         \"data\": \"Mitigation; Clear CPU buffers\"\n      },{\n         \"field\": \"Vulnerability Tsx async abort:\",\n         \"data\": \"Not affected\"\n      },{\n         \"field\": \"Vulnerability Vmscape:\",\n         \"data\": \"Mitigation; IBPB before exit to userspace\"\n      }\n   ]\n}\n",
+  "meminfo": [
+    "MemTotal:       15695160 kB",
+    "MemFree:         4905140 kB",
+    "MemAvailable:    8230088 kB"
+  ],
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "dart": "Dart SDK version: 3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on \"linux_x64\"",
+  "configuration": {
+    "profile": "opt-level=3; thin LTO; codegen-units=1; generic x86_64 target; no target-cpu=native override",
+    "fixture_pattern": "byte[i]=(131*i+17) mod 256",
+    "signature_payload_bytes": 1024,
+    "context_bytes": "32 bytes of 0x43 for prehash/deterministic; empty for ordinary signatures",
+    "prehash": "SHA-512 prepared outside timing",
+    "aad": "32 bytes of 0x43",
+    "minimum_fast_samples_per_process": 1000,
+    "minimum_expensive_samples_per_process": 20,
+    "sample_cap_per_process": 20000,
+    "target_slow_layer_time_seconds": 1,
+    "warmup_fast": 100,
+    "warmup_expensive": 5,
+    "throughput_batches": 3,
+    "throughput_batch_cap": 5000,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 106,
+    "confidence_level": 0.95,
+    "latency": "individual call duration; output validation and handle cleanup outside timestamp interval",
+    "throughput": "separate timed batches including output consumption/cleanup",
+    "memory": "separate fresh process per case; ten invocations; absolute peak RSS including runtime and fixture setup",
+    "scope": "Rust cached core strategies; public Rust orchestration for HKDF, native handles and messaging; Dart public facade with full FFI/DTO path"
+  },
+  "registration_notes": [
+    "Resolved Dart lock added to the fingerprint before pilot/measurement; validation worker binaries are unchanged."
+  ],
+  "libc": [
+    "glibc",
+    "2.44"
+  ],
+  "rust_flags_environment": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_BUILD_RUSTFLAGS": null,
+    "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS": null
+  }
+}

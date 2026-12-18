@@ -1,0 +1,1458 @@
+{
+  "kem__ML-KEM-512__KeyGen__0__0": {
+    "samples": 16855,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 30727,
+      "dart_aot": 59332
+    }
+  },
+  "kem__ML-KEM-512__Encapsulate__0__0": {
+    "samples": 16371,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 32932,
+      "dart_aot": 61085
+    }
+  },
+  "kem__ML-KEM-512__Decapsulate__0__0": {
+    "samples": 13456,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 45947,
+      "dart_aot": 74320
+    }
+  },
+  "kem__ML-KEM-512__Roundtrip__0__0": {
+    "samples": 5043,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 112502,
+      "dart_aot": 198314
+    }
+  },
+  "kem__ML-KEM-512__SeededKeyGen__0__0": {
+    "samples": 17347,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 27351,
+      "dart_aot": 57649
+    }
+  },
+  "kem__ML-KEM-768__KeyGen__0__0": {
+    "samples": 11715,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 50185,
+      "dart_aot": 85361
+    }
+  },
+  "kem__ML-KEM-768__Encapsulate__0__0": {
+    "samples": 12807,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 53321,
+      "dart_aot": 78087
+    }
+  },
+  "kem__ML-KEM-768__Decapsulate__0__0": {
+    "samples": 9887,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 70933,
+      "dart_aot": 101150
+    }
+  },
+  "kem__ML-KEM-768__Roundtrip__0__0": {
+    "samples": 3559,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 179718,
+      "dart_aot": 281040
+    }
+  },
+  "kem__ML-KEM-768__SeededKeyGen__0__0": {
+    "samples": 13235,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 45025,
+      "dart_aot": 75562
+    }
+  },
+  "kem__ML-KEM-1024__KeyGen__0__0": {
+    "samples": 9064,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 77085,
+      "dart_aot": 110328
+    }
+  },
+  "kem__ML-KEM-1024__Encapsulate__0__0": {
+    "samples": 9796,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 76134,
+      "dart_aot": 102092
+    }
+  },
+  "kem__ML-KEM-1024__Decapsulate__0__0": {
+    "samples": 7719,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 101141,
+      "dart_aot": 129564
+    }
+  },
+  "kem__ML-KEM-1024__Roundtrip__0__0": {
+    "samples": 2846,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 265049,
+      "dart_aot": 351412
+    }
+  },
+  "kem__ML-KEM-1024__SeededKeyGen__0__0": {
+    "samples": 10030,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 69691,
+      "dart_aot": 99708
+    }
+  },
+  "signature__ML-DSA-44__KeyGen__1024__0": {
+    "samples": 4764,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 209916,
+      "dart_aot": 198093
+    }
+  },
+  "signature__ML-DSA-44__Sign__1024__0": {
+    "samples": 2866,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 272173,
+      "dart_aot": 349018
+    }
+  },
+  "signature__ML-DSA-44__Verify__1024__0": {
+    "samples": 7892,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 92364,
+      "dart_aot": 126718
+    }
+  },
+  "signature__ML-DSA-44__Roundtrip__1024__0": {
+    "samples": 1429,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 700158,
+      "dart_aot": 611521
+    }
+  },
+  "signature__ML-DSA-65__KeyGen__1024__0": {
+    "samples": 3144,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 254829,
+      "dart_aot": 318079
+    }
+  },
+  "signature__ML-DSA-65__Sign__1024__0": {
+    "samples": 2550,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 392289,
+      "dart_aot": 389173
+    }
+  },
+  "signature__ML-DSA-65__Verify__1024__0": {
+    "samples": 5532,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 148349,
+      "dart_aot": 180790
+    }
+  },
+  "signature__ML-DSA-65__Roundtrip__1024__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 872002,
+      "dart_aot": 1280752
+    }
+  },
+  "signature__ML-DSA-87__KeyGen__1024__0": {
+    "samples": 2340,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 366359,
+      "dart_aot": 427415
+    }
+  },
+  "signature__ML-DSA-87__Sign__1024__0": {
+    "samples": 1052,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 562409,
+      "dart_aot": 950670
+    }
+  },
+  "signature__ML-DSA-87__Verify__1024__0": {
+    "samples": 3570,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 242587,
+      "dart_aot": 280137
+    }
+  },
+  "signature__ML-DSA-87__Roundtrip__1024__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 952895,
+      "dart_aot": 1267477
+    }
+  },
+  "signature__SLH-DSA-SHA2-128f__KeyGen__1024__0": {
+    "samples": 2085,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 473011,
+      "dart_aot": 479713
+    }
+  },
+  "signature__SLH-DSA-SHA2-128f__Sign__1024__0": {
+    "samples": 83,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 12071069,
+      "dart_aot": 11317872
+    }
+  },
+  "signature__SLH-DSA-SHA2-128f__Verify__1024__0": {
+    "samples": 1410,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 665193,
+      "dart_aot": 709506
+    }
+  },
+  "signature__SLH-DSA-SHA2-128f__Roundtrip__1024__0": {
+    "samples": 77,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 13082384,
+      "dart_aot": 12521920
+    }
+  },
+  "signature__SLH-DSA-SHA2-128s__KeyGen__1024__0": {
+    "samples": 35,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 29223727,
+      "dart_aot": 29004647
+    }
+  },
+  "signature__SLH-DSA-SHA2-128s__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 258442336,
+      "dart_aot": 253781670
+    }
+  },
+  "signature__SLH-DSA-SHA2-128s__Verify__1024__0": {
+    "samples": 3700,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 194146,
+      "dart_aot": 270289
+    }
+  },
+  "signature__SLH-DSA-SHA2-128s__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 293026176,
+      "dart_aot": 281726812
+    }
+  },
+  "signature__SLH-DSA-SHA2-192f__KeyGen__1024__0": {
+    "samples": 1265,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 777183,
+      "dart_aot": 791139
+    }
+  },
+  "signature__SLH-DSA-SHA2-192f__Sign__1024__0": {
+    "samples": 41,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 24405965,
+      "dart_aot": 24254212
+    }
+  },
+  "signature__SLH-DSA-SHA2-192f__Verify__1024__0": {
+    "samples": 769,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 1241988,
+      "dart_aot": 1301701
+    }
+  },
+  "signature__SLH-DSA-SHA2-192f__Roundtrip__1024__0": {
+    "samples": 37,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 26579338,
+      "dart_aot": 27061368
+    }
+  },
+  "signature__SLH-DSA-SHA2-192s__KeyGen__1024__0": {
+    "samples": 21,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 49298196,
+      "dart_aot": 48467147
+    }
+  },
+  "signature__SLH-DSA-SHA2-192s__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 604882551,
+      "dart_aot": 600886115
+    }
+  },
+  "signature__SLH-DSA-SHA2-192s__Verify__1024__0": {
+    "samples": 1960,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 467721,
+      "dart_aot": 510461
+    }
+  },
+  "signature__SLH-DSA-SHA2-192s__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 653087683,
+      "dart_aot": 648944895
+    }
+  },
+  "signature__SLH-DSA-SHA2-256f__KeyGen__1024__0": {
+    "samples": 503,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 1889058,
+      "dart_aot": 1989456
+    }
+  },
+  "signature__SLH-DSA-SHA2-256f__Sign__1024__0": {
+    "samples": 21,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 48471831,
+      "dart_aot": 49593268
+    }
+  },
+  "signature__SLH-DSA-SHA2-256f__Verify__1024__0": {
+    "samples": 736,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 1236128,
+      "dart_aot": 1360211
+    }
+  },
+  "signature__SLH-DSA-SHA2-256f__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 50865258,
+      "dart_aot": 52802261
+    }
+  },
+  "signature__SLH-DSA-SHA2-256s__KeyGen__1024__0": {
+    "samples": 33,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 31141118,
+      "dart_aot": 30391880
+    }
+  },
+  "signature__SLH-DSA-SHA2-256s__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 548519667,
+      "dart_aot": 552863288
+    }
+  },
+  "signature__SLH-DSA-SHA2-256s__Verify__1024__0": {
+    "samples": 1345,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 686943,
+      "dart_aot": 743751
+    }
+  },
+  "signature__SLH-DSA-SHA2-256s__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 574592513,
+      "dart_aot": 587229003
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128f__KeyGen__1024__0": {
+    "samples": 323,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 3055784,
+      "dart_aot": 3099176
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128f__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 74290397,
+      "dart_aot": 74163165
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128f__Verify__1024__0": {
+    "samples": 237,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 4188727,
+      "dart_aot": 4228383
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128f__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 82202024,
+      "dart_aot": 81525109
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128s__KeyGen__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 193194862,
+      "dart_aot": 192872857
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128s__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 1678041969,
+      "dart_aot": 1665302835
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128s__Verify__1024__0": {
+    "samples": 646,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 1426115,
+      "dart_aot": 1549578
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128s__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 1865942561,
+      "dart_aot": 1861640136
+    }
+  },
+  "signature__SLH-DSA-SHAKE-192f__KeyGen__1024__0": {
+    "samples": 224,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 4373645,
+      "dart_aot": 4464437
+    }
+  },
+  "signature__SLH-DSA-SHAKE-192f__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 119622179,
+      "dart_aot": 119161003
+    }
+  },
+  "signature__SLH-DSA-SHAKE-192f__Verify__1024__0": {
+    "samples": 163,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 6053007,
+      "dart_aot": 6145943
+    }
+  },
+  "signature__SLH-DSA-SHAKE-192f__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 129742004,
+      "dart_aot": 129588138
+    }
+  },
+  "signature__SLH-DSA-SHAKE-192s__KeyGen__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 282519135,
+      "dart_aot": 284417539
+    }
+  },
+  "signature__SLH-DSA-SHAKE-192s__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 2844286205,
+      "dart_aot": 2843756830
+    }
+  },
+  "signature__SLH-DSA-SHAKE-192s__Verify__1024__0": {
+    "samples": 474,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 1959681,
+      "dart_aot": 2112819
+    }
+  },
+  "signature__SLH-DSA-SHAKE-192s__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 3156050414,
+      "dart_aot": 3124938670
+    }
+  },
+  "signature__SLH-DSA-SHAKE-256f__KeyGen__1024__0": {
+    "samples": 86,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 11634798,
+      "dart_aot": 11736902
+    }
+  },
+  "signature__SLH-DSA-SHAKE-256f__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 246675109,
+      "dart_aot": 248293490
+    }
+  },
+  "signature__SLH-DSA-SHAKE-256f__Verify__1024__0": {
+    "samples": 155,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 5967356,
+      "dart_aot": 6454766
+    }
+  },
+  "signature__SLH-DSA-SHAKE-256f__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 264656519,
+      "dart_aot": 266551573
+    }
+  },
+  "signature__SLH-DSA-SHAKE-256s__KeyGen__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 185985168,
+      "dart_aot": 186593120
+    }
+  },
+  "signature__SLH-DSA-SHAKE-256s__Sign__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 2420477324,
+      "dart_aot": 2440123929
+    }
+  },
+  "signature__SLH-DSA-SHAKE-256s__Verify__1024__0": {
+    "samples": 316,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 2970323,
+      "dart_aot": 3165260
+    }
+  },
+  "signature__SLH-DSA-SHAKE-256s__Roundtrip__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 2608840261,
+      "dart_aot": 2629404352
+    }
+  },
+  "signature__ML-DSA-65__SeededKeyGen__1024__0": {
+    "samples": 3185,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 240463,
+      "dart_aot": 314052
+    }
+  },
+  "signature__ML-DSA-65__SignDeterministic__1024__0": {
+    "samples": 1795,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 557309,
+      "dart_aot": 292030
+    }
+  },
+  "signature__ML-DSA-65__SignPrehashed__1024__0": {
+    "samples": 1280,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 557680,
+      "dart_aot": 781371
+    }
+  },
+  "signature__ML-DSA-65__VerifyPrehashed__1024__0": {
+    "samples": 5550,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 146125,
+      "dart_aot": 180199
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128f__SeededKeyGen__1024__0": {
+    "samples": 327,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 3064121,
+      "dart_aot": 3042820
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128f__SignDeterministic__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 74177131,
+      "dart_aot": 73850221
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128f__SignPrehashed__1024__0": {
+    "samples": 20,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 74276898,
+      "dart_aot": 74038236
+    }
+  },
+  "signature__SLH-DSA-SHAKE-128f__VerifyPrehashed__1024__0": {
+    "samples": 230,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 4271734,
+      "dart_aot": 4354160
+    }
+  },
+  "hybrid__ML-KEM-512+X25519__KeyGen__0__0": {
+    "samples": 12776,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 45466,
+      "dart_aot": 78277
+    }
+  },
+  "hybrid__ML-KEM-512+X25519__Encapsulate__0__0": {
+    "samples": 8098,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 95259,
+      "dart_aot": 123493
+    }
+  },
+  "hybrid__ML-KEM-512+X25519__Decapsulate__0__0": {
+    "samples": 7186,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 109246,
+      "dart_aot": 139172
+    }
+  },
+  "hybrid__ML-KEM-512+X25519__Roundtrip__0__0": {
+    "samples": 2893,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 253197,
+      "dart_aot": 345671
+    }
+  },
+  "hybrid__ML-KEM-768+X25519__KeyGen__0__0": {
+    "samples": 10302,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 65063,
+      "dart_aot": 97073
+    }
+  },
+  "hybrid__ML-KEM-768+X25519__Encapsulate__0__0": {
+    "samples": 6886,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 113303,
+      "dart_aot": 145223
+    }
+  },
+  "hybrid__ML-KEM-768+X25519__Decapsulate__0__0": {
+    "samples": 5939,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 134113,
+      "dart_aot": 168397
+    }
+  },
+  "hybrid__ML-KEM-768+X25519__Roundtrip__0__0": {
+    "samples": 2413,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 320524,
+      "dart_aot": 414581
+    }
+  },
+  "hybrid__ML-KEM-1024+X25519__KeyGen__0__0": {
+    "samples": 8023,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 90751,
+      "dart_aot": 124654
+    }
+  },
+  "hybrid__ML-KEM-1024+X25519__Encapsulate__0__0": {
+    "samples": 5827,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 138000,
+      "dart_aot": 171643
+    }
+  },
+  "hybrid__ML-KEM-1024+X25519__Decapsulate__0__0": {
+    "samples": 4917,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 166453,
+      "dart_aot": 203383
+    }
+  },
+  "hybrid__ML-KEM-1024+X25519__Roundtrip__0__0": {
+    "samples": 1969,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 407097,
+      "dart_aot": 508106
+    }
+  },
+  "aead__AES-256-GCM__Encrypt__64__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 862,
+      "dart_aot": 20889
+    }
+  },
+  "aead__AES-256-GCM__Decrypt__64__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 270,
+      "dart_aot": 20038
+    }
+  },
+  "aead__AES-256-GCM__Encrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1633,
+      "dart_aot": 26741
+    }
+  },
+  "aead__AES-256-GCM__Decrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 932,
+      "dart_aot": 24606
+    }
+  },
+  "aead__AES-256-GCM__Encrypt__65536__0": {
+    "samples": 3774,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 47129,
+      "dart_aot": 265009
+    }
+  },
+  "aead__AES-256-GCM__Decrypt__65536__0": {
+    "samples": 3967,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 44484,
+      "dart_aot": 252135
+    }
+  },
+  "aead__AES-256-GCM__Encrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 786732,
+      "dart_aot": 4642112
+    }
+  },
+  "aead__AES-256-GCM__Decrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 724835,
+      "dart_aot": 5051413
+    }
+  },
+  "stream__AES-256-GCM__Encrypt__1048576__4096": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 767715,
+      "dart_aot": 5187579
+    }
+  },
+  "stream__AES-256-GCM__Decrypt__1048576__4096": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 908701,
+      "dart_aot": 4540541
+    }
+  },
+  "stream__AES-256-GCM__Encrypt__1048576__65536": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 737850,
+      "dart_aot": 4715159
+    }
+  },
+  "stream__AES-256-GCM__Decrypt__1048576__65536": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 875689,
+      "dart_aot": 4573653
+    }
+  },
+  "native__AES-256-GCM__Encrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1863,
+      "dart_aot": 26390
+    }
+  },
+  "native__AES-256-GCM__Decrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 992,
+      "dart_aot": 24476
+    }
+  },
+  "native__AES-256-GCM__Encrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 890607,
+      "dart_aot": 4655577
+    }
+  },
+  "native__AES-256-GCM__Decrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 732259,
+      "dart_aot": 4531253
+    }
+  },
+  "aead__ChaCha20-Poly1305__Encrypt__64__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2094,
+      "dart_aot": 21541
+    }
+  },
+  "aead__ChaCha20-Poly1305__Decrypt__64__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1503,
+      "dart_aot": 20739
+    }
+  },
+  "aead__ChaCha20-Poly1305__Encrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2766,
+      "dart_aot": 25318
+    }
+  },
+  "aead__ChaCha20-Poly1305__Decrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2064,
+      "dart_aot": 24065
+    }
+  },
+  "aead__ChaCha20-Poly1305__Encrypt__65536__0": {
+    "samples": 3737,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 45356,
+      "dart_aot": 267664
+    }
+  },
+  "aead__ChaCha20-Poly1305__Decrypt__65536__0": {
+    "samples": 3927,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 43212,
+      "dart_aot": 254710
+    }
+  },
+  "aead__ChaCha20-Poly1305__Encrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 746556,
+      "dart_aot": 4390648
+    }
+  },
+  "aead__ChaCha20-Poly1305__Decrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 686463,
+      "dart_aot": 5153144
+    }
+  },
+  "stream__ChaCha20-Poly1305__Encrypt__1048576__4096": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 982330,
+      "dart_aot": 4808134
+    }
+  },
+  "stream__ChaCha20-Poly1305__Decrypt__1048576__4096": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1105782,
+      "dart_aot": 4865763
+    }
+  },
+  "stream__ChaCha20-Poly1305__Encrypt__1048576__65536": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 656907,
+      "dart_aot": 4734887
+    }
+  },
+  "stream__ChaCha20-Poly1305__Decrypt__1048576__65536": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 774789,
+      "dart_aot": 4661959
+    }
+  },
+  "native__ChaCha20-Poly1305__Encrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2986,
+      "dart_aot": 28474
+    }
+  },
+  "native__ChaCha20-Poly1305__Decrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2124,
+      "dart_aot": 26651
+    }
+  },
+  "native__ChaCha20-Poly1305__Encrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 865269,
+      "dart_aot": 4780532
+    }
+  },
+  "native__ChaCha20-Poly1305__Decrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 722721,
+      "dart_aot": 4753712
+    }
+  },
+  "aead__XChaCha20-Poly1305__Encrypt__64__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2194,
+      "dart_aot": 21681
+    }
+  },
+  "aead__XChaCha20-Poly1305__Decrypt__64__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1583,
+      "dart_aot": 20618
+    }
+  },
+  "aead__XChaCha20-Poly1305__Encrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2895,
+      "dart_aot": 25118
+    }
+  },
+  "aead__XChaCha20-Poly1305__Decrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2174,
+      "dart_aot": 24066
+    }
+  },
+  "aead__XChaCha20-Poly1305__Encrypt__65536__0": {
+    "samples": 3768,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 45706,
+      "dart_aot": 265450
+    }
+  },
+  "aead__XChaCha20-Poly1305__Decrypt__65536__0": {
+    "samples": 3978,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 43221,
+      "dart_aot": 251394
+    }
+  },
+  "aead__XChaCha20-Poly1305__Encrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 711790,
+      "dart_aot": 4162369
+    }
+  },
+  "aead__XChaCha20-Poly1305__Decrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 681654,
+      "dart_aot": 4410987
+    }
+  },
+  "stream__XChaCha20-Poly1305__Encrypt__1048576__4096": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 982771,
+      "dart_aot": 4941315
+    }
+  },
+  "stream__XChaCha20-Poly1305__Decrypt__1048576__4096": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1120400,
+      "dart_aot": 5358441
+    }
+  },
+  "stream__XChaCha20-Poly1305__Encrypt__1048576__65536": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 646828,
+      "dart_aot": 4516015
+    }
+  },
+  "stream__XChaCha20-Poly1305__Decrypt__1048576__65536": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 786551,
+      "dart_aot": 4526254
+    }
+  },
+  "native__XChaCha20-Poly1305__Encrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 3116,
+      "dart_aot": 27092
+    }
+  },
+  "native__XChaCha20-Poly1305__Decrypt__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2224,
+      "dart_aot": 25829
+    }
+  },
+  "native__XChaCha20-Poly1305__Encrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 870439,
+      "dart_aot": 5358621
+    }
+  },
+  "native__XChaCha20-Poly1305__Decrypt__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 714877,
+      "dart_aot": 4393914
+    }
+  },
+  "hkdf__HKDF-SHA256__Derive__32__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 461,
+      "dart_aot": 25628
+    }
+  },
+  "hkdf__HKDF-SHA384__Derive__32__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1893,
+      "dart_aot": 20729
+    }
+  },
+  "hkdf__HKDF-SHA512__Derive__32__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1894,
+      "dart_aot": 20268
+    }
+  },
+  "hash__SHA-224__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 601,
+      "dart_aot": 19917
+    }
+  },
+  "hash__SHA-224__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 525169,
+      "dart_aot": 1971693
+    }
+  },
+  "hash__SHA-256__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 591,
+      "dart_aot": 20328
+    }
+  },
+  "hash__SHA-256__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 520691,
+      "dart_aot": 1960071
+    }
+  },
+  "hash__SHA-384__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1793,
+      "dart_aot": 20288
+    }
+  },
+  "hash__SHA-384__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1570287,
+      "dart_aot": 2921351
+    }
+  },
+  "hash__SHA-512__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1803,
+      "dart_aot": 21520
+    }
+  },
+  "hash__SHA-512__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1566039,
+      "dart_aot": 2991564
+    }
+  },
+  "hash__SHA-512-224__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1794,
+      "dart_aot": 22643
+    }
+  },
+  "hash__SHA-512-224__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1564957,
+      "dart_aot": 2932292
+    }
+  },
+  "hash__SHA-512-256__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1793,
+      "dart_aot": 21059
+    }
+  },
+  "hash__SHA-512-256__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1578613,
+      "dart_aot": 2840970
+    }
+  },
+  "hash__SHA3-224__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2575,
+      "dart_aot": 23455
+    }
+  },
+  "hash__SHA3-224__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2284292,
+      "dart_aot": 3681052
+    }
+  },
+  "hash__SHA3-256__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2585,
+      "dart_aot": 22513
+    }
+  },
+  "hash__SHA3-256__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2416240,
+      "dart_aot": 3811558
+    }
+  },
+  "hash__SHA3-384__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 3186,
+      "dart_aot": 22944
+    }
+  },
+  "hash__SHA3-384__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 3167995,
+      "dart_aot": 4488983
+    }
+  },
+  "hash__SHA3-512__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 4759,
+      "dart_aot": 24907
+    }
+  },
+  "hash__SHA3-512__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 4513690,
+      "dart_aot": 5848744
+    }
+  },
+  "hash__SHAKE128__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2594,
+      "dart_aot": 21651
+    }
+  },
+  "hash__SHAKE128__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1980339,
+      "dart_aot": 3297550
+    }
+  },
+  "hash__SHAKE256__Digest__1024__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2886,
+      "dart_aot": 23053
+    }
+  },
+  "hash__SHAKE256__Digest__1048576__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 2447078,
+      "dart_aot": 3820494
+    }
+  },
+  "messaging__Sign-then-Encrypt-v3__Protect__1024__0": {
+    "samples": 1467,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 666445,
+      "dart_aot": 681814
+    }
+  },
+  "messaging__Sign-then-Encrypt-v3__Open__1024__0": {
+    "samples": 2915,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 294625,
+      "dart_aot": 343116
+    }
+  },
+  "messaging__Encrypt-then-Sign-v3__Protect__1024__0": {
+    "samples": 1216,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 822569,
+      "dart_aot": 766864
+    }
+  },
+  "messaging__Encrypt-then-Sign-v3__Open__1024__0": {
+    "samples": 2974,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 287711,
+      "dart_aot": 336353
+    }
+  },
+  "native__ML-DSA-65__Sign__1024__0": {
+    "samples": 1569,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 637450,
+      "dart_aot": 482909
+    }
+  },
+  "native__ML-DSA-65__SignDeterministic__1024__0": {
+    "samples": 1000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 1527316,
+      "dart_aot": 569743
+    }
+  },
+  "native__ML-DSA-65__SignPrehashed__1024__0": {
+    "samples": 2126,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 470386,
+      "dart_aot": 379715
+    }
+  },
+  "seed__OS-CSPRNG__Generate__32__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 611,
+      "dart_aot": 18585
+    }
+  },
+  "seed__HKDF-SHA256__DeriveBytes__32__0": {
+    "samples": 20000,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 451,
+      "dart_aot": 19286
+    }
+  },
+  "seed__ML-KEM-768__DeriveKeyPair__0__0": {
+    "samples": 13970,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 45796,
+      "dart_aot": 71585
+    }
+  },
+  "seed__ML-DSA-65__DeriveKeyPair__0__0": {
+    "samples": 3423,
+    "warmups": 100,
+    "pilot_median_ns": {
+      "rust": 237988,
+      "dart_aot": 292200
+    }
+  },
+  "seed__SLH-DSA-SHAKE-128f__DeriveKeyPair__0__0": {
+    "samples": 328,
+    "warmups": 5,
+    "pilot_median_ns": {
+      "rust": 3028914,
+      "dart_aot": 3057768
+    }
+  }
+}

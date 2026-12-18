@@ -1,0 +1,23 @@
+[package]
+name = "quantum-crypto-research-bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+quantum_crypto = { path = "../../../rust" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"
+
+# Match the library's arithmetic configuration for malformed private-key handling.
+[profile.dev.package.fips204]
+debug-assertions = false
+
+[workspace]

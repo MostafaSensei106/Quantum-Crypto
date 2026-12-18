@@ -651,139 +651,277 @@ See [native key management](doc/native-keys.md) for policies and lifecycle.
 
 ## ⚡ Performance Benchmarks
 
-Cryptographic operations run in native dependencies; Dart-side measurements include
-FFI and wrapper work. Algorithm names such as ML-KEM-1024 identify parameter sets,
-not a claim that every operation is a "1024-dimensional" computation.
+**0.1.0 · AMD Ryzen 7 5800H · CachyOS Linux · Rust release + Dart AOT / FFI**
 
-### 🧪 0.1.0 Recorded Measurements
+**Preliminary pilot:** all 182 workloads completed through both paths. Each case has one warmup and five timed calls in one process per layer. The 30-process research campaign is still running; these pilot observations have no process-level confidence intervals. p90/p95/p99 interpolate five observations.
 
-On a Ryzen 7 5800H Linux host, using a Rust release library and three repeated
-Flutter/FFI runs:
+![0.1.0 pilot latency](.github/benchmarks/0.1.0/preliminary/figures/latency-overview.svg)
 
-| Operation | p50 across runs (µs) | p95 across runs (µs) |
-| :--- | ---: | ---: |
-| Metadata bridge + DTO roundtrip | 93–94 | 115–123 |
-| ML-DSA-65 native signing · 1 KiB | 702–836 | 1804–2138 |
-| XChaCha20-Poly1305 encrypt + decrypt · 1 KiB | 227–234 | 319–322 |
-| XChaCha20-Poly1305 encrypt + decrypt · 1 MiB | 9919–10472 | 11868–12838 |
+Times below are **µs** for the public **Dart AOT / FFI** path. SD describes five calls. Input and chunk sizes are bytes.
 
-The Android profile run also captured **266 frames** during native encryption.
-Full hardware, build modes, memory figures and measurement conditions are in
-[benchmark methodology and results](doc/benchmarks.md).
+<details>
+<summary><strong>ML-KEM</strong></summary>
 
-### 📊 Historical Execution Benchmarks (0.0.2)
-
-> **Historical 0.0.2 results:** the table below retains the original measurements.
-> CPU, RAM, operating system, architecture and build mode were not recorded.
-> These are not measurements of 0.1.0 and do not establish superiority over Dart
-> implementations. Hash-based and pipeline labels have been corrected to describe
-> the backend/operation actually measured; numeric results are unchanged.
-
-The in-repo Dart harness defaults to 100 warmup and 1000 timed iterations per
-operation. To collect a new run after building the native library:
-
-```bash
-cargo build --release --manifest-path rust/Cargo.toml
-flutter test test/benchmark_test.dart
-```
-
-| Algorithm / Operation | Step | Avg (μs) | Min (μs) | Max (μs) | Median (μs) | Ops/sec |
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| **ML-KEM-512** | KeyGen | 96.8 | 78.0 | 1178.0 | 90.0 | 10326.0 |
-| **ML-KEM-512** | Encapsulate | 86.2 | 72.0 | 362.0 | 82.0 | 11607.7 |
-| **ML-KEM-512** | Decapsulate | 79.7 | 64.0 | 2068.0 | 73.0 | 12545.6 |
-| **ML-KEM-512** | Roundtrip | 192.6 | 157.0 | 469.0 | 188.0 | 5191.4 |
-| **ML-KEM-768** | KeyGen | 63.6 | 52.0 | 281.0 | 60.0 | 15729.9 |
-| **ML-KEM-768** | Encapsulate | 63.4 | 51.0 | 332.0 | 61.0 | 15770.4 |
-| **ML-KEM-768** | Decapsulate | 65.6 | 52.0 | 251.0 | 65.0 | 15235.5 |
-| **ML-KEM-768** | Roundtrip | 182.0 | 146.0 | 580.0 | 180.0 | 5495.0 |
-| **ML-KEM-1024** | KeyGen | 58.5 | 52.0 | 221.0 | 55.0 | 17099.3 |
-| **ML-KEM-1024** | Encapsulate | 56.9 | 51.0 | 384.0 | 54.0 | 17572.2 |
-| **ML-KEM-1024** | Decapsulate | 60.8 | 55.0 | 283.0 | 58.0 | 16455.8 |
-| **ML-KEM-1024** | Roundtrip | 177.9 | 162.0 | 366.0 | 176.0 | 5619.6 |
-| **ML-DSA-44** | KeyGen | 65.3 | 57.0 | 233.0 | 62.0 | 15319.3 |
-| **ML-DSA-44** | Sign | 112.2 | 67.0 | 407.0 | 99.0 | 8915.2 |
-| **ML-DSA-44** | Verify | 65.6 | 60.0 | 251.0 | 63.0 | 15252.3 |
-| **ML-DSA-44** | Roundtrip | 244.7 | 190.0 | 621.0 | 230.0 | 4087.0 |
-| **ML-DSA-65** | KeyGen | 79.8 | 74.0 | 323.0 | 76.0 | 12529.1 |
-| **ML-DSA-65** | Sign | 153.3 | 85.0 | 676.0 | 134.0 | 6523.2 |
-| **ML-DSA-65** | Verify | 81.5 | 74.0 | 464.0 | 77.0 | 12268.6 |
-| **ML-DSA-65** | Roundtrip | 306.9 | 234.0 | 700.0 | 289.0 | 3258.4 |
-| **ML-DSA-87** | KeyGen | 103.8 | 95.0 | 354.0 | 99.0 | 9632.4 |
-| **ML-DSA-87** | Sign | 172.7 | 110.0 | 547.0 | 157.0 | 5790.8 |
-| **ML-DSA-87** | Verify | 101.2 | 96.0 | 296.0 | 99.0 | 9879.5 |
-| **ML-DSA-87** | Roundtrip | 377.6 | 305.0 | 988.0 | 357.0 | 2648.1 |
-| **SPHINCS+-SHA2-128f** | KeyGen | 354.5 | 326.0 | 671.0 | 337.0 | 2821.1 |
-| **SPHINCS+-SHA2-128f** | Sign | 7400.0 | 6665.0 | 10569.0 | 7366.0 | 135.1 |
-| **SPHINCS+-SHA2-128f** | Verify | 684.3 | 638.0 | 951.0 | 654.0 | 1461.3 |
-| **SPHINCS+-SHA2-128f** | Roundtrip | 8525.5 | 7912.0 | 10089.0 | 8492.0 | 117.3 |
-| **SPHINCS+-SHA2-192f** | KeyGen | 517.9 | 449.0 | 748.0 | 486.0 | 1930.9 |
-| **SPHINCS+-SHA2-192f** | Sign | 11482.8 | 10744.0 | 13374.0 | 11430.0 | 87.1 |
-| **SPHINCS+-SHA2-192f** | Verify | 1029.8 | 899.0 | 1392.0 | 1046.0 | 971.1 |
-| **SPHINCS+-SHA2-192f** | Roundtrip | 13203.0 | 12227.0 | 17817.0 | 13172.0 | 75.7 |
-| **SPHINCS+-SHA2-256f** | KeyGen | 1393.6 | 1194.0 | 2272.0 | 1399.0 | 717.6 |
-| **SPHINCS+-SHA2-256f** | Sign | 24150.2 | 23015.0 | 25731.0 | 24092.0 | 41.4 |
-| **SPHINCS+-SHA2-256f** | Verify | 1165.9 | 972.0 | 6192.0 | 1177.0 | 857.7 |
-| **SPHINCS+-SHA2-256f** | Roundtrip | 26899.2 | 25371.0 | 33231.0 | 26879.0 | 37.2 |
-| **Hybrid ML-KEM-512** | KeyGen | 63.0 | 58.0 | 314.0 | 60.0 | 15881.1 |
-| **Hybrid ML-KEM-512** | Encapsulate | 113.1 | 106.0 | 444.0 | 109.0 | 8844.8 |
-| **Hybrid ML-KEM-512** | Decapsulate | 98.1 | 92.0 | 537.0 | 95.0 | 10189.1 |
-| **Hybrid ML-KEM-512** | Roundtrip | 276.1 | 258.0 | 522.0 | 270.0 | 3621.7 |
-| **Hybrid ML-KEM-768** | KeyGen | 78.3 | 61.0 | 460.0 | 75.0 | 12775.0 |
-| **Hybrid ML-KEM-768** | Encapsulate | 127.0 | 113.0 | 393.0 | 121.0 | 7875.2 |
-| **Hybrid ML-KEM-768** | Decapsulate | 110.4 | 98.0 | 366.0 | 104.0 | 9055.0 |
-| **Hybrid ML-KEM-768** | Roundtrip | 309.7 | 276.0 | 763.0 | 305.0 | 3229.1 |
-| **Hybrid ML-KEM-1024** | KeyGen | 78.6 | 69.0 | 352.0 | 75.0 | 12722.3 |
-| **Hybrid ML-KEM-1024** | Encapsulate | 125.5 | 115.0 | 308.0 | 119.0 | 7968.2 |
-| **Hybrid ML-KEM-1024** | Decapsulate | 111.1 | 103.0 | 295.0 | 106.0 | 9004.0 |
-| **Hybrid ML-KEM-1024** | Roundtrip | 319.5 | 290.0 | 575.0 | 317.0 | 3130.1 |
-| **AES-256-GCM (1 KB)** | Encrypt | 40.4 | 37.0 | 232.0 | 39.0 | 24735.3 |
-| **AES-256-GCM (1 KB)** | Decrypt | 39.4 | 37.0 | 206.0 | 38.0 | 25405.2 |
-| **AES-256-GCM (64 KB)** | Encrypt | 293.2 | 254.0 | 685.0 | 288.0 | 3411.2 |
-| **AES-256-GCM (64 KB)** | Decrypt | 289.0 | 250.0 | 491.0 | 287.0 | 3460.2 |
-| **AES-256-GCM (1 MB)** | Encrypt | 6348.3 | 5492.0 | 9861.0 | 6086.0 | 157.5 |
-| **AES-256-GCM (1 MB)** | Decrypt | 6189.9 | 5384.0 | 9274.0 | 6016.0 | 161.6 |
-| **ChaCha20-Poly1305 (1 KB)** | Encrypt | 42.7 | 36.0 | 1213.0 | 38.0 | 23392.4 |
-| **ChaCha20-Poly1305 (1 KB)** | Decrypt | 40.0 | 36.0 | 288.0 | 38.0 | 25018.1 |
-| **ChaCha20-Poly1305 (64 KB)** | Encrypt | 277.9 | 247.0 | 487.0 | 270.0 | 3598.4 |
-| **ChaCha20-Poly1305 (64 KB)** | Decrypt | 273.4 | 244.0 | 448.0 | 276.0 | 3657.6 |
-| **ChaCha20-Poly1305 (1 MB)** | Encrypt | 6195.7 | 5121.0 | 10439.0 | 5948.0 | 161.4 |
-| **ChaCha20-Poly1305 (1 MB)** | Decrypt | 6388.2 | 5229.0 | 11221.0 | 6039.0 | 156.5 |
-| **XChaCha20-Poly1305 (1 KB)** | Encrypt | 40.1 | 37.0 | 349.0 | 38.0 | 24929.0 |
-| **XChaCha20-Poly1305 (1 KB)** | Decrypt | 38.5 | 36.0 | 271.0 | 37.0 | 25944.4 |
-| **XChaCha20-Poly1305 (64 KB)** | Encrypt | 289.3 | 247.0 | 563.0 | 285.0 | 3457.2 |
-| **XChaCha20-Poly1305 (64 KB)** | Decrypt | 283.8 | 242.0 | 667.0 | 280.0 | 3523.8 |
-| **XChaCha20-Poly1305 (1 MB)** | Encrypt | 5678.1 | 4711.0 | 9779.0 | 5349.0 | 176.1 |
-| **XChaCha20-Poly1305 (1 MB)** | Decrypt | 6241.1 | 5019.0 | 11728.0 | 5900.0 | 160.2 |
-| **Streaming Encrypt (1MB, 64k)** | Process | 5322.8 | 4255.0 | 9965.0 | 4946.0 | 187.9 |
-| **Streaming Decrypt (1MB, 64k)** | Process | 5553.4 | 4333.0 | 10676.0 | 5341.0 | 180.1 |
-| **HKDF-SHA256** | Derive | 37.8 | 34.0 | 428.0 | 36.0 | 26440.3 |
-| **HKDF-SHA512** | Derive | 37.1 | 34.0 | 223.0 | 36.0 | 26930.2 |
-| **SHA-256 (1 KB)** | Digest | 38.8 | 35.0 | 310.0 | 38.0 | 25802.5 |
-| **SHA3-512 (1 KB)** | Digest | 39.7 | 37.0 | 201.0 | 38.0 | 25166.7 |
-| **Seed Generation** | Generate | 37.0 | 35.0 | 374.0 | 36.0 | 27058.5 |
-| **HKDF Seed Bytes** | Derive | 40.3 | 37.0 | 316.0 | 39.0 | 24829.9 |
-| **Encrypt-then-Sign Pipeline** | EncryptAndSign | 252.5 | 176.0 | 830.0 | 234.0 | 3959.7 |
-| **Encrypt-then-Sign Pipeline** | VerifyAndDecr | 166.5 | 152.0 | 389.0 | 158.0 | 6006.4 |
+| **ML-KEM-512** | KeyGen | 60.157 ± 3.133 | 59.332 | 63.493 | 64.353 | 65.040 |
+| **ML-KEM-512** | Encapsulate | 60.398 ± 2.159 | 61.085 | 62.424 | 62.766 | 63.040 |
+| **ML-KEM-512** | Decapsulate | 73.569 ± 1.736 | 74.320 | 75.022 | 75.112 | 75.184 |
+| **ML-KEM-512** | Roundtrip | 204.876 ± 14.158 | 198.314 | 219.257 | 224.354 | 228.432 |
+| **ML-KEM-512** | SeededKeyGen | 61.754 ± 10.426 | 57.649 | 71.653 | 75.927 | 79.346 |
+| **ML-KEM-768** | KeyGen | 88.168 ± 7.233 | 85.361 | 95.881 | 97.313 | 98.459 |
+| **ML-KEM-768** | Encapsulate | 79.726 ± 3.528 | 78.087 | 83.491 | 84.561 | 85.417 |
+| **ML-KEM-768** | Decapsulate | 100.529 ± 1.462 | 101.150 | 101.794 | 101.918 | 102.017 |
+| **ML-KEM-768** | Roundtrip | 349.220 ± 159.565 | 281.040 | 493.660 | 564.112 | 620.474 |
+| **ML-KEM-768** | SeededKeyGen | 75.654 ± 1.205 | 75.562 | 76.809 | 77.147 | 77.418 |
+| **ML-KEM-1024** | KeyGen | 111.470 ± 3.305 | 110.328 | 114.879 | 116.005 | 116.906 |
+| **ML-KEM-1024** | Encapsulate | 101.663 ± 1.441 | 102.092 | 103.024 | 103.244 | 103.420 |
+| **ML-KEM-1024** | Decapsulate | 129.838 ± 2.034 | 129.564 | 131.898 | 132.539 | 133.052 |
+| **ML-KEM-1024** | Roundtrip | 352.173 ± 5.553 | 351.412 | 358.036 | 358.551 | 358.963 |
+| **ML-KEM-1024** | SeededKeyGen | 98.558 ± 2.309 | 99.708 | 100.237 | 100.374 | 100.483 |
 
-### 🔬 Reproducing and Interpreting Results
+</details>
 
-Record hardware, OS, architecture, compiler versions, Rust/Flutter build modes,
-commit, algorithm parameters, message sizes and iteration counts. Compare native
-benchmark timings with end-to-end Dart timings using equivalent workloads.
-Peak memory, allocations, frame drops, FFI overhead and physical Android/iOS
-results require their own measurements. Parameter-set timings can vary across
-platforms and runs; unexpected ordering needs investigation rather than a
-blanket claim that one parameter set is faster.
+<details>
+<summary><strong>ML-DSA & SLH-DSA</strong></summary>
 
-A short API smoke run is available, but is not a publishable benchmark:
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **ML-DSA-44 · 1,024 B** | KeyGen | 198.937 ± 1.809 | 198.093 | 200.785 | 201.438 | 201.960 |
+| **ML-DSA-44 · 1,024 B** | Sign | 365.100 ± 140.501 | 349.018 | 512.150 | 541.648 | 565.246 |
+| **ML-DSA-44 · 1,024 B** | Verify | 125.801 ± 2.270 | 126.718 | 127.637 | 127.669 | 127.695 |
+| **ML-DSA-44 · 1,024 B** | Roundtrip | 607.400 ± 89.527 | 611.521 | 694.664 | 722.338 | 744.477 |
+| **ML-DSA-65 · 1,024 B** | KeyGen | 313.961 ± 6.596 | 318.079 | 319.117 | 319.129 | 319.139 |
+| **ML-DSA-65 · 1,024 B** | Sign | 447.771 ± 195.149 | 389.173 | 653.634 | 712.473 | 759.544 |
+| **ML-DSA-65 · 1,024 B** | Verify | 180.905 ± 0.536 | 180.790 | 181.482 | 181.592 | 181.680 |
+| **ML-DSA-65 · 1,024 B** | Roundtrip | 1,245.862 ± 390.810 | 1,280.752 | 1,627.561 | 1,742.760 | 1,834.919 |
+| **ML-DSA-87 · 1,024 B** | KeyGen | 471.859 ± 100.453 | 427.415 | 564.143 | 607.755 | 642.645 |
+| **ML-DSA-87 · 1,024 B** | Sign | 1,052.055 ± 532.169 | 950.670 | 1,624.024 | 1,673.680 | 1,713.404 |
+| **ML-DSA-87 · 1,024 B** | Verify | 284.798 ± 10.293 | 280.137 | 295.316 | 298.963 | 301.881 |
+| **ML-DSA-87 · 1,024 B** | Roundtrip | 1,506.210 ± 619.876 | 1,267.477 | 2,117.776 | 2,357.694 | 2,549.628 |
+| **SLH-DSA-SHA2-128f · 1,024 B** | KeyGen | 480.984 ± 3.216 | 479.713 | 483.925 | 485.326 | 486.447 |
+| **SLH-DSA-SHA2-128f · 1,024 B** | Sign | 11,263.319 ± 131.350 | 11,317.872 | 11,377.675 | 11,384.648 | 11,390.226 |
+| **SLH-DSA-SHA2-128f · 1,024 B** | Verify | 712.019 ± 5.597 | 709.506 | 718.214 | 718.950 | 719.538 |
+| **SLH-DSA-SHA2-128f · 1,024 B** | Roundtrip | 12,497.500 ± 206.014 | 12,521.920 | 12,657.953 | 12,668.509 | 12,676.954 |
+| **SLH-DSA-SHA2-128s · 1,024 B** | KeyGen | 28,903.990 ± 340.256 | 29,004.647 | 29,190.215 | 29,234.565 | 29,270.044 |
+| **SLH-DSA-SHA2-128s · 1,024 B** | Sign | 254,014.127 ± 1,741.211 | 253,781.670 | 255,859.328 | 256,089.122 | 256,272.958 |
+| **SLH-DSA-SHA2-128s · 1,024 B** | Verify | 271.083 ± 3.723 | 270.289 | 275.028 | 275.969 | 276.723 |
+| **SLH-DSA-SHA2-128s · 1,024 B** | Roundtrip | 281,588.884 ± 688.329 | 281,726.812 | 282,244.070 | 282,256.491 | 282,266.428 |
+| **SLH-DSA-SHA2-192f · 1,024 B** | KeyGen | 791.362 ± 3.148 | 791.139 | 794.342 | 795.356 | 796.167 |
+| **SLH-DSA-SHA2-192f · 1,024 B** | Sign | 24,270.271 ± 349.067 | 24,254.212 | 24,591.927 | 24,606.370 | 24,617.924 |
+| **SLH-DSA-SHA2-192f · 1,024 B** | Verify | 1,301.619 ± 5.053 | 1,301.701 | 1,306.585 | 1,307.735 | 1,308.655 |
+| **SLH-DSA-SHA2-192f · 1,024 B** | Roundtrip | 26,918.363 ± 598.718 | 27,061.368 | 27,457.412 | 27,518.272 | 27,566.961 |
+| **SLH-DSA-SHA2-192s · 1,024 B** | KeyGen | 48,269.326 ± 552.991 | 48,467.147 | 48,769.444 | 48,815.086 | 48,851.600 |
+| **SLH-DSA-SHA2-192s · 1,024 B** | Sign | 600,756.114 ± 766.219 | 600,886.115 | 601,429.161 | 601,531.302 | 601,613.014 |
+| **SLH-DSA-SHA2-192s · 1,024 B** | Verify | 503.881 ± 12.076 | 510.461 | 513.669 | 513.914 | 514.109 |
+| **SLH-DSA-SHA2-192s · 1,024 B** | Roundtrip | 651,944.079 ± 6,086.696 | 648,944.895 | 658,011.685 | 660,339.019 | 662,200.887 |
+| **SLH-DSA-SHA2-256f · 1,024 B** | KeyGen | 1,991.536 ± 8.740 | 1,989.456 | 2,000.626 | 2,001.243 | 2,001.737 |
+| **SLH-DSA-SHA2-256f · 1,024 B** | Sign | 49,456.865 ± 371.870 | 49,593.268 | 49,774.125 | 49,783.796 | 49,791.532 |
+| **SLH-DSA-SHA2-256f · 1,024 B** | Verify | 1,358.971 ± 9.264 | 1,360.211 | 1,368.086 | 1,369.730 | 1,371.044 |
+| **SLH-DSA-SHA2-256f · 1,024 B** | Roundtrip | 52,693.669 ± 528.202 | 52,802.261 | 53,168.987 | 53,190.490 | 53,207.692 |
+| **SLH-DSA-SHA2-256s · 1,024 B** | KeyGen | 30,365.168 ± 464.620 | 30,391.880 | 30,796.186 | 30,800.231 | 30,803.468 |
+| **SLH-DSA-SHA2-256s · 1,024 B** | Sign | 553,794.313 ± 2,544.411 | 552,863.288 | 556,491.758 | 557,262.776 | 557,879.590 |
+| **SLH-DSA-SHA2-256s · 1,024 B** | Verify | 743.438 ± 2.359 | 743.751 | 745.312 | 745.789 | 746.171 |
+| **SLH-DSA-SHA2-256s · 1,024 B** | Roundtrip | 588,427.756 ± 4,866.849 | 587,229.003 | 593,113.365 | 594,839.950 | 596,221.218 |
+| **SLH-DSA-SHAKE-128f · 1,024 B** | KeyGen | 3,092.884 ± 15.498 | 3,099.176 | 3,106.704 | 3,109.037 | 3,110.903 |
+| **SLH-DSA-SHAKE-128f · 1,024 B** | Sign | 74,227.513 ± 248.654 | 74,163.165 | 74,497.089 | 74,533.806 | 74,563.180 |
+| **SLH-DSA-SHAKE-128f · 1,024 B** | Verify | 4,228.040 ± 7.342 | 4,228.383 | 4,234.987 | 4,235.021 | 4,235.048 |
+| **SLH-DSA-SHAKE-128f · 1,024 B** | Roundtrip | 81,479.172 ± 229.218 | 81,525.109 | 81,690.575 | 81,743.492 | 81,785.826 |
+| **SLH-DSA-SHAKE-128s · 1,024 B** | KeyGen | 192,914.940 ± 340.942 | 192,872.857 | 193,250.853 | 193,370.496 | 193,466.210 |
+| **SLH-DSA-SHAKE-128s · 1,024 B** | Sign | 1,666,034.155 ± 2,122.167 | 1,665,302.835 | 1,668,170.142 | 1,668,946.968 | 1,669,568.429 |
+| **SLH-DSA-SHAKE-128s · 1,024 B** | Verify | 1,550.880 ± 5.936 | 1,549.578 | 1,557.134 | 1,557.509 | 1,557.809 |
+| **SLH-DSA-SHAKE-128s · 1,024 B** | Roundtrip | 1,865,804.937 ± 6,786.499 | 1,861,640.136 | 1,873,180.216 | 1,875,134.878 | 1,876,698.608 |
+| **SLH-DSA-SHAKE-192f · 1,024 B** | KeyGen | 4,468.224 ± 12.022 | 4,464.437 | 4,481.098 | 4,481.379 | 4,481.603 |
+| **SLH-DSA-SHAKE-192f · 1,024 B** | Sign | 119,222.929 ± 206.351 | 119,161.003 | 119,440.250 | 119,498.544 | 119,545.179 |
+| **SLH-DSA-SHAKE-192f · 1,024 B** | Verify | 6,084.355 ± 118.009 | 6,145.943 | 6,166.592 | 6,166.713 | 6,166.809 |
+| **SLH-DSA-SHAKE-192f · 1,024 B** | Roundtrip | 129,627.474 ± 416.142 | 129,588.138 | 130,012.004 | 130,044.211 | 130,069.977 |
+| **SLH-DSA-SHAKE-192s · 1,024 B** | KeyGen | 284,505.707 ± 195.992 | 284,417.539 | 284,718.801 | 284,721.674 | 284,723.973 |
+| **SLH-DSA-SHAKE-192s · 1,024 B** | Sign | 2,849,098.254 ± 9,890.606 | 2,843,756.830 | 2,860,112.238 | 2,861,973.592 | 2,863,462.674 |
+| **SLH-DSA-SHAKE-192s · 1,024 B** | Verify | 2,112.725 ± 11.272 | 2,112.819 | 2,124.004 | 2,126.898 | 2,129.212 |
+| **SLH-DSA-SHAKE-192s · 1,024 B** | Roundtrip | 3,123,519.429 ± 2,552.074 | 3,124,938.670 | 3,125,298.725 | 3,125,381.543 | 3,125,447.797 |
+| **SLH-DSA-SHAKE-256f · 1,024 B** | KeyGen | 11,742.697 ± 19.453 | 11,736.902 | 11,762.508 | 11,768.586 | 11,773.448 |
+| **SLH-DSA-SHAKE-256f · 1,024 B** | Sign | 248,610.452 ± 592.245 | 248,293.490 | 249,260.298 | 249,292.916 | 249,319.010 |
+| **SLH-DSA-SHAKE-256f · 1,024 B** | Verify | 6,460.323 ± 46.800 | 6,454.766 | 6,506.158 | 6,521.739 | 6,534.204 |
+| **SLH-DSA-SHAKE-256f · 1,024 B** | Roundtrip | 266,379.901 ± 474.376 | 266,551.573 | 266,793.666 | 266,841.172 | 266,879.176 |
+| **SLH-DSA-SHAKE-256s · 1,024 B** | KeyGen | 186,753.276 ± 865.614 | 186,593.120 | 187,673.771 | 187,806.213 | 187,912.166 |
+| **SLH-DSA-SHAKE-256s · 1,024 B** | Sign | 2,441,162.882 ± 6,020.030 | 2,440,123.929 | 2,447,349.560 | 2,449,148.354 | 2,450,587.389 |
+| **SLH-DSA-SHAKE-256s · 1,024 B** | Verify | 3,173.600 ± 29.670 | 3,165.260 | 3,204.416 | 3,208.448 | 3,211.673 |
+| **SLH-DSA-SHAKE-256s · 1,024 B** | Roundtrip | 2,628,664.690 ± 2,875.436 | 2,629,404.352 | 2,631,009.181 | 2,631,424.248 | 2,631,756.301 |
+| **ML-DSA-65 · 1,024 B** | SeededKeyGen | 313.318 ± 9.351 | 314.052 | 322.297 | 323.780 | 324.966 |
+| **ML-DSA-65 · 1,024 B** | SignDeterministic | 293.581 ± 12.285 | 292.030 | 305.361 | 309.421 | 312.669 |
+| **ML-DSA-65 · 1,024 B** | SignPrehashed | 1,119.789 ± 1,190.415 | 781.371 | 2,247.989 | 2,733.325 | 3,121.594 |
+| **ML-DSA-65 · 1,024 B** | VerifyPrehashed | 182.133 ± 5.253 | 180.199 | 187.357 | 189.298 | 190.852 |
+| **SLH-DSA-SHAKE-128f · 1,024 B** | SeededKeyGen | 3,018.574 ± 57.394 | 3,042.820 | 3,069.422 | 3,076.189 | 3,081.603 |
+| **SLH-DSA-SHAKE-128f · 1,024 B** | SignDeterministic | 73,917.953 ± 145.341 | 73,850.221 | 74,080.206 | 74,107.953 | 74,130.150 |
+| **SLH-DSA-SHAKE-128f · 1,024 B** | SignPrehashed | 74,053.236 ± 103.590 | 74,038.236 | 74,154.548 | 74,173.051 | 74,187.853 |
+| **SLH-DSA-SHAKE-128f · 1,024 B** | VerifyPrehashed | 4,353.775 ± 9.936 | 4,354.160 | 4,363.898 | 4,366.143 | 4,367.938 |
 
-```bash
-flutter test test/benchmark_test.dart --dart-define=BENCHMARK_WARMUP=3 --dart-define=BENCHMARK_ITERATIONS=5
-```
+</details>
 
-See [benchmark methodology](doc/benchmarks.md) and the
-[historical table provenance](doc/benchmarks-legacy.md).
+<details>
+<summary><strong>Hybrid KEM</strong></summary>
+
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **ML-KEM-512+X25519** | KeyGen | 78.239 ± 4.389 | 78.277 | 82.788 | 83.483 | 84.039 |
+| **ML-KEM-512+X25519** | Encapsulate | 129.031 ± 12.164 | 123.493 | 141.102 | 145.763 | 149.492 |
+| **ML-KEM-512+X25519** | Decapsulate | 140.635 ± 3.479 | 139.172 | 144.062 | 145.404 | 146.478 |
+| **ML-KEM-512+X25519** | Roundtrip | 354.610 ± 20.753 | 345.671 | 374.205 | 382.881 | 389.822 |
+| **ML-KEM-768+X25519** | KeyGen | 96.474 ± 1.890 | 97.073 | 98.199 | 98.477 | 98.700 |
+| **ML-KEM-768+X25519** | Encapsulate | 146.550 ± 4.317 | 145.223 | 150.782 | 152.371 | 153.642 |
+| **ML-KEM-768+X25519** | Decapsulate | 168.706 ± 2.221 | 168.397 | 170.978 | 171.030 | 171.072 |
+| **ML-KEM-768+X25519** | Roundtrip | 416.899 ± 3.673 | 414.581 | 421.047 | 421.516 | 421.891 |
+| **ML-KEM-1024+X25519** | KeyGen | 125.502 ± 2.061 | 124.654 | 127.771 | 127.901 | 128.005 |
+| **ML-KEM-1024+X25519** | Encapsulate | 170.972 ± 3.037 | 171.643 | 173.813 | 174.446 | 174.952 |
+| **ML-KEM-1024+X25519** | Decapsulate | 203.624 ± 3.840 | 203.383 | 207.581 | 208.333 | 208.934 |
+| **ML-KEM-1024+X25519** | Roundtrip | 510.206 ± 7.146 | 508.106 | 517.881 | 519.657 | 521.077 |
+
+</details>
+
+<details>
+<summary><strong>Authenticated Encryption</strong></summary>
+
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **AES-256-GCM · 64 B** | Encrypt | 20.815 ± 0.268 | 20.889 | 21.062 | 21.086 | 21.105 |
+| **AES-256-GCM · 64 B** | Decrypt | 20.032 ± 0.475 | 20.038 | 20.497 | 20.603 | 20.688 |
+| **AES-256-GCM · 1,024 B** | Encrypt | 26.997 ± 2.301 | 26.741 | 29.249 | 30.068 | 30.724 |
+| **AES-256-GCM · 1,024 B** | Decrypt | 24.482 ± 0.458 | 24.606 | 24.891 | 24.979 | 25.049 |
+| **AES-256-GCM · 65,536 B** | Encrypt | 264.989 ± 2.909 | 265.009 | 267.955 | 268.135 | 268.280 |
+| **AES-256-GCM · 65,536 B** | Decrypt | 252.600 ± 1.224 | 252.135 | 253.932 | 254.050 | 254.144 |
+| **AES-256-GCM · 1,048,576 B** | Encrypt | 4,617.231 ± 136.870 | 4,642.112 | 4,748.099 | 4,778.533 | 4,802.879 |
+| **AES-256-GCM · 1,048,576 B** | Decrypt | 5,177.318 ± 433.381 | 5,051.413 | 5,614.004 | 5,639.876 | 5,660.574 |
+| **ChaCha20-Poly1305 · 64 B** | Encrypt | 21.593 ± 0.249 | 21.541 | 21.852 | 21.862 | 21.870 |
+| **ChaCha20-Poly1305 · 64 B** | Decrypt | 20.741 ± 0.223 | 20.739 | 20.969 | 20.979 | 20.987 |
+| **ChaCha20-Poly1305 · 1,024 B** | Encrypt | 25.269 ± 0.294 | 25.318 | 25.496 | 25.502 | 25.507 |
+| **ChaCha20-Poly1305 · 1,024 B** | Decrypt | 24.080 ± 0.110 | 24.065 | 24.194 | 24.210 | 24.223 |
+| **ChaCha20-Poly1305 · 65,536 B** | Encrypt | 267.668 ± 3.342 | 267.664 | 271.041 | 271.642 | 272.123 |
+| **ChaCha20-Poly1305 · 65,536 B** | Decrypt | 255.760 ± 2.650 | 254.710 | 258.331 | 259.391 | 260.239 |
+| **ChaCha20-Poly1305 · 1,048,576 B** | Encrypt | 4,568.564 ± 384.831 | 4,390.648 | 4,990.406 | 5,089.188 | 5,168.214 |
+| **ChaCha20-Poly1305 · 1,048,576 B** | Decrypt | 5,167.001 ± 253.935 | 5,153.144 | 5,416.188 | 5,484.403 | 5,538.974 |
+| **XChaCha20-Poly1305 · 64 B** | Encrypt | 21.464 ± 0.359 | 21.681 | 21.755 | 21.773 | 21.787 |
+| **XChaCha20-Poly1305 · 64 B** | Decrypt | 28.674 ± 17.265 | 20.618 | 44.736 | 52.124 | 58.034 |
+| **XChaCha20-Poly1305 · 1,024 B** | Encrypt | 25.222 ± 0.327 | 25.118 | 25.574 | 25.586 | 25.596 |
+| **XChaCha20-Poly1305 · 1,024 B** | Decrypt | 25.707 ± 3.401 | 24.066 | 29.041 | 30.385 | 31.461 |
+| **XChaCha20-Poly1305 · 65,536 B** | Encrypt | 271.109 ± 9.414 | 265.450 | 281.496 | 281.729 | 281.915 |
+| **XChaCha20-Poly1305 · 65,536 B** | Decrypt | 252.061 ± 2.049 | 251.394 | 254.247 | 254.333 | 254.402 |
+| **XChaCha20-Poly1305 · 1,048,576 B** | Encrypt | 4,305.750 ± 411.527 | 4,162.369 | 4,696.709 | 4,861.698 | 4,993.689 |
+| **XChaCha20-Poly1305 · 1,048,576 B** | Decrypt | 4,466.964 ± 115.768 | 4,410.987 | 4,594.839 | 4,622.793 | 4,645.157 |
+
+</details>
+
+<details>
+<summary><strong>Authenticated Streaming</strong></summary>
+
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **AES-256-GCM · 1,048,576 B / 4,096 B** | Encrypt | 5,365.138 ± 309.567 | 5,187.579 | 5,694.739 | 5,793.142 | 5,871.864 |
+| **AES-256-GCM · 1,048,576 B / 4,096 B** | Decrypt | 4,538.232 ± 182.290 | 4,540.541 | 4,711.819 | 4,717.983 | 4,722.914 |
+| **AES-256-GCM · 1,048,576 B / 65,536 B** | Encrypt | 4,733.267 ± 168.031 | 4,715.159 | 4,909.890 | 4,949.563 | 4,981.301 |
+| **AES-256-GCM · 1,048,576 B / 65,536 B** | Decrypt | 4,759.369 ± 408.682 | 4,573.653 | 5,153.026 | 5,319.424 | 5,452.542 |
+| **ChaCha20-Poly1305 · 1,048,576 B / 4,096 B** | Encrypt | 4,828.715 ± 170.284 | 4,808.134 | 5,003.805 | 5,047.061 | 5,081.665 |
+| **ChaCha20-Poly1305 · 1,048,576 B / 4,096 B** | Decrypt | 4,951.166 ± 140.276 | 4,865.763 | 5,108.343 | 5,121.025 | 5,131.171 |
+| **ChaCha20-Poly1305 · 1,048,576 B / 65,536 B** | Encrypt | 4,905.306 ± 329.886 | 4,734.887 | 5,267.181 | 5,274.609 | 5,280.551 |
+| **ChaCha20-Poly1305 · 1,048,576 B / 65,536 B** | Decrypt | 4,655.231 ± 108.717 | 4,661.959 | 4,766.150 | 4,784.973 | 4,800.031 |
+| **XChaCha20-Poly1305 · 1,048,576 B / 4,096 B** | Encrypt | 5,048.920 ± 194.725 | 4,941.315 | 5,262.187 | 5,266.101 | 5,269.231 |
+| **XChaCha20-Poly1305 · 1,048,576 B / 4,096 B** | Decrypt | 5,287.415 ± 340.618 | 5,358.441 | 5,608.652 | 5,670.919 | 5,720.733 |
+| **XChaCha20-Poly1305 · 1,048,576 B / 65,536 B** | Encrypt | 4,576.086 ± 115.827 | 4,516.015 | 4,703.618 | 4,712.305 | 4,719.254 |
+| **XChaCha20-Poly1305 · 1,048,576 B / 65,536 B** | Decrypt | 4,640.393 ± 260.489 | 4,526.254 | 4,924.820 | 4,993.291 | 5,048.068 |
+
+</details>
+
+<details>
+<summary><strong>Native Key Handles</strong></summary>
+
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **AES-256-GCM · 1,024 B** | Encrypt | 26.311 ± 0.347 | 26.390 | 26.646 | 26.718 | 26.776 |
+| **AES-256-GCM · 1,024 B** | Decrypt | 24.532 ± 0.249 | 24.476 | 24.786 | 24.786 | 24.786 |
+| **AES-256-GCM · 1,048,576 B** | Encrypt | 4,818.969 ± 512.115 | 4,655.577 | 5,309.537 | 5,508.738 | 5,668.099 |
+| **AES-256-GCM · 1,048,576 B** | Decrypt | 4,713.236 ± 383.937 | 4,531.253 | 5,134.761 | 5,231.177 | 5,308.309 |
+| **ChaCha20-Poly1305 · 1,024 B** | Encrypt | 28.241 ± 0.384 | 28.474 | 28.544 | 28.544 | 28.544 |
+| **ChaCha20-Poly1305 · 1,024 B** | Decrypt | 26.574 ± 0.395 | 26.651 | 26.873 | 26.907 | 26.934 |
+| **ChaCha20-Poly1305 · 1,048,576 B** | Encrypt | 4,806.353 ± 151.247 | 4,780.532 | 4,969.024 | 4,990.246 | 5,007.224 |
+| **ChaCha20-Poly1305 · 1,048,576 B** | Decrypt | 6,270.192 ± 3,514.618 | 4,753.712 | 9,564.708 | 11,052.262 | 12,242.304 |
+| **XChaCha20-Poly1305 · 1,024 B** | Encrypt | 27.248 ± 0.522 | 27.092 | 27.795 | 27.839 | 27.874 |
+| **XChaCha20-Poly1305 · 1,024 B** | Decrypt | 26.138 ± 0.691 | 25.829 | 26.887 | 27.080 | 27.234 |
+| **XChaCha20-Poly1305 · 1,048,576 B** | Encrypt | 5,201.073 ± 432.245 | 5,358.621 | 5,479.940 | 5,508.073 | 5,530.579 |
+| **XChaCha20-Poly1305 · 1,048,576 B** | Decrypt | 4,406.099 ± 340.031 | 4,393.914 | 4,752.218 | 4,768.735 | 4,781.949 |
+| **ML-DSA-65 · 1,024 B** | Sign | 734.697 ± 362.609 | 482.909 | 1,144.654 | 1,203.270 | 1,250.163 |
+| **ML-DSA-65 · 1,024 B** | SignDeterministic | 569.573 ± 2.739 | 569.743 | 572.334 | 572.496 | 572.626 |
+| **ML-DSA-65 · 1,024 B** | SignPrehashed | 514.934 ± 328.024 | 379.715 | 865.793 | 963.851 | 1,042.298 |
+
+</details>
+
+<details>
+<summary><strong>HKDF</strong></summary>
+
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **HKDF-SHA256 · 32 B** | Derive | 25.949 ± 4.730 | 25.628 | 30.672 | 30.690 | 30.704 |
+| **HKDF-SHA384 · 32 B** | Derive | 22.302 ± 3.707 | 20.729 | 25.725 | 27.320 | 28.596 |
+| **HKDF-SHA512 · 32 B** | Derive | 20.346 ± 0.208 | 20.268 | 20.553 | 20.631 | 20.693 |
+
+</details>
+
+<details>
+<summary><strong>Hashing & XOF</strong></summary>
+
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **SHA-224 · 1,024 B** | Digest | 19.881 ± 0.128 | 19.917 | 19.975 | 19.991 | 20.004 |
+| **SHA-224 · 1,048,576 B** | Digest | 1,972.034 ± 2.375 | 1,971.693 | 1,974.466 | 1,974.472 | 1,974.477 |
+| **SHA-256 · 1,024 B** | Digest | 20.565 ± 0.459 | 20.328 | 21.080 | 21.150 | 21.206 |
+| **SHA-256 · 1,048,576 B** | Digest | 1,960.917 ± 8.512 | 1,960.071 | 1,968.799 | 1,969.795 | 1,970.592 |
+| **SHA-384 · 1,024 B** | Digest | 20.174 ± 0.228 | 20.288 | 20.369 | 20.379 | 20.387 |
+| **SHA-384 · 1,048,576 B** | Digest | 2,916.400 ± 48.570 | 2,921.351 | 2,958.976 | 2,971.478 | 2,981.479 |
+| **SHA-512 · 1,024 B** | Digest | 21.939 ± 0.979 | 21.520 | 22.971 | 23.268 | 23.505 |
+| **SHA-512 · 1,048,576 B** | Digest | 2,942.214 ± 77.126 | 2,991.564 | 3,001.596 | 3,002.195 | 3,002.674 |
+| **SHA-512/224 · 1,024 B** | Digest | 22.556 ± 0.435 | 22.643 | 22.913 | 22.933 | 22.949 |
+| **SHA-512/224 · 1,048,576 B** | Digest | 2,927.064 ± 53.774 | 2,932.292 | 2,976.544 | 2,985.677 | 2,992.983 |
+| **SHA-512/256 · 1,024 B** | Digest | 21.583 ± 1.548 | 21.059 | 23.182 | 23.699 | 24.113 |
+| **SHA-512/256 · 1,048,576 B** | Digest | 2,869.959 ± 42.766 | 2,840.970 | 2,917.007 | 2,917.486 | 2,917.869 |
+| **SHA3-224 · 1,024 B** | Digest | 25.031 ± 3.358 | 23.455 | 28.776 | 29.120 | 29.396 |
+| **SHA3-224 · 1,048,576 B** | Digest | 3,691.498 ± 17.941 | 3,681.052 | 3,711.692 | 3,714.601 | 3,716.929 |
+| **SHA3-256 · 1,024 B** | Digest | 22.447 ± 0.417 | 22.513 | 22.849 | 22.881 | 22.907 |
+| **SHA3-256 · 1,048,576 B** | Digest | 3,816.866 ± 32.063 | 3,811.558 | 3,850.100 | 3,858.666 | 3,865.519 |
+| **SHA3-384 · 1,024 B** | Digest | 23.002 ± 0.232 | 22.944 | 23.230 | 23.312 | 23.378 |
+| **SHA3-384 · 1,048,576 B** | Digest | 4,484.341 ± 59.802 | 4,488.983 | 4,538.369 | 4,541.469 | 4,543.949 |
+| **SHA3-512 · 1,024 B** | Digest | 25.113 ± 0.663 | 24.907 | 25.826 | 25.993 | 26.126 |
+| **SHA3-512 · 1,048,576 B** | Digest | 5,809.344 ± 81.241 | 5,848.744 | 5,880.508 | 5,889.964 | 5,897.529 |
+| **SHAKE128 · 1,024 B** | Digest | 21.592 ± 0.260 | 21.651 | 21.813 | 21.857 | 21.892 |
+| **SHAKE128 · 1,048,576 B** | Digest | 3,299.940 ± 44.692 | 3,297.550 | 3,340.432 | 3,354.663 | 3,366.048 |
+| **SHAKE256 · 1,024 B** | Digest | 24.280 ± 2.538 | 23.053 | 26.906 | 27.790 | 28.497 |
+| **SHAKE256 · 1,048,576 B** | Digest | 3,834.687 ± 47.430 | 3,820.494 | 3,886.807 | 3,893.406 | 3,898.684 |
+
+</details>
+
+<details>
+<summary><strong>Secure Messaging v3</strong></summary>
+
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **Sign-then-Encrypt-v3 · 1,024 B** | Protect | 858.096 ± 336.157 | 681.814 | 1,231.149 | 1,249.874 | 1,264.854 |
+| **Sign-then-Encrypt-v3 · 1,024 B** | Open | 346.000 ± 5.188 | 343.116 | 351.813 | 352.855 | 353.689 |
+| **Encrypt-then-Sign-v3 · 1,024 B** | Protect | 746.259 ± 173.253 | 766.864 | 920.664 | 944.559 | 963.675 |
+| **Encrypt-then-Sign-v3 · 1,024 B** | Open | 339.806 ± 6.603 | 336.353 | 347.014 | 348.807 | 350.241 |
+
+</details>
+
+<details>
+<summary><strong>Seeds & Child Keys</strong></summary>
+
+| Algorithm · input / chunk | Operation | Mean ± SD | p50 | p90 | p95 | p99 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| **OS-CSPRNG · 32 B** | Generate | 18.611 ± 0.205 | 18.585 | 18.810 | 18.838 | 18.860 |
+| **HKDF-SHA256 · 32 B** | DeriveBytes | 19.451 ± 0.648 | 19.286 | 20.126 | 20.142 | 20.155 |
+| **ML-KEM-768** | DeriveKeyPair | 72.374 ± 2.067 | 71.585 | 74.587 | 74.719 | 74.825 |
+| **ML-DSA-65** | DeriveKeyPair | 290.712 ± 2.682 | 292.200 | 292.892 | 292.972 | 293.036 |
+| **SLH-DSA-SHAKE-128f** | DeriveKeyPair | 3,053.142 ± 7.412 | 3,057.768 | 3,058.394 | 3,058.552 | 3,058.678 |
+
+</details>
+
+[Full Rust table](.github/benchmarks/0.1.0/preliminary/rust.md) · [Full Dart AOT table](.github/benchmarks/0.1.0/preliminary/dart_aot.md) · [CSV](.github/benchmarks/0.1.0/preliminary/summary.csv) · [JSON](.github/benchmarks/0.1.0/preliminary/summary.json) · [SVG / PDF / 300 DPI PNG](.github/benchmarks/0.1.0/preliminary/figures/) · [Reproduction guide](tools/benchmarks/README.md)
 
 ---
 

@@ -1,0 +1,9 @@
+{
+  "updated_utc": "2026-12-18T11:53:14.359723+00:00",
+  "phase": "measure",
+  "trial": 1,
+  "layer": "dart_aot",
+  "completed_cases_in_worker": 35,
+  "cases_in_worker": 182,
+  "last_case": "hkdf__HKDF-SHA512__Derive__32__0"
+}
