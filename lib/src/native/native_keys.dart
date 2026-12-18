@@ -45,7 +45,7 @@ final class NativeKeysService {
           exportable: exportable,
           usages: usages);
 
-  /// Hash-based signatures currently use the upstream SPHINCS+ implementation.
+  /// Hash-based signatures use the final FIPS 205 SLH-DSA implementation.
   Future<NativeKey> generateSlhDsa(
           {required SlhDsaAlgorithm algorithm,
           bool exportable = false,

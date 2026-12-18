@@ -3,20 +3,8 @@ import 'package:quantum_crypto/src/core/interfaces/benchmark_service.dart';
 import 'package:quantum_crypto/src/core/models/benchmark_result.dart';
 import '../../rust/api/benchmark_api.dart' as rust_api;
 
-final
-
-    /// Internal implementation of `BenchmarkServiceImpl`.
-    ///
-    /// **Warning**: Do not use this class directly. Always interact with
-    /// the cryptographic functions via the [QuantumCrypto] facade to ensure
-    /// correct initialization and memory safety.
-    ///
-    /// Example:
-    /// ```dart
-    /// // Correct usage:
-    /// final result = await QuantumCrypto.kem.generateKeyPair(KemAlgorithm.mlKem768);
-    /// ```
-    class BenchmarkServiceImpl implements BenchmarkService {
+/// Adapter between the Dart facade and generated Rust bindings.
+final class BenchmarkServiceImpl implements BenchmarkService {
   /// Creates an internal instance of [BenchmarkServiceImpl].
   const BenchmarkServiceImpl();
 

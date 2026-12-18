@@ -6,20 +6,8 @@ import 'package:quantum_crypto/src/core/interfaces/hash_service.dart';
 
 import '../../rust/api/hash_api.dart' as rust_api;
 
-final
-
-    /// Internal implementation of `HashServiceImpl`.
-    ///
-    /// **Warning**: Do not use this class directly. Always interact with
-    /// the cryptographic functions via the [QuantumCrypto] facade to ensure
-    /// correct initialization and memory safety.
-    ///
-    /// Example:
-    /// ```dart
-    /// // Correct usage:
-    /// final digest = await QuantumCrypto.hash.digest(HashAlgorithm.sha256, data);
-    /// ```
-    class HashServiceImpl implements HashService {
+/// Adapter between the Dart facade and generated Rust bindings.
+final class HashServiceImpl implements HashService {
   /// Creates an internal instance of [HashServiceImpl].
   const HashServiceImpl();
 

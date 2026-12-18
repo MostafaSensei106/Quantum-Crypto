@@ -1,6 +1,6 @@
-//! SPHINCS+ (SLH-DSA API alias; final FIPS 205 equivalence unverified) stateless hash-based signatures  FFI boundary.
+//! SLH-DSA (FIPS 205) stateless hash-based signatures  FFI boundary.
 //!
-//! Unlike ML-DSA, SLH-DSA signatures are **detached**: [`slh_dsa_sign`]
+//! SLH-DSA signatures are **detached**: [`slh_dsa_sign`]
 //! returns the raw signature bytes only, and [`slh_dsa_verify`] expects
 //! exactly those bytes alongside the original message.
 //!
@@ -12,7 +12,7 @@
 use crate::core::slhdsa::{SlhDsaStrategy, SlhDsaVariant};
 use crate::core::traits::{DsaKeyPair, DsaStrategy};
 
-/// SPHINCS+ SHA-2 fast variants, exposed through historical SLH-DSA API names.
+/// SLH-DSA SHA-2 fast parameter sets (FIPS 205).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TargetSlhDsaAlgorithm {
     /// SLH-DSA-SHA2-128f  NIST security level 1.

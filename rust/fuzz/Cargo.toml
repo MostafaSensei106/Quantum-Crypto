@@ -20,3 +20,10 @@ bench = false
 
 [workspace]
 members = ["."]
+
+[[bin]]
+name = "authenticated"
+path = "fuzz_targets/authenticated.rs"
+test = false
+doc = false
+bench = false

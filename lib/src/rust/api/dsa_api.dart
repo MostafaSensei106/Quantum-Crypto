@@ -13,7 +13,7 @@ Future<DsaKeyPairDto> generateDsaKeypair(
         {required TargetDsaAlgorithm algorithm}) =>
     RustLib.instance.api.crateApiDsaApiGenerateDsaKeypair(algorithm: algorithm);
 
-/// Sign `message` with `secret_key`; returns attached signature bytes.
+/// Sign `message` with `secret_key`; returns detached signature bytes.
 Future<Uint8List> dsaSign(
         {required TargetDsaAlgorithm algorithm,
         required List<int> message,
@@ -21,7 +21,7 @@ Future<Uint8List> dsaSign(
     RustLib.instance.api.crateApiDsaApiDsaSign(
         algorithm: algorithm, message: message, secretKey: secretKey);
 
-/// Verify an attached `signature` over `message` with `public_key`.
+/// Verify a detached `signature` over `message` with `public_key`.
 /// Returns `Ok(false)`  not an error  when the signature is invalid.
 Future<bool> dsaVerify(
         {required TargetDsaAlgorithm algorithm,

@@ -5,20 +5,8 @@ import 'package:quantum_crypto/src/core/interfaces/streaming_service.dart';
 import '../../rust/api/streaming_api.dart' as rust_api;
 import '../../rust/api/aead_api.dart' as aead_rust_api;
 
-final
-
-    /// Internal implementation of `StreamingServiceImpl`.
-    ///
-    /// **Warning**: Do not use this class directly. Always interact with
-    /// the cryptographic functions via the [QuantumCrypto] facade to ensure
-    /// correct initialization and memory safety.
-    ///
-    /// Example:
-    /// ```dart
-    /// // Correct usage:
-    /// final result = await QuantumCrypto.kem.generateKeyPair(KemAlgorithm.mlKem768);
-    /// ```
-    class StreamingServiceImpl implements StreamingService {
+/// Adapter between the Dart facade and generated Rust bindings.
+final class StreamingServiceImpl implements StreamingService {
   /// Creates an internal instance of [StreamingServiceImpl].
   const StreamingServiceImpl();
 

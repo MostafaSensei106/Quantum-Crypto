@@ -85,7 +85,7 @@ abstract final class QuantumCrypto {
   /// ML-DSA Digital Signature Algorithm service.
   static const DsaService dsa = MlDsaService();
 
-  /// SPHINCS+ (SLH-DSA API alias; final FIPS 205 equivalence unverified) stateless hash-based signature service.
+  /// SLH-DSA (FIPS 205) stateless hash-based signature service.
   static const SlhDsaService slhDsa = SlhDsaServiceImpl();
 
   /// One-shot hash (SHA-2 / SHA-3) service.

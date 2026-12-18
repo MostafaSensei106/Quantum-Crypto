@@ -124,9 +124,8 @@ fn wycheproof_mldsa_verification_subset() {
         };
         let decode = |s: &str| hex_to_bytes(s.into()).unwrap();
         let message = decode(f[4]);
-        let mut attached = decode(f[5]);
-        attached.extend_from_slice(&message);
-        let accepted = dsa_verify(algorithm, message, attached, decode(f[3])).unwrap_or(false);
+        let signature = decode(f[5]);
+        let accepted = dsa_verify(algorithm, message, signature, decode(f[3])).unwrap_or(false);
         assert_eq!(accepted, f[2] == "valid", "suite={} tcId={}", f[0], f[1]);
     }
 }

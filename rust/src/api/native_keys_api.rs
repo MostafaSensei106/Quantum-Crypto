@@ -133,6 +133,9 @@ impl NativeKey {
         usage: Option<Vec<NativeKeyUsage>>,
         material: Material,
     ) -> Result<Self, String> {
+        if usage.as_ref().is_some_and(|v| v.len() > 5) {
+            return Err("Too many key usages".into());
+        }
         let allowed = algorithm.allowed();
         let usage = usage.unwrap_or_else(|| allowed.clone());
         if usage.iter().any(|u| !allowed.contains(u)) {
@@ -360,7 +363,7 @@ impl NativeKey {
             &associated_data,
         )?;
         Ok(SecurePackageDto {
-            version: 2,
+            version: 3,
             mlkem_ciphertext: ct,
             x25519_ephemeral_pk: ephemeral,
             encrypted_payload: payload,
@@ -396,7 +399,7 @@ impl NativeKey {
             &associated_data,
         )?;
         Ok(EncryptThenSignPackageDto {
-            version: 2,
+            version: 3,
             mlkem_ciphertext: ct,
             x25519_ephemeral_pk: ephemeral,
             encrypted_payload: payload,

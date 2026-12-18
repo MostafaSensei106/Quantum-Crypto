@@ -1,9 +1,6 @@
 //! ML-DSA (FIPS 204) digital-signature API  FFI boundary.
 //!
-//! Signatures here are **attached** (the returned bytes embed a copy of the
-//! message, per the `pqcrypto` signed-message convention); pass the exact
-//! bytes returned by [`dsa_sign`] to [`dsa_verify`]. For detached,
-//! fixed-size-friendly signatures see the SLH-DSA API instead.
+//! Signatures are detached fixed-size FIPS 204 encodings with an empty context.
 
 use crate::core::traits::DsaKeyPair;
 use crate::factory::dsa_factory::{DsaAlgorithm, DsaFactory};
@@ -51,7 +48,7 @@ pub fn generate_dsa_keypair(algorithm: TargetDsaAlgorithm) -> Result<DsaKeyPairD
         .map(DsaKeyPairDto::from)
 }
 
-/// Sign `message` with `secret_key`; returns attached signature bytes.
+/// Sign `message` with `secret_key`; returns detached signature bytes.
 pub fn dsa_sign(
     algorithm: TargetDsaAlgorithm,
     message: Vec<u8>,
@@ -61,7 +58,7 @@ pub fn dsa_sign(
     DsaFactory::create_strategy(algorithm.into()).sign(&message, &secret_key)
 }
 
-/// Verify an attached `signature` over `message` with `public_key`.
+/// Verify a detached `signature` over `message` with `public_key`.
 /// Returns `Ok(false)`  not an error  when the signature is invalid.
 pub fn dsa_verify(
     algorithm: TargetDsaAlgorithm,

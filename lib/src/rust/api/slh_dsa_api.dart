@@ -58,7 +58,7 @@ class SlhDsaKeyPairDto {
           secretKey == other.secretKey;
 }
 
-/// SPHINCS+ SHA-2 fast variants, exposed through historical SLH-DSA API names.
+/// SLH-DSA SHA-2 fast parameter sets (FIPS 205).
 enum TargetSlhDsaAlgorithm {
   /// SLH-DSA-SHA2-128f  NIST security level 1.
   slhDsaSha2128F,

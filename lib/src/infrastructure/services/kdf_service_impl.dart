@@ -4,20 +4,8 @@ import 'package:quantum_crypto/src/core/enums/hkdf_hash.dart';
 import 'package:quantum_crypto/src/core/interfaces/kdf_service.dart';
 import '../../rust/api/kdf_api.dart' as rust_api;
 
-final
-
-    /// Internal implementation of `KdfServiceImpl`.
-    ///
-    /// **Warning**: Do not use this class directly. Always interact with
-    /// the cryptographic functions via the [QuantumCrypto] facade to ensure
-    /// correct initialization and memory safety.
-    ///
-    /// Example:
-    /// ```dart
-    /// // Correct usage:
-    /// final result = await QuantumCrypto.kem.generateKeyPair(KemAlgorithm.mlKem768);
-    /// ```
-    class KdfServiceImpl implements KdfService {
+/// Adapter between the Dart facade and generated Rust bindings.
+final class KdfServiceImpl implements KdfService {
   /// Creates an internal instance of [KdfServiceImpl].
   const KdfServiceImpl();
 

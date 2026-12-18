@@ -92,7 +92,7 @@ Future<void> runExample({void Function(String) writeLog = log}) async {
     secretKey: dsaKeyPair.secretKey,
   );
   writeLog('[DSA] Signed document.');
-  writeLog('[DSA] Attached signed message: ${signature.length} bytes');
+  writeLog('[DSA] Detached signature: ${signature.length} bytes');
 
   final dsaValid = await QuantumCrypto.dsa.verify(
     algorithm: dsaAlgo,
@@ -108,7 +108,7 @@ Future<void> runExample({void Function(String) writeLog = log}) async {
   // =========================================================
   // 3. SPHINCS+ (historical SLH-DSA API names) [NEW in 0.0.2]
   // =========================================================
-  writeLog('--- 3. SPHINCS+ (final FIPS 205 equivalence unverified) ---');
+  writeLog('--- 3. SLH-DSA (FIPS 205) ---');
   final slhAlgo = SlhDsaAlgorithm.slhDsaSha2_128f; // NIST Security Category 1
   writeLog('[SLH-DSA] Using Algorithm: ${slhAlgo.name}');
   writeLog('[SLH-DSA] Note: detached signatures (message NOT embedded).');
@@ -393,7 +393,7 @@ Future<void> runExample({void Function(String) writeLog = log}) async {
   // =========================================================
   // 12. SLH-DSA Benchmark [NEW in 0.0.2]
   // =========================================================
-  writeLog('--- 12. SLH-DSA Benchmark (SPHINCS+ backend, 1 iteration) ---');
+  writeLog('--- 12. SLH-DSA Benchmark (FIPS 205 backend, 1 iteration) ---');
   final slhBench = await QuantumCrypto.benchmark.benchmarkSlhDsa(
     algorithmName: 'SLH-DSA-SHA2-128f',
     iterations: 1,
@@ -406,7 +406,7 @@ Future<void> runExample({void Function(String) writeLog = log}) async {
   }
   writeLog('');
 
-  writeLog('--- 13. Security Hardening Checks (0.0.3) ---');
+  writeLog('--- 13. Security Checks (0.1.0) ---');
   final passedChecks = await runSecurityChecks(writeLog: writeLog);
   writeLog('[CHECKS] $passedChecks/10 demonstrations passed.');
   writeLog(

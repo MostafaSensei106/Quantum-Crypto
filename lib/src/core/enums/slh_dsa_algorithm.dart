@@ -8,10 +8,10 @@ enum SlhDsaAlgorithm {
 extension SlhDsaAlgorithmExtension on SlhDsaAlgorithm {
   String get name => switch (this) {
         SlhDsaAlgorithm.slhDsaSha2_128f =>
-          'SPHINCS+-SHA2-128f (NIST Security Category 1)',
+          'SLH-DSA-SHA2-128f (NIST Security Category 1)',
         SlhDsaAlgorithm.slhDsaSha2_192f =>
-          'SPHINCS+-SHA2-192f (NIST Security Category 3)',
+          'SLH-DSA-SHA2-192f (NIST Security Category 3)',
         SlhDsaAlgorithm.slhDsaSha2_256f =>
-          'SPHINCS+-SHA2-256f (NIST Security Category 5)',
+          'SLH-DSA-SHA2-256f (NIST Security Category 5)',
       };
 }

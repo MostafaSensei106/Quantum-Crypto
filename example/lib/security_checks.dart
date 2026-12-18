@@ -273,7 +273,7 @@ Future<int> runSecurityChecks({void Function(String) writeLog = log}) async {
           senderDsaPublicKey: senderPublicKey,
           associatedData: context,
         ),
-        'Unsupported message version (v2 required)',
+        'Unsupported message version (v3 required)',
       );
     });
     return passed;

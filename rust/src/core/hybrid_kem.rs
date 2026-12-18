@@ -1,10 +1,12 @@
 use crate::core::security::append_field;
+use crate::core::{
+    mlkem::{MlKemStrategy, MlKemVariant},
+    traits::KemStrategy,
+};
 use hkdf::Hkdf;
-use pqcrypto_mlkem::{mlkem1024, mlkem512, mlkem768};
-use pqcrypto_traits::kem::{Ciphertext, PublicKey, SecretKey, SharedSecret};
-use rand_core::OsRng;
+use rand_core::{OsRng, RngCore};
 use sha2::Sha256;
-use x25519_dalek::{EphemeralSecret, PublicKey as X25519PublicKey, StaticSecret};
+use x25519_dalek::{PublicKey as X25519PublicKey, StaticSecret};
 use zeroize::{ZeroizeOnDrop, Zeroizing};
 
 #[derive(Clone, Copy)]
@@ -90,38 +92,16 @@ impl HybridKemEngine {
     }
 
     pub fn generate_keypair(&self) -> Result<HybridKeyPairData, String> {
-        let x25519_sk = StaticSecret::random_from_rng(OsRng);
+        let x25519_sk = StaticSecret::from(random_x25519_secret()?);
         let x25519_pk = X25519PublicKey::from(&x25519_sk);
 
-        match self.variant {
-            HybridKemVariant::MlKem512X25519 => {
-                let (mlkem_pk, mlkem_sk) = mlkem512::keypair();
-                Ok(HybridKeyPairData {
-                    mlkem_public_key: mlkem_pk.as_bytes().to_vec(),
-                    x25519_public_key: x25519_pk.to_bytes().to_vec(),
-                    mlkem_secret_key: mlkem_sk.as_bytes().to_vec(),
-                    x25519_secret_key: x25519_sk.to_bytes().to_vec(),
-                })
-            }
-            HybridKemVariant::MlKem768X25519 => {
-                let (mlkem_pk, mlkem_sk) = mlkem768::keypair();
-                Ok(HybridKeyPairData {
-                    mlkem_public_key: mlkem_pk.as_bytes().to_vec(),
-                    x25519_public_key: x25519_pk.to_bytes().to_vec(),
-                    mlkem_secret_key: mlkem_sk.as_bytes().to_vec(),
-                    x25519_secret_key: x25519_sk.to_bytes().to_vec(),
-                })
-            }
-            HybridKemVariant::MlKem1024X25519 => {
-                let (mlkem_pk, mlkem_sk) = mlkem1024::keypair();
-                Ok(HybridKeyPairData {
-                    mlkem_public_key: mlkem_pk.as_bytes().to_vec(),
-                    x25519_public_key: x25519_pk.to_bytes().to_vec(),
-                    mlkem_secret_key: mlkem_sk.as_bytes().to_vec(),
-                    x25519_secret_key: x25519_sk.to_bytes().to_vec(),
-                })
-            }
-        }
+        let pair = self.mlkem().generate_keypair()?;
+        Ok(HybridKeyPairData {
+            mlkem_public_key: pair.public_key,
+            mlkem_secret_key: pair.secret_key.into_bytes(),
+            x25519_public_key: x25519_pk.to_bytes().to_vec(),
+            x25519_secret_key: x25519_sk.to_bytes().to_vec(),
+        })
     }
 
     pub fn encapsulate(
@@ -134,69 +114,28 @@ impl HybridKemEngine {
             .try_into()
             .map_err(|_| "Invalid X25519 public key length")?;
         let x25519_pk = X25519PublicKey::from(x25519_pk_array);
-        let ephemeral_sk = EphemeralSecret::random_from_rng(OsRng);
+        let ephemeral_sk = StaticSecret::from(random_x25519_secret()?);
         let ephemeral_pk = X25519PublicKey::from(&ephemeral_sk);
         let x25519_ss = ephemeral_sk.diffie_hellman(&x25519_pk);
         if !x25519_ss.was_contributory() {
             return Err("Non-contributory X25519 public key".into());
         }
 
-        match self.variant {
-            HybridKemVariant::MlKem512X25519 => {
-                let pk = mlkem512::PublicKey::from_bytes(mlkem_pk)
-                    .map_err(|_| "Invalid ML-KEM public key")?;
-                let (mlkem_ss, mlkem_ct) = mlkem512::encapsulate(&pk);
-                let shared_secret = self.kdf(
-                    mlkem_ss.as_bytes(),
-                    x25519_ss.as_bytes(),
-                    mlkem_pk,
-                    x25519_pk_bytes,
-                    mlkem_ct.as_bytes(),
-                    ephemeral_pk.as_bytes(),
-                )?;
-                Ok(HybridEncapsulationData {
-                    mlkem_ciphertext: [vec![2], mlkem_ct.as_bytes().to_vec()].concat(),
-                    x25519_ephemeral_pk: ephemeral_pk.to_bytes().to_vec(),
-                    shared_secret,
-                })
-            }
-            HybridKemVariant::MlKem768X25519 => {
-                let pk = mlkem768::PublicKey::from_bytes(mlkem_pk)
-                    .map_err(|_| "Invalid ML-KEM public key")?;
-                let (mlkem_ss, mlkem_ct) = mlkem768::encapsulate(&pk);
-                let shared_secret = self.kdf(
-                    mlkem_ss.as_bytes(),
-                    x25519_ss.as_bytes(),
-                    mlkem_pk,
-                    x25519_pk_bytes,
-                    mlkem_ct.as_bytes(),
-                    ephemeral_pk.as_bytes(),
-                )?;
-                Ok(HybridEncapsulationData {
-                    mlkem_ciphertext: [vec![2], mlkem_ct.as_bytes().to_vec()].concat(),
-                    x25519_ephemeral_pk: ephemeral_pk.to_bytes().to_vec(),
-                    shared_secret,
-                })
-            }
-            HybridKemVariant::MlKem1024X25519 => {
-                let pk = mlkem1024::PublicKey::from_bytes(mlkem_pk)
-                    .map_err(|_| "Invalid ML-KEM public key")?;
-                let (mlkem_ss, mlkem_ct) = mlkem1024::encapsulate(&pk);
-                let shared_secret = self.kdf(
-                    mlkem_ss.as_bytes(),
-                    x25519_ss.as_bytes(),
-                    mlkem_pk,
-                    x25519_pk_bytes,
-                    mlkem_ct.as_bytes(),
-                    ephemeral_pk.as_bytes(),
-                )?;
-                Ok(HybridEncapsulationData {
-                    mlkem_ciphertext: [vec![2], mlkem_ct.as_bytes().to_vec()].concat(),
-                    x25519_ephemeral_pk: ephemeral_pk.to_bytes().to_vec(),
-                    shared_secret,
-                })
-            }
-        }
+        let enc = self.mlkem().encapsulate(mlkem_pk)?;
+        let mlkem_ss = Zeroizing::new(enc.shared_secret);
+        let shared_secret = self.kdf(
+            &mlkem_ss,
+            x25519_ss.as_bytes(),
+            mlkem_pk,
+            x25519_pk_bytes,
+            &enc.ciphertext,
+            ephemeral_pk.as_bytes(),
+        )?;
+        Ok(HybridEncapsulationData {
+            mlkem_ciphertext: [vec![2], enc.ciphertext].concat(),
+            x25519_ephemeral_pk: ephemeral_pk.to_bytes().to_vec(),
+            shared_secret,
+        })
     }
 
     pub fn decapsulate(
@@ -235,52 +174,29 @@ impl HybridKemEngine {
             return Err("Non-contributory X25519 ephemeral key".into());
         }
 
-        match self.variant {
-            HybridKemVariant::MlKem512X25519 => {
-                let ct = mlkem512::Ciphertext::from_bytes(mlkem_ct)
-                    .map_err(|_| "Invalid ML-KEM ciphertext")?;
-                let sk = mlkem512::SecretKey::from_bytes(mlkem_sk)
-                    .map_err(|_| "Invalid ML-KEM secret key")?;
-                let mlkem_ss = mlkem512::decapsulate(&ct, &sk);
-                self.kdf(
-                    mlkem_ss.as_bytes(),
-                    x25519_ss.as_bytes(),
-                    mlkem_pk,
-                    x25519_pk,
-                    mlkem_ct,
-                    x25519_ephemeral_pk_bytes,
-                )
-            }
-            HybridKemVariant::MlKem768X25519 => {
-                let ct = mlkem768::Ciphertext::from_bytes(mlkem_ct)
-                    .map_err(|_| "Invalid ML-KEM ciphertext")?;
-                let sk = mlkem768::SecretKey::from_bytes(mlkem_sk)
-                    .map_err(|_| "Invalid ML-KEM secret key")?;
-                let mlkem_ss = mlkem768::decapsulate(&ct, &sk);
-                self.kdf(
-                    mlkem_ss.as_bytes(),
-                    x25519_ss.as_bytes(),
-                    mlkem_pk,
-                    x25519_pk,
-                    mlkem_ct,
-                    x25519_ephemeral_pk_bytes,
-                )
-            }
-            HybridKemVariant::MlKem1024X25519 => {
-                let ct = mlkem1024::Ciphertext::from_bytes(mlkem_ct)
-                    .map_err(|_| "Invalid ML-KEM ciphertext")?;
-                let sk = mlkem1024::SecretKey::from_bytes(mlkem_sk)
-                    .map_err(|_| "Invalid ML-KEM secret key")?;
-                let mlkem_ss = mlkem1024::decapsulate(&ct, &sk);
-                self.kdf(
-                    mlkem_ss.as_bytes(),
-                    x25519_ss.as_bytes(),
-                    mlkem_pk,
-                    x25519_pk,
-                    mlkem_ct,
-                    x25519_ephemeral_pk_bytes,
-                )
-            }
-        }
+        let mlkem_ss = Zeroizing::new(self.mlkem().decapsulate(mlkem_ct, mlkem_sk)?);
+        self.kdf(
+            &mlkem_ss,
+            x25519_ss.as_bytes(),
+            mlkem_pk,
+            x25519_pk,
+            mlkem_ct,
+            x25519_ephemeral_pk_bytes,
+        )
     }
+    fn mlkem(&self) -> MlKemStrategy {
+        MlKemStrategy::new(match self.variant {
+            HybridKemVariant::MlKem512X25519 => MlKemVariant::MlKem512,
+            HybridKemVariant::MlKem768X25519 => MlKemVariant::MlKem768,
+            HybridKemVariant::MlKem1024X25519 => MlKemVariant::MlKem1024,
+        })
+    }
+}
+
+fn random_x25519_secret() -> Result<[u8; 32], String> {
+    let mut bytes = Zeroizing::new([0; 32]);
+    OsRng
+        .try_fill_bytes(bytes.as_mut())
+        .map_err(|_| "OS randomness unavailable")?;
+    Ok(*bytes)
 }

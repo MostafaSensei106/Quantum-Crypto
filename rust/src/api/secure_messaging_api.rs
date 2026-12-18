@@ -1,4 +1,4 @@
-//! Experimental v2 message protection. Identity, sessions and replay policy belong to the application.
+//! Version 3 message protection. Identity, sessions and replay policy belong to the application.
 //! Signatures authenticate a domain-separated SHA-256 transcript digest (not ML-DSA HashML-DSA).
 use crate::api::{
     aead_api::TargetAeadAlgorithm, dsa_api::TargetDsaAlgorithm,
@@ -43,9 +43,9 @@ pub(crate) fn context(
     aad: &[u8],
 ) -> Result<Vec<u8>, String> {
     bounded(aad.len(), MAX_AAD)?;
-    let mut ctx = b"Quantum-Crypto/Message/v2".to_vec();
+    let mut ctx = b"Quantum-Crypto/Message/v3".to_vec();
     ctx.extend_from_slice(&[
-        2,
+        3,
         mode,
         match dsa {
             TargetDsaAlgorithm::MlDsa44 => 0,
@@ -70,7 +70,7 @@ pub(crate) fn context(
 }
 fn signed_digest(ctx: &[u8], body: &[u8]) -> Vec<u8> {
     let mut h = Sha256::new();
-    h.update(b"Quantum-Crypto/Message/v2/signature");
+    h.update(b"Quantum-Crypto/Message/v3/signature");
     h.update(ctx);
     h.update((body.len() as u64).to_be_bytes());
     h.update(body);
@@ -170,8 +170,8 @@ pub(crate) fn open(
     sender_pk: &[u8],
     aad: &[u8],
 ) -> Result<Vec<u8>, String> {
-    if version != 2 {
-        return Err("Unsupported message version (v2 required)".into());
+    if version != 3 {
+        return Err("Unsupported message version (v3 required)".into());
     }
     bounded(encrypted.len(), MAX_ENCODED + 40)?;
     bounded(signature.len(), 65536)?;
@@ -240,7 +240,7 @@ pub fn sign_then_encrypt(
     )?;
     let _ = signature;
     Ok(SecurePackageDto {
-        version: 2,
+        version: 3,
         mlkem_ciphertext,
         x25519_ephemeral_pk,
         encrypted_payload,
@@ -277,7 +277,7 @@ pub fn encrypt_then_sign(
         &associated_data,
     )?;
     Ok(EncryptThenSignPackageDto {
-        version: 2,
+        version: 3,
         mlkem_ciphertext,
         x25519_ephemeral_pk,
         encrypted_payload,

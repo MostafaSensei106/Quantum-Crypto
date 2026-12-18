@@ -7,22 +7,8 @@ import 'package:quantum_crypto/src/core/models/key_pair.dart';
 
 import '../../rust/api/slh_dsa_api.dart' as rust_api;
 
-final
-
-    /// Internal implementation of `SlhDsaServiceImpl`.
-    ///
-    /// **Warning**: Do not use this class directly. Always interact with
-    /// the cryptographic functions via the [QuantumCrypto] facade to ensure
-    /// correct initialization and memory safety.
-    ///
-    /// Example:
-    /// ```dart
-    /// // Correct usage:
-    /// final keyPair = await QuantumCrypto.slhDsa.generateKeyPair(
-    ///   SlhDsaAlgorithm.slhDsaSha2_128f,
-    /// );
-    /// ```
-    class SlhDsaServiceImpl implements SlhDsaService {
+/// Adapter between the Dart facade and generated Rust bindings.
+final class SlhDsaServiceImpl implements SlhDsaService {
   /// Creates an internal instance of [SlhDsaServiceImpl].
   const SlhDsaServiceImpl();
 

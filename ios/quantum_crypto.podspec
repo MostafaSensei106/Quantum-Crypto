@@ -4,14 +4,14 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'quantum_crypto'
-  s.version          = '0.0.3'
-  s.summary          = 'A new Flutter FFI plugin project.'
+  s.version          = '0.1.0'
+  s.summary          = 'Post-quantum cryptography for Flutter, powered by Rust.'
   s.description      = <<-DESC
-A new Flutter FFI plugin project.
+Post-quantum cryptography for Flutter, powered by Rust.
                        DESC
-  s.homepage         = 'http://example.com'
+  s.homepage         = 'https://github.com/MostafaSensei106/Quantum-Crypto'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
+  s.author           = { 'MostafaSensei106' => 'mostafasensei106@gmail.com' }
   s.module_name      = 'quantum_crypto'
 
   # This will ensure the source files in Classes/ are included in the native

@@ -1,4 +1,4 @@
-//! FIPS 203 sections 7.2/7.3 input checks missing from pqcrypto-mlkem.
+//! Shared FIPS 203 sections 7.2/7.3 input checks at every ML-KEM entry point.
 use sha3::{Digest, Sha3_256};
 use subtle::ConstantTimeEq;
 

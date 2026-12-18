@@ -8,20 +8,8 @@ import 'package:quantum_crypto/src/core/models/key_pair.dart';
 
 import '../../rust/api/kem_api.dart' as rust_api;
 
-final
-
-    /// Internal implementation of `MlKemService`.
-    ///
-    /// **Warning**: Do not use this class directly. Always interact with
-    /// the cryptographic functions via the [QuantumCrypto] facade to ensure
-    /// correct initialization and memory safety.
-    ///
-    /// Example:
-    /// ```dart
-    /// // Correct usage:
-    /// final result = await QuantumCrypto.kem.generateKeyPair(KemAlgorithm.mlKem768);
-    /// ```
-    class MlKemService implements KemService {
+/// Adapter between the Dart facade and generated Rust bindings.
+final class MlKemService implements KemService {
   /// Creates an internal instance of [MlKemService].
   const MlKemService();
 

@@ -205,7 +205,7 @@ fn hybrid_v2_validation_and_binding() {
     }
 }
 #[test]
-fn message_v2_modes_and_context() {
+fn message_v3_modes_and_context() {
     let sender = generate_native_key(NativeKeyAlgorithm::MlDsa65, false, None).unwrap();
     let recipient = generate_native_key(NativeKeyAlgorithm::MlKem768X25519, false, None).unwrap();
     for aead in [

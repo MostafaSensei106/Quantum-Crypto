@@ -13,8 +13,8 @@ void main() {
     await example.runExample(writeLog: messages.add);
     expect(messages.where((line) => line.startsWith('[PASS] ')), hasLength(10));
     expect(messages, contains('[CHECKS] 10/10 demonstrations passed.'));
-    // Critical Contract is 17 UTF-8 bytes: attached ML-DSA-65 output is 3309+17.
-    expect(messages, contains('[DSA] Attached signed message: 3326 bytes'));
+    // Detached ML-DSA-65 signatures have a fixed length, independent of message size.
+    expect(messages, contains('[DSA] Detached signature: 3309 bytes'));
     expect(
         messages,
         contains(
