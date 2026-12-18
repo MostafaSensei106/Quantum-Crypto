@@ -17,6 +17,9 @@ def save(fig, name):
     for extension in ('svg', 'pdf', 'png'):
         fig.savefig(directory / f'{name}.{extension}', dpi=300, bbox_inches='tight',
                     metadata={'Creator': 'Quantum-Crypto benchmark analysis'})
+        if extension == 'svg':
+            path = directory / f'{name}.{extension}'
+            path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines()) + '\n')
     plt.close(fig)
 
 
@@ -43,7 +46,7 @@ def render(rows, grouped, *, pilot=False):
            xscale='log', xlabel='Mean call latency (ms, log scale)',
            title='Quantum-Crypto 0.1.0 · KEM encapsulation and signature generation')
     ax.invert_yaxis()
-    ax.legend(loc='lower right')
+    ax.legend(loc='lower left')
     note = ('PILOT · one process per layer · five timed calls per case · no confidence intervals' if pilot else
             'Ryzen 7 5800H · CachyOS Linux · 30 process runs per layer · bars: bootstrap 95% CI of mean')
     fig.text(.5, -.015, note, ha='center', fontsize=8)

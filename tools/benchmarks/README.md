@@ -28,6 +28,8 @@ python3 tools/benchmarks/campaign.py memory
 
 Only one campaign controller may run at a time. Do not run another copy while a controller is active. Keep the laptop on AC and awake for the full experiment. The harness does not change governor, boost, SMT, thermal policy or suspend settings. It pins workers to one logical CPU and records environmental observations; other host applications can still use that physical core or its SMT sibling.
 
+The active campaign resumes through `python3 tools/benchmarks/isolated.py measure`. This restores the exact registered sources from Git objects into `build/benchmarks/registered-source`, verifies their SHA-256 hashes, and copies the unchanged registered binaries. Later formatting edits in the working tree therefore do not change the measured build. The finisher also uses this snapshot for memory collection and final analysis. Never start a second controller while the active one is running.
+
 ## Resume and progress
 
 The controller checkpoints each completed case in an incremental JSONL journal. Completed process trials become gzip files. To resume after interruption, run the same phase using unchanged measured sources and binaries. Completed cases are preserved; the remaining cases execute in a new process. Their worker-start records retain separate process identities. Resume does not combine partial call samples: a case interrupted mid-measurement runs again in full, and its unaccepted partial output is not included. For a given case and layer, each of the 30 trial observations comes from an independently started worker process.

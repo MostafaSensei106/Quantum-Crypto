@@ -6,6 +6,7 @@ from campaign import OUT, ROOT
 
 START = '<a id="performance-benchmarks"></a>'
 END = '<a id="architecture"></a>'
+PILOT_CHANGELOG = '- Add reproducible Rust release and Dart AOT/FFI benchmark tooling, preliminary 0.1.0 measurements for 182 workloads, complete pilot statistics and vector/300 DPI figures; the 30-process research campaign is in progress.'
 FAMILIES = {'kem': 'ML-KEM', 'signature': 'ML-DSA & SLH-DSA', 'hybrid': 'Hybrid KEM',
             'aead': 'Authenticated Encryption', 'stream': 'Authenticated Streaming',
             'native': 'Native Key Handles', 'hkdf': 'HKDF', 'hash': 'Hashing & XOF',
@@ -101,6 +102,7 @@ The current performance dataset is [Quantum-Crypto 0.1.0](benchmarks.md). Its Ru
         verification.write_text(verification.read_text().rstrip() + evidence)
     changelog = ROOT / 'CHANGELOG.md'
     text = changelog.read_text()
+    text = text.replace(PILOT_CHANGELOG + '\n', '')
     bullet = '- Add a reproducible 182-workload benchmark campaign with 30 Rust release and 30 Dart AOT/FFI process runs, complete latency statistics, process-bootstrap confidence intervals, separate throughput/RSS measurements, raw datasets, LaTeX tables and publication figures.'
     if bullet not in text:
         changelog.write_text(text.replace('## 0.1.0\n', '## 0.1.0\n\n' + bullet + '\n', 1))

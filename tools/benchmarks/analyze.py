@@ -172,7 +172,7 @@ def main():
     write_json(OUT / 'analysis-environment.json', dict(python=platform.python_version(),
         numpy=np.__version__, matplotlib=matplotlib.__version__, bootstrap='percentile; process run means; 10000 resamples; seed 106',
         quantile_method='linear', exclusions='none',
-        analysis_sources={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+        analysis_sources={'tools/benchmarks/' + p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                           for p in Path(__file__).parent.glob('*.py')}))
     from plots import render
     render(rows, grouped)

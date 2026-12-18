@@ -40,8 +40,8 @@ def main():
                 raise RuntimeError('48-hour measurement wait elapsed; inspect the measurement log and resume the controller before restarting this finisher')
             time.sleep(30)
         for stage, script, args in (
-            ('memory', 'campaign.py', ['memory']),
-            ('analysis', 'analyze.py', []),
+            ('memory', 'isolated.py', ['memory']),
+            ('analysis', 'isolated.py', ['analyze']),
             ('documentation', 'publish_local.py', []),
         ):
             state(stage)

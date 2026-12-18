@@ -9,7 +9,7 @@ import numpy as np
 from campaign import ROOT, OUT, write_json
 from analyze import write_csv
 import plots
-from publish_local import START, END, FAMILIES
+from publish_local import START, END, FAMILIES, PILOT_CHANGELOG
 
 
 def main():
@@ -82,6 +82,15 @@ All latency values below are microseconds. SD is the sample standard deviation; 
     (destination/'README.md').write_text(intro+'![Pilot latency](figures/latency-overview.svg)\n\n![Pilot distributions](figures/latency-ecdf.svg)\n')
     (ROOT/'doc/benchmarks.md').write_text('# Quantum-Crypto 0.1.0 benchmarks\n\n[Current preliminary observations](../.github/benchmarks/0.1.0/preliminary/README.md) replace the historical tables. All 182 workloads completed through Rust release and Dart AOT/FFI. Each case currently has five timed pilot calls in one process per layer; these are preliminary observations.\n\nThe 30-process research campaign is active. [Live measurement status](../.github/benchmarks/0.1.0/status.json), [completion state](../.github/benchmarks/0.1.0/completion.json), [manifest](../.github/benchmarks/0.1.0/manifest.json), and [reproduction guide](../tools/benchmarks/README.md). Final independent-process statistics, throughput and fresh-process memory results will replace the pilot tables after completion.\n')
     (ROOT/'doc/benchmarks-legacy.md').write_text('# Benchmark history\n\nThe [0.1.0 dataset](benchmarks.md) replaces earlier tables. Older documentation remains available in Git history.\n')
+    changelog = ROOT/'CHANGELOG.md'
+    content = changelog.read_text()
+    if PILOT_CHANGELOG not in content:
+        changelog.write_text(content.replace('## 0.1.0\n', '## 0.1.0\n\n'+PILOT_CHANGELOG+'\n', 1))
+    checksums = {str(p.relative_to(destination)):hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted(destination.rglob('*')) if p.is_file() and p.name != 'checksums.json'}
+    for name in ('manifest.json', 'pilot/rust-00.jsonl.gz', 'pilot/dart_aot-00.jsonl.gz'):
+        checksums['../'+name] = hashlib.sha256((OUT/name).read_bytes()).hexdigest()
+    write_json(destination/'checksums.json', checksums)
     print('Exported 364 preliminary rows and six figure files; updated only benchmark documentation.')
 
 

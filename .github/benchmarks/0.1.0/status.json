@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-12-18T12:01:58.669379+00:00",
+  "updated_utc": "2026-12-18T13:33:01.851121+00:00",
   "phase": "measure",
-  "trial": 1,
+  "trial": 2,
   "layer": "dart_aot",
-  "completed_cases_in_worker": 132,
+  "completed_cases_in_worker": 33,
   "cases_in_worker": 182,
-  "last_case": "signature__SLH-DSA-SHAKE-192f__KeyGen__1024__0"
+  "last_case": "kem__ML-KEM-1024__Decapsulate__0__0"
 }
