@@ -19,10 +19,7 @@ final class MlKemService implements KemService {
     final rustAlgorithm = _mapToRustAlgorithm(algorithm);
     final dto = await rust_api.generateKemKeypair(algorithm: rustAlgorithm);
 
-    return PqcKeyPair(
-      publicKey: dto.publicKey,
-      secretKey: dto.secretKey,
-    );
+    return PqcKeyPair(publicKey: dto.publicKey, secretKey: dto.secretKey);
   }
 
   @override
@@ -67,10 +64,14 @@ final class MlKemService implements KemService {
   }
 
   @override
-  Future<PqcKeyPair> generateKeyPairFromSeed(
-      {required KemAlgorithm algorithm, required Uint8List seed}) async {
+  Future<PqcKeyPair> generateKeyPairFromSeed({
+    required KemAlgorithm algorithm,
+    required Uint8List seed,
+  }) async {
     final dto = await rust_api.kemKeypairFromSeed(
-        algorithm: algorithm.rust, seed: seed);
+      algorithm: algorithm.rust,
+      seed: seed,
+    );
     return PqcKeyPair(publicKey: dto.publicKey, secretKey: dto.secretKey);
   }
 }

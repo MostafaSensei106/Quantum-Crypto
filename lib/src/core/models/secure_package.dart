@@ -30,10 +30,13 @@ final class SecurePackage {
     required this.dsaAlgorithm,
     required this.kemAlgorithm,
     required this.aeadAlgorithm,
-  })  : mlKemCiphertext =
-            Uint8List.fromList(mlKemCiphertext).asUnmodifiableView(),
-        x25519EphemeralPk =
-            Uint8List.fromList(x25519EphemeralPk).asUnmodifiableView(),
-        encryptedPayload =
-            Uint8List.fromList(encryptedPayload).asUnmodifiableView();
+  }) : mlKemCiphertext = Uint8List.fromList(
+         mlKemCiphertext,
+       ).asUnmodifiableView(),
+       x25519EphemeralPk = Uint8List.fromList(
+         x25519EphemeralPk,
+       ).asUnmodifiableView(),
+       encryptedPayload = Uint8List.fromList(
+         encryptedPayload,
+       ).asUnmodifiableView();
 }

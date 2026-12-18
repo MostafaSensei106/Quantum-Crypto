@@ -18,13 +18,18 @@ final class SignatureOptions {
   final SignatureRandomness randomness;
 
   /// Creates options; omitted context is the empty FIPS context.
-  SignatureOptions(
-      {Uint8List? context, this.randomness = SignatureRandomness.randomized})
-      : context =
-            Uint8List.fromList(context ?? Uint8List(0)).asUnmodifiableView() {
+  SignatureOptions({
+    Uint8List? context,
+    this.randomness = SignatureRandomness.randomized,
+  }) : context = Uint8List.fromList(
+         context ?? Uint8List(0),
+       ).asUnmodifiableView() {
     if (this.context.length > 255) {
       throw ArgumentError.value(
-          this.context.length, 'context', 'Must be at most 255 bytes');
+        this.context.length,
+        'context',
+        'Must be at most 255 bytes',
+      );
     }
   }
 }

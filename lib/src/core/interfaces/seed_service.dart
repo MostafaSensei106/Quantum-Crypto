@@ -20,8 +20,5 @@ abstract interface class SeedService {
   });
 
   /// Derive a 32-byte AEAD symmetric key from seed.
-  Future<Uint8List> deriveAeadKey({
-    required Uint8List seed,
-    int keyIndex = 0,
-  });
+  Future<Uint8List> deriveAeadKey({required Uint8List seed, int keyIndex = 0});
 }

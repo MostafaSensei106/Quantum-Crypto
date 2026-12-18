@@ -22,75 +22,86 @@ final class MlDsaService implements DsaService {
   }
 
   @override
-  Future<PqcKeyPair> generateKeyPairFromSeed(
-      {required DsaAlgorithm algorithm, required Uint8List seed}) async {
+  Future<PqcKeyPair> generateKeyPairFromSeed({
+    required DsaAlgorithm algorithm,
+    required Uint8List seed,
+  }) async {
     final dto = await rust_api.dsaKeypairFromSeed(
-        algorithm: algorithm.rust, seed: seed);
+      algorithm: algorithm.rust,
+      seed: seed,
+    );
     return PqcKeyPair(publicKey: dto.publicKey, secretKey: dto.secretKey);
   }
 
   @override
-  Future<Uint8List> publicKeyFromSecret(
-          {required DsaAlgorithm algorithm, required Uint8List secretKey}) =>
-      rust_api.dsaPublicKey(algorithm: algorithm.rust, secretKey: secretKey);
+  Future<Uint8List> publicKeyFromSecret({
+    required DsaAlgorithm algorithm,
+    required Uint8List secretKey,
+  }) => rust_api.dsaPublicKey(algorithm: algorithm.rust, secretKey: secretKey);
   @override
-  Future<Uint8List> sign(
-      {required DsaAlgorithm algorithm,
-      required Uint8List message,
-      required Uint8List secretKey,
-      SignatureOptions? options}) {
+  Future<Uint8List> sign({
+    required DsaAlgorithm algorithm,
+    required Uint8List message,
+    required Uint8List secretKey,
+    SignatureOptions? options,
+  }) {
     final selected = options ?? SignatureOptions();
     return rust_api.dsaSignWithOptions(
-        algorithm: algorithm.rust,
-        message: message,
-        secretKey: secretKey,
-        context: selected.context,
-        randomness: selected.randomness.rust);
+      algorithm: algorithm.rust,
+      message: message,
+      secretKey: secretKey,
+      context: selected.context,
+      randomness: selected.randomness.rust,
+    );
   }
 
   @override
-  Future<bool> verify(
-          {required DsaAlgorithm algorithm,
-          required Uint8List message,
-          required Uint8List signature,
-          required Uint8List publicKey,
-          Uint8List? context}) =>
-      rust_api.dsaVerifyWithContext(
-          algorithm: algorithm.rust,
-          message: message,
-          signature: signature,
-          publicKey: publicKey,
-          context: context ?? Uint8List(0));
+  Future<bool> verify({
+    required DsaAlgorithm algorithm,
+    required Uint8List message,
+    required Uint8List signature,
+    required Uint8List publicKey,
+    Uint8List? context,
+  }) => rust_api.dsaVerifyWithContext(
+    algorithm: algorithm.rust,
+    message: message,
+    signature: signature,
+    publicKey: publicKey,
+    context: context ?? Uint8List(0),
+  );
   @override
-  Future<Uint8List> signPrehashed(
-      {required DsaAlgorithm algorithm,
-      required Uint8List digest,
-      required HashAlgorithm hash,
-      required Uint8List secretKey,
-      SignatureOptions? options}) {
+  Future<Uint8List> signPrehashed({
+    required DsaAlgorithm algorithm,
+    required Uint8List digest,
+    required HashAlgorithm hash,
+    required Uint8List secretKey,
+    SignatureOptions? options,
+  }) {
     final selected = options ?? SignatureOptions();
     return rust_api.dsaSignPrehashed(
-        algorithm: algorithm.rust,
-        digest: digest,
-        hash: hash.rust,
-        secretKey: secretKey,
-        context: selected.context,
-        randomness: selected.randomness.rust);
+      algorithm: algorithm.rust,
+      digest: digest,
+      hash: hash.rust,
+      secretKey: secretKey,
+      context: selected.context,
+      randomness: selected.randomness.rust,
+    );
   }
 
   @override
-  Future<bool> verifyPrehashed(
-          {required DsaAlgorithm algorithm,
-          required Uint8List digest,
-          required HashAlgorithm hash,
-          required Uint8List signature,
-          required Uint8List publicKey,
-          Uint8List? context}) =>
-      rust_api.dsaVerifyPrehashed(
-          algorithm: algorithm.rust,
-          digest: digest,
-          hash: hash.rust,
-          signature: signature,
-          publicKey: publicKey,
-          context: context ?? Uint8List(0));
+  Future<bool> verifyPrehashed({
+    required DsaAlgorithm algorithm,
+    required Uint8List digest,
+    required HashAlgorithm hash,
+    required Uint8List signature,
+    required Uint8List publicKey,
+    Uint8List? context,
+  }) => rust_api.dsaVerifyPrehashed(
+    algorithm: algorithm.rust,
+    digest: digest,
+    hash: hash.rust,
+    signature: signature,
+    publicKey: publicKey,
+    context: context ?? Uint8List(0),
+  );
 }

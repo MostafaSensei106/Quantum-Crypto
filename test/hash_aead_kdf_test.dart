@@ -16,24 +16,32 @@ void main() {
       final data = Uint8List.fromList(utf8.encode('abc'));
       for (final algorithm in HashAlgorithm.values) {
         final digest = await QuantumCrypto.hash.digest(algorithm, data);
-        expect(digest.length, algorithm.digestLength,
-            reason: '${algorithm.name} digest length mismatch');
+        expect(
+          digest.length,
+          algorithm.digestLength,
+          reason: '${algorithm.name} digest length mismatch',
+        );
       }
     });
 
     test('SHA-256 empty string known answer', () async {
-      final digest =
-          await QuantumCrypto.hash.digest(HashAlgorithm.sha256, Uint8List(0));
-      expect(_hex(digest),
-          'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+      final digest = await QuantumCrypto.hash.digest(
+        HashAlgorithm.sha256,
+        Uint8List(0),
+      );
+      expect(
+        _hex(digest),
+        'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+      );
     });
   });
 
   group('XChaCha20-Poly1305 AEAD', () {
     test('encrypt/decrypt roundtrip with 24-byte nonce', () async {
       final key = Uint8List(32);
-      final plaintext =
-          Uint8List.fromList(utf8.encode('extended-nonce payload'));
+      final plaintext = Uint8List.fromList(
+        utf8.encode('extended-nonce payload'),
+      );
       final ciphertext = await QuantumCrypto.aead.encrypt(
         algorithm: AeadAlgorithm.xChaCha20Poly1305,
         key: key,

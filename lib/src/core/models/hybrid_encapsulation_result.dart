@@ -18,9 +18,11 @@ final class HybridEncapsulationResult {
     required Uint8List mlKemCiphertext,
     required Uint8List x25519EphemeralPk,
     required Uint8List sharedSecret,
-  })  : mlKemCiphertext =
-            Uint8List.fromList(mlKemCiphertext).asUnmodifiableView(),
-        x25519EphemeralPk =
-            Uint8List.fromList(x25519EphemeralPk).asUnmodifiableView(),
-        sharedSecret = Uint8List.fromList(sharedSecret).asUnmodifiableView();
+  }) : mlKemCiphertext = Uint8List.fromList(
+         mlKemCiphertext,
+       ).asUnmodifiableView(),
+       x25519EphemeralPk = Uint8List.fromList(
+         x25519EphemeralPk,
+       ).asUnmodifiableView(),
+       sharedSecret = Uint8List.fromList(sharedSecret).asUnmodifiableView();
 }

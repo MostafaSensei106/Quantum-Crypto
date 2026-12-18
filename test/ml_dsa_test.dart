@@ -9,17 +9,24 @@ void main() {
   });
 
   group('ML-DSA Operations', () {
-    final message =
-        Uint8List.fromList(utf8.encode('Top Secret Quantum Message!'));
+    final message = Uint8List.fromList(
+      utf8.encode('Top Secret Quantum Message!'),
+    );
 
     for (final algorithm in DsaAlgorithm.values) {
       test('${algorithm.name} KeyGen, Sign, and Verify', () async {
         // 1. Key Generation
         final keyPair = await QuantumCrypto.dsa.generateKeyPair(algorithm);
-        expect(keyPair.publicKey, isNotEmpty,
-            reason: 'Public key should not be empty');
-        expect(keyPair.secretKey, isNotEmpty,
-            reason: 'Secret key should not be empty');
+        expect(
+          keyPair.publicKey,
+          isNotEmpty,
+          reason: 'Public key should not be empty',
+        );
+        expect(
+          keyPair.secretKey,
+          isNotEmpty,
+          reason: 'Secret key should not be empty',
+        );
 
         // 2. Signing
         final signature = await QuantumCrypto.dsa.sign(
@@ -36,8 +43,11 @@ void main() {
           signature: signature,
           publicKey: keyPair.publicKey,
         );
-        expect(isValid, isTrue,
-            reason: 'Valid signature should verify successfully');
+        expect(
+          isValid,
+          isTrue,
+          reason: 'Valid signature should verify successfully',
+        );
 
         // 4. Verification - Invalid Signature
         final modifiedSignature = Uint8List.fromList(signature);
@@ -51,20 +61,27 @@ void main() {
           signature: modifiedSignature,
           publicKey: keyPair.publicKey,
         );
-        expect(isInvalidSig, isFalse,
-            reason: 'Tampered signature should fail verification');
+        expect(
+          isInvalidSig,
+          isFalse,
+          reason: 'Tampered signature should fail verification',
+        );
 
         // 5. Verification - Tampered Message
-        final tamperedMessage =
-            Uint8List.fromList(utf8.encode('Top Secret Quantum Message?'));
+        final tamperedMessage = Uint8List.fromList(
+          utf8.encode('Top Secret Quantum Message?'),
+        );
         final isInvalidMsg = await QuantumCrypto.dsa.verify(
           algorithm: algorithm,
           message: tamperedMessage,
           signature: signature,
           publicKey: keyPair.publicKey,
         );
-        expect(isInvalidMsg, isFalse,
-            reason: 'Tampered message should fail verification');
+        expect(
+          isInvalidMsg,
+          isFalse,
+          reason: 'Tampered message should fail verification',
+        );
       });
     }
   });

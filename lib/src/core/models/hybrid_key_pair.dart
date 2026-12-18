@@ -22,12 +22,12 @@ final class HybridKeyPair {
     required Uint8List x25519PublicKey,
     required Uint8List mlKemSecretKey,
     required Uint8List x25519SecretKey,
-  })  : mlKemPublicKey =
-            Uint8List.fromList(mlKemPublicKey).asUnmodifiableView(),
-        x25519PublicKey =
-            Uint8List.fromList(x25519PublicKey).asUnmodifiableView(),
-        mlKemSecretKey =
-            Uint8List.fromList(mlKemSecretKey).asUnmodifiableView(),
-        x25519SecretKey =
-            Uint8List.fromList(x25519SecretKey).asUnmodifiableView();
+  }) : mlKemPublicKey = Uint8List.fromList(mlKemPublicKey).asUnmodifiableView(),
+       x25519PublicKey = Uint8List.fromList(
+         x25519PublicKey,
+       ).asUnmodifiableView(),
+       mlKemSecretKey = Uint8List.fromList(mlKemSecretKey).asUnmodifiableView(),
+       x25519SecretKey = Uint8List.fromList(
+         x25519SecretKey,
+       ).asUnmodifiableView();
 }

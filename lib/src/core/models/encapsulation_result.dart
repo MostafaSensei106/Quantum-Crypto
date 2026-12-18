@@ -8,6 +8,6 @@ final class PqcEncapsulationResult {
   PqcEncapsulationResult({
     required Uint8List ciphertext,
     required Uint8List sharedSecret,
-  })  : ciphertext = Uint8List.fromList(ciphertext).asUnmodifiableView(),
-        sharedSecret = Uint8List.fromList(sharedSecret).asUnmodifiableView();
+  }) : ciphertext = Uint8List.fromList(ciphertext).asUnmodifiableView(),
+       sharedSecret = Uint8List.fromList(sharedSecret).asUnmodifiableView();
 }

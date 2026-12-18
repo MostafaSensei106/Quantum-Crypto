@@ -21,14 +21,16 @@ final class BenchmarkServiceImpl implements BenchmarkService {
     );
     return PqcBenchmarkSuiteResult(
       results: result.results
-          .map((r) => PqcBenchmarkResult(
-                operation: r.operation,
-                algorithm: r.algorithm,
-                iterations: r.iterations,
-                totalUs: r.totalUs.toInt(),
-                avgUs: r.avgUs.toInt(),
-                opsPerSec: r.opsPerSec,
-              ))
+          .map(
+            (r) => PqcBenchmarkResult(
+              operation: r.operation,
+              algorithm: r.algorithm,
+              iterations: r.iterations,
+              totalUs: r.totalUs.toInt(),
+              avgUs: r.avgUs.toInt(),
+              opsPerSec: r.opsPerSec,
+            ),
+          )
           .toList(),
       platform: result.platform,
       totalDurationMs: result.totalDurationMs.toInt(),
@@ -45,14 +47,16 @@ final class BenchmarkServiceImpl implements BenchmarkService {
       iterations: iterations,
     );
     return results
-        .map((r) => PqcBenchmarkResult(
-              operation: r.operation,
-              algorithm: r.algorithm,
-              iterations: r.iterations,
-              totalUs: r.totalUs.toInt(),
-              avgUs: r.avgUs.toInt(),
-              opsPerSec: r.opsPerSec,
-            ))
+        .map(
+          (r) => PqcBenchmarkResult(
+            operation: r.operation,
+            algorithm: r.algorithm,
+            iterations: r.iterations,
+            totalUs: r.totalUs.toInt(),
+            avgUs: r.avgUs.toInt(),
+            opsPerSec: r.opsPerSec,
+          ),
+        )
         .toList();
   }
 
@@ -66,14 +70,16 @@ final class BenchmarkServiceImpl implements BenchmarkService {
       iterations: iterations,
     );
     return results
-        .map((r) => PqcBenchmarkResult(
-              operation: r.operation,
-              algorithm: r.algorithm,
-              iterations: r.iterations,
-              totalUs: r.totalUs.toInt(),
-              avgUs: r.avgUs.toInt(),
-              opsPerSec: r.opsPerSec,
-            ))
+        .map(
+          (r) => PqcBenchmarkResult(
+            operation: r.operation,
+            algorithm: r.algorithm,
+            iterations: r.iterations,
+            totalUs: r.totalUs.toInt(),
+            avgUs: r.avgUs.toInt(),
+            opsPerSec: r.opsPerSec,
+          ),
+        )
         .toList();
   }
 
@@ -87,14 +93,16 @@ final class BenchmarkServiceImpl implements BenchmarkService {
       iterations: iterations,
     );
     return results
-        .map((r) => PqcBenchmarkResult(
-              operation: r.operation,
-              algorithm: r.algorithm,
-              iterations: r.iterations,
-              totalUs: r.totalUs.toInt(),
-              avgUs: r.avgUs.toInt(),
-              opsPerSec: r.opsPerSec,
-            ))
+        .map(
+          (r) => PqcBenchmarkResult(
+            operation: r.operation,
+            algorithm: r.algorithm,
+            iterations: r.iterations,
+            totalUs: r.totalUs.toInt(),
+            avgUs: r.avgUs.toInt(),
+            opsPerSec: r.opsPerSec,
+          ),
+        )
         .toList();
   }
 }

@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-12-18T12:00:44.861250+00:00",
+  "updated_utc": "2026-12-18T12:01:08.035622+00:00",
   "phase": "measure",
   "trial": 1,
   "layer": "dart_aot",
-  "completed_cases_in_worker": 123,
+  "completed_cases_in_worker": 130,
   "cases_in_worker": 182,
-  "last_case": "hybrid__ML-KEM-512+X25519__Roundtrip__0__0"
+  "last_case": "signature__ML-DSA-87__Sign__1024__0"
 }

@@ -14,9 +14,7 @@ final class PqcKeyPair {
   final Uint8List secretKey;
 
   /// Creates a new [PqcKeyPair] from the given [publicKey] and [secretKey].
-  PqcKeyPair({
-    required Uint8List publicKey,
-    required Uint8List secretKey,
-  })  : publicKey = Uint8List.fromList(publicKey).asUnmodifiableView(),
-        secretKey = Uint8List.fromList(secretKey).asUnmodifiableView();
+  PqcKeyPair({required Uint8List publicKey, required Uint8List secretKey})
+    : publicKey = Uint8List.fromList(publicKey).asUnmodifiableView(),
+      secretKey = Uint8List.fromList(secretKey).asUnmodifiableView();
 }

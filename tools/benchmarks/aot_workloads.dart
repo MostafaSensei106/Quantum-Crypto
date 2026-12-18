@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:quantum_crypto/quantum_crypto.dart';
 
 typedef Operation = Future<Object> Function();

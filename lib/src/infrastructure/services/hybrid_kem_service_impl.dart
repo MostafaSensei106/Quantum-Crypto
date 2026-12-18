@@ -12,7 +12,8 @@ final class HybridKemServiceImpl implements HybridKemService {
   const HybridKemServiceImpl();
 
   rust_api.TargetHybridKemAlgorithm _mapToRustAlgorithm(
-      HybridKemAlgorithm algorithm) {
+    HybridKemAlgorithm algorithm,
+  ) {
     return switch (algorithm) {
       HybridKemAlgorithm.mlKem512X25519 =>
         rust_api.TargetHybridKemAlgorithm.mlKem512X25519,
@@ -26,8 +27,9 @@ final class HybridKemServiceImpl implements HybridKemService {
   @override
   Future<HybridKeyPair> generateKeyPair(HybridKemAlgorithm algorithm) async {
     final targetAlgo = _mapToRustAlgorithm(algorithm);
-    final result =
-        await rust_api.generateHybridKemKeypair(algorithm: targetAlgo);
+    final result = await rust_api.generateHybridKemKeypair(
+      algorithm: targetAlgo,
+    );
 
     return HybridKeyPair(
       mlKemPublicKey: result.mlkemPublicKey,

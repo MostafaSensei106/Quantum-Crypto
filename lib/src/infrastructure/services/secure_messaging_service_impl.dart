@@ -153,7 +153,8 @@ final class SecureMessagingServiceImpl implements SecureMessagingService {
   }
 
   hybrid_rust_api.TargetHybridKemAlgorithm _mapKemAlgorithm(
-      HybridKemAlgorithm algo) {
+    HybridKemAlgorithm algo,
+  ) {
     return switch (algo) {
       HybridKemAlgorithm.mlKem512X25519 =>
         hybrid_rust_api.TargetHybridKemAlgorithm.mlKem512X25519,

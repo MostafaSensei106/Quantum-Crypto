@@ -7,11 +7,12 @@ final class SignatureMetadata {
   final int signatureLength;
   final int seedLength;
   final int securityCategory;
-  const SignatureMetadata(
-      {required this.name,
-      required this.publicKeyLength,
-      required this.secretKeyLength,
-      required this.signatureLength,
-      required this.seedLength,
-      required this.securityCategory});
+  const SignatureMetadata({
+    required this.name,
+    required this.publicKeyLength,
+    required this.secretKeyLength,
+    required this.signatureLength,
+    required this.seedLength,
+    required this.securityCategory,
+  });
 }
