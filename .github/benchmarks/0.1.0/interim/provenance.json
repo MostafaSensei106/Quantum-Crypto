@@ -1,0 +1,19 @@
+{
+  "status": "interim",
+  "trial_ids": [
+    1,
+    2,
+    3
+  ],
+  "planned_trials": 30,
+  "source_manifest": "../manifest.json",
+  "confidence_intervals": "withheld pending complete registered campaign",
+  "raw_sha256": {
+    "rust-01.jsonl.gz": "57e5685e09ea0e17cf8af3483bcd5b44ada8ced40b7baab969857524ec0d4de9",
+    "rust-02.jsonl.gz": "2f400408ced86416780b128eb3bb1da0f44f9cf2591f949420a33853e7515b2f",
+    "rust-03.jsonl.gz": "b941cdd531316474751af060d3e0f924bd5e8d8eedfe9d010240ac17fe20976a",
+    "dart_aot-01.jsonl.gz": "1ea94359d0275174a4f462d9f3d75284d4ab96c2e30b379f2934e98b5844493a",
+    "dart_aot-02.jsonl.gz": "34f84e662157f3745b83a85b4f176ddc14f883ee8978665d1829fd4a516c4aa8",
+    "dart_aot-03.jsonl.gz": "ece60470eae9bd797f0fac146621b2fed54ea6f37ecc844c80023e8ad7afdc98"
+  }
+}

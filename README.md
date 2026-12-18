@@ -49,7 +49,7 @@ Classical public-key schemes such as RSA and elliptic-curve cryptography face a
 threat from sufficiently capable quantum computers. ML-KEM and ML-DSA provide
 post-quantum alternatives for key encapsulation and digital signatures.
 
-Quantum-Crypto brings these operations into Flutter through a Rust core, alongside
+Quantum-Crypto brings these operations into Flutter through a Rust, alongside
 authenticated symmetric encryption and native key management. Choosing an algorithm
 is one part of building a secure application: key authentication, protocol design,
 storage and operational limits complete the application’s security design.
@@ -92,7 +92,7 @@ algorithms, parameters and execution conditions.
 
 ## 🛠 Tech Stack
 
-- **Language**: Dart (public API), Rust (native core), pinned `fips203` / `fips204` / `fips205` backends.
+- **Language**: Dart (public API), Rust, pinned `fips203` / `fips204` / `fips205` backends.
 - **Framework**: Flutter / Dart.
 - **FFI Bridge**: `flutter_rust_bridge` **2.13.0**, with matching generated bindings.
 - **Key Management**: opaque native handles, fixed usage/export policies, synchronized disposal.
@@ -118,7 +118,7 @@ platform checks and the release test matrix.
 
 > [!TIP]
 > You can use the Dart API without writing Rust. The Rust toolchain is required
-> on the development machine to compile the native core for the target platform.
+> on the development machine to compile the native  for the target platform.
 
 - Install **Flutter 3.38+ / Dart 3.10+** and the platform toolchains; check your setup with `flutter doctor`.
 - Install **Rust 1.100+** and Cargo using [rustup](https://rustup.rs).
@@ -129,7 +129,7 @@ platform checks and the release test matrix.
   CMake, Ninja, pkg-config and GTK development libraries.
 
 > [!IMPORTANT]
-> Flutter platform build scripts compile the Rust core during application builds.
+> Flutter platform build scripts compile the Rust  during application builds.
 > When running repository tests, build the native release library first so the
 > bridge can load it. Linux interoperability tests also require Python 3 and
 > system OpenSSL `libcrypto`.
@@ -651,9 +651,34 @@ See [native key management](doc/native-keys.md) for policies and lifecycle.
 
 ## ⚡ Performance Benchmarks
 
-The **0.1.0 research campaign is in progress** on an AMD Ryzen 7 5800H running CachyOS Linux. Rust release and Dart AOT / FFI are measured separately across 182 workloads. Final figures and a 12-workload summary will appear after all 30 independent process runs per path pass validation.
+**0.1.0 · AMD Ryzen 7 5800H · CachyOS Linux · Rust release + Dart AOT / FFI**
 
-[Campaign status](.github/benchmarks/0.1.0/status.json) · [Methods and reproduction](tools/benchmarks/README.md) · [Archived pilot observations](.github/benchmarks/0.1.0/preliminary/README.md)
+**Interim main-campaign results: 3 completed process runs per path**, covering all 182 workloads. These are measured main runs, excluding pilot observations. The registered 30-run campaign continues; confidence intervals and final paired ratios will be published after completion.
+
+![Measured native and Dart AOT latency](.github/benchmarks/0.1.0/interim/figures/latency-overview.svg)
+
+Public **Dart AOT / FFI** latency in **µs**. SD describes pooled call variation. Tail quantiles are shown only at N ≥100 for p90, ≥200 for p95 and ≥1000 for p99. Each row states its total call count and independent process count.
+
+| Workload · input bytes | Mean ± SD | p50 | p90 | p95 | p99 | Calls / processes |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ML-KEM-512 · Encapsulate · 0 | 55.817 ± 18.131 | 54.773 | 59.813 | 63.440 | 76.489 | 49,113 / 3 |
+| ML-KEM-768 · Encapsulate · 0 | 74.866 ± 7.721 | 74.601 | 78.327 | 79.901 | 88.668 | 38,421 / 3 |
+| ML-KEM-1024 · Encapsulate · 0 | 101.802 ± 9.488 | 100.890 | 105.559 | 108.414 | 125.259 | 29,388 / 3 |
+| ML-DSA-44 · Sign · 1,024 | 445.184 ± 274.081 | 348.425 | 793.200 | 998.527 | 1,444.705 | 8,598 / 3 |
+| ML-DSA-65 · Sign · 1,024 | 682.919 ± 432.660 | 571.919 | 1,260.632 | 1,548.987 | 2,186.334 | 7,650 / 3 |
+| ML-DSA-87 · Sign · 1,024 | 789.985 ± 430.579 | 676.194 | 1,343.134 | 1,645.140 | 2,393.949 | 3,156 / 3 |
+| SLH-DSA-SHA2-128f · Sign · 1,024 | 11,302.659 ± 569.921 | 11,180.921 | 12,019.196 | 12,265.545 | — | 249 / 3 |
+| SLH-DSA-SHAKE-128f · Sign · 1,024 | 77,310.532 ± 5,590.513 | 74,709.950 | — | — | — | 60 / 3 |
+| AES-256-GCM · Encrypt · 1,048,576 | 5,023.531 ± 610.721 | 4,981.197 | 5,664.334 | 6,035.406 | 7,287.932 | 3,000 / 3 |
+| XChaCha20-Poly1305 · Encrypt · 1,048,576 | 4,914.595 ± 615.260 | 4,781.088 | 5,686.237 | 6,158.132 | 7,073.486 | 3,000 / 3 |
+| SHA-256 · Digest · 1,048,576 | 1,971.121 ± 62.958 | 1,963.666 | 2,046.554 | 2,083.815 | 2,172.406 | 3,000 / 3 |
+| Sign-then-Encrypt-v3 · Protect · 1,024 | 965.699 ± 435.353 | 852.720 | 1,533.971 | 1,836.749 | 2,506.613 | 4,401 / 3 |
+
+![Observed latency distributions](.github/benchmarks/0.1.0/interim/figures/latency-ecdf.svg)
+
+Rust  and public Dart timings include different call boundaries; per-case scopes accompany the full dataset. All observations are retained.
+
+[Complete interim CSV](.github/benchmarks/0.1.0/interim/summary.csv) · [JSON](.github/benchmarks/0.1.0/interim/summary.json) · [SVG / PDF / 300 DPI PNG](.github/benchmarks/0.1.0/interim/figures/) · [Provenance](.github/benchmarks/0.1.0/interim/provenance.json) · [Methods](doc/benchmarks.md) · [Live status](.github/benchmarks/0.1.0/status.json)
 
 ---
 
@@ -667,7 +692,7 @@ Flutter / Dart application
   → native key wrappers or explicit byte-key APIs
   → generated flutter_rust_bridge bindings
   → Rust API validation and opaque handle lifecycle
-  → core engines / strategy factories
+  →  engines / strategy factories
   → upstream PQC, AEAD, hash and KDF implementations
 ```
 

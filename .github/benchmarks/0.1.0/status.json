@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-12-18T14:42:42.192508+00:00",
+  "updated_utc": "2026-12-18T14:50:57.556782+00:00",
   "phase": "measure",
   "trial": 4,
   "layer": "dart_aot",
-  "completed_cases_in_worker": 30,
+  "completed_cases_in_worker": 124,
   "cases_in_worker": 182,
-  "last_case": "signature__SLH-DSA-SHA2-256f__KeyGen__1024__0"
+  "last_case": "aead__AES-256-GCM__Encrypt__64__0"
 }

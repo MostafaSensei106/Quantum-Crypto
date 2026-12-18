@@ -23,7 +23,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-def render(rows, grouped, *, pilot=False):
+def render(rows, grouped, *, pilot=False, interim_runs=None):
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10,
         'pdf.fonttype': 42, 'ps.fonttype': 42, 'svg.fonttype': 'none', 'svg.hashsalt': 'quantum-crypto-0.1.0',
         'axes.spines.top': False, 'axes.spines.right': False,
@@ -37,9 +37,10 @@ def render(rows, grouped, *, pilot=False):
     for layer, offset in (('rust', -.13), ('dart_aot', .13)):
         series = [index[layer, r['id']] for r in selected]
         means = np.array([r['mean_ns'] / 1e6 for r in series])
-        intervals = np.array([r['mean_ci95_ns'] for r in series]).T / 1e6
+        if not pilot and interim_runs is None:
+            intervals = np.array([r['mean_ci95_ns'] for r in series]).T / 1e6
         # Percentile bootstrap intervals need not contain the point estimate.
-        if not pilot:
+        if not pilot and interim_runs is None:
             ax.hlines(y + offset, intervals[0], intervals[1], color=COLORS[layer], linewidth=1.8)
         ax.scatter(means, y + offset, color=COLORS[layer], s=22, label=LABELS[layer], zorder=3)
     ax.set(yticks=y, yticklabels=[r['algorithm'] + ' · ' + r['operation'] for r in selected],
@@ -49,6 +50,8 @@ def render(rows, grouped, *, pilot=False):
     ax.legend(loc='lower left')
     note = ('PILOT · one process per layer · five timed calls per case · no confidence intervals' if pilot else
             'Ryzen 7 5800H · CachyOS Linux · 30 process runs per layer · bars: bootstrap 95% CI of mean')
+    if interim_runs is not None:
+        note = f'INTERIM · {interim_runs} completed process runs per layer · Ryzen 7 5800H / CachyOS · confidence intervals withheld'
     fig.text(.5, -.015, note, ha='center', fontsize=8)
     save(fig, 'latency-overview')
 
@@ -66,7 +69,7 @@ def render(rows, grouped, *, pilot=False):
     axes[0].legend(fontsize=8)
     fig.suptitle('Observed latency distributions · all samples retained; curves use ≤2000 plotting points')
     save(fig, 'latency-ecdf')
-    if pilot:
+    if pilot or interim_runs is not None:
         return
 
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.8), layout='constrained', sharey=True)
