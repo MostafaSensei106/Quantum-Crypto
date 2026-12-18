@@ -96,8 +96,9 @@ Future<Workload> prepare(Map<String, dynamic> c) async {
   if (family == 'kem') return kemCase(c);
   if (family == 'signature') {
     final algorithm = c['algorithm'] as String;
-    if (dsas.containsKey(algorithm))
+    if (dsas.containsKey(algorithm)) {
       return signatureCase(c, QuantumCrypto.dsa, dsas[algorithm]!);
+    }
     return signatureCase(c, QuantumCrypto.slhDsa, slhs[algorithm]!);
   }
   if (family == 'hybrid') return hybridCase(c);
@@ -471,11 +472,12 @@ Future<Workload> cipherCase(Map<String, dynamic> c) async {
 }
 
 Future<Workload> seedCase(Map<String, dynamic> c) async {
-  if (c['operation'] == 'Generate')
+  if (c['operation'] == 'Generate') {
     return Workload(
       QuantumCrypto.seed.generateSeed,
       (o) async => require((o as Uint8List).length == 32),
     );
+  }
   if (c['operation'] == 'DeriveBytes') {
     final seed = Uint8List.fromList(List.filled(32, 0x35));
     return Workload(
@@ -617,8 +619,9 @@ Future<Workload> messagingCase(Map<String, dynamic> c) async {
           senderDsaPublicKey: sender.publicKey,
           associatedData: context,
         );
-  if (c['operation'] == 'Protect')
+  if (c['operation'] == 'Protect') {
     return Workload(protect, (o) async => require(same(await open(o), input)));
+  }
   final package = await protect();
   return Workload(() => open(package), bytesCheck(input));
 }
