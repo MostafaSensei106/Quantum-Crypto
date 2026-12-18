@@ -1,14 +1,23 @@
 ## 0.1.0
 
 - Replace the PQ backends with pinned `fips203`, `fips204` and `fips205` implementations; remove the unmaintained `pqcrypto` dependency family. Upgrade X25519 to version 3 with `curve25519-dalek` 5.1.0, resolving RUSTSEC-2026-0620.
+
 - Add all twelve final SLH-DSA parameter sets, including SHAKE and small-signature variants.
+
 - Add FIPS signature contexts, randomized/deterministic signing, HashML-DSA and HashSLH-DSA over explicitly identified digests, canonical seeded key generation, public-key recovery and signature metadata.
+
 - Add native PQC child-key derivation with domain separation and inherited export restrictions. Extend usage/disposal enforcement to the new operations.
+
 - Extend hashing to SHA-224, SHA-512/224, SHA-512/256, SHA3-224/384, SHAKE128 and SHAKE256. Bound public hash/encoding inputs.
+
 - **Breaking:** ML-DSA now returns detached signatures. Message packages use v3 and reject earlier versions. SLH-DSA now uses final FIPS 205 instead of SPHINCS+. STREAM and hybrid KEM retain v2.
+
 - Separate signature capabilities behind reusable traits and Dart interfaces; centralize backend metadata and bridge conversions.
+
 - Restore the dependency-policy and independent OpenSSL verification tools; add full pinned upstream conformance runs, public-adapter tests and authenticated-path fuzzing.
+
 - Raise tool requirements to Dart 3.10, Flutter 3.38, Rust 1.100 and Android compile SDK 36 (plugin min SDK 21).
+
 - Refresh examples and release documentation. See `doc/migration-0.1.0.md` for stored-key, signature and message migration.
 
 ## 0.0.3
