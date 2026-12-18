@@ -1,5 +1,7 @@
 ## 0.1.0
 
+- Add synchronous/asynchronous no-op and echo bridge diagnostics, a separate consumer-artifact boundary campaign, median cluster-bootstrap and paired-ratio confidence intervals, and compact reports with sample-qualified tail percentiles.
+
 - Add reproducible Rust release and Dart AOT/FFI benchmark tooling, preliminary 0.1.0 measurements for 182 workloads, complete pilot statistics and vector/300 DPI figures; the 30-process research campaign is in progress.
 
 - Replace the PQ backends with pinned `fips203`, `fips204` and `fips205` implementations; remove the unmaintained `pqcrypto` dependency family. Upgrade X25519 to version 3 with `curve25519-dalek` 5.1.0, resolving RUSTSEC-2026-0620.

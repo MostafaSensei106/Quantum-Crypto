@@ -57,7 +57,7 @@ class ExportTests(unittest.TestCase):
             for layer in ('rust', 'dart_aot'):
                 for case in build_matrix():
                     row = dict(case, layer=layer, **stats, signature_bytes=17088,
-                               ops_per_second=1000, mib_per_second=1,
+                               ops_per_second=1000, dart_rust_mean_ratio=1, dart_rust_mean_ratio_ci95=[1,1], mib_per_second=1,
                                mib_per_second_ci95=[.9, 1.1])
                     rows.append(row)
                     grouped[layer, case['id']] = [{'samples': np.array([1000, 2000])}] * 30
@@ -91,7 +91,7 @@ class ExportTests(unittest.TestCase):
             (root / 'README.md').write_text('original banner\n' + old_section + publish_local.END + '\noriginal architecture\n')
             (root / 'CHANGELOG.md').write_text('## 0.1.0\n\nexisting changes\n')
             stats = summarize([np.array([1000, 2000])] * 30)
-            rows = [dict(case, layer=layer, **stats, ops_per_second=1000)
+            rows = [dict(case, layer=layer, **stats, ops_per_second=1000, dart_rust_mean_ratio=1, dart_rust_mean_ratio_ci95=[1,1])
                     for layer in ('rust', 'dart_aot') for case in build_matrix()]
             summary = dataset / 'summary.json'
             summary.write_text(json.dumps(rows))
@@ -105,6 +105,8 @@ class ExportTests(unittest.TestCase):
             self.assertTrue(current.startswith('original banner\n'))
             self.assertTrue(current.endswith(publish_local.END + '\noriginal architecture\n'))
             self.assertNotIn('old results', current)
+            self.assertEqual(sum(line.startswith('| ') for line in current.splitlines()),14)
+            self.assertNotIn('Roundtrip', '\n'.join(line for line in current.splitlines() if line.startswith('| ')))
 
 
 if __name__ == '__main__':

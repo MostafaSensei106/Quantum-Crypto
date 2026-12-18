@@ -43,13 +43,14 @@ def main():
             ('memory', 'isolated.py', ['memory']),
             ('analysis', 'isolated.py', ['analyze']),
             ('documentation', 'publish_local.py', []),
+            ('boundary', 'boundary.py', ['all']),
         ):
             state(stage)
             subprocess.run([sys.executable, str(ROOT / 'tools/benchmarks' / script), *args], cwd=ROOT, check=True,
-                           preexec_fn=(lambda: os.sched_setaffinity(0, worker_cpus)) if stage == 'memory' else None)
+                           preexec_fn=(lambda: os.sched_setaffinity(0, worker_cpus)) if stage in ('memory','boundary') else None)
         subprocess.run(['git', 'diff', '--check'], cwd=ROOT, check=True)
         state('completed', completed_process_trials=60, summary_rows=364,
-              results='.github/benchmarks/0.1.0/paper-results.md')
+              results='.github/benchmarks/0.1.0/paper-results.md',boundary_results='.github/benchmarks/0.1.0-boundary-v1/README.md')
     except BaseException as error:
         state('failed', error=str(error), traceback=traceback.format_exc())
         raise

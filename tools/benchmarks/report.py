@@ -2,6 +2,7 @@
 import json
 import numpy as np
 from campaign import OUT
+from presentation import latency, highlights
 
 
 def write_report(manifest, rows, observations, per_run):
@@ -26,6 +27,8 @@ The Rust executable used an optimized release build (optimization level 3, thin 
 
 The measured base revision was `{manifest['source_commit']}`. The working tree contained the benchmark harness; SHA-256 fingerprints of all registered measurement sources, resolved dependency locks, both executables and the native shared library identify the actual measured inputs. The source archive contains the registered sources. Dependency versions are retained under [dependencies/](dependencies/).
 
+This cryptographic campaign measures its registered cargo-release artifacts. Its declared release-profile settings do not establish byte identity with a later consumer bundle or prove effective LTO in every artifact. The separate [boundary build verification](../0.1.0-boundary-v1/build-verification.json) captures actual compiler invocations and measures an exact copy of a cargokit Linux release consumer library; it does not retroactively change this campaign's binaries.
+
 Rust timings generally used cached core strategies. HKDF, native handles and messaging used public Rust orchestration. Dart timings used the public facade, including bridge scheduling, data conversion, result construction and wrapper work. Each path measures its stated call boundary. Their difference includes these execution choices and is not an isolated estimate of the FFI instruction cost.
 
 ## Experimental design
@@ -48,7 +51,7 @@ Ordinary signature calls used an empty context. Deterministic and prehashed mode
 
 For each case, latency observations from all 30 runs were retained, yielding {total:,} individual timed calls across both paths and all cases. The mean is the equally weighted arithmetic mean of the 30 process means; all runs for a given case have the same registered sample count. Pooled call durations provide the sample standard deviation (denominator N−1), variance, coefficient of variation, minimum, maximum, p25, p50, p75, p90, p95, p99, interquartile range and median absolute deviation. Quantiles use linear interpolation. Between-process standard deviation of means is also reported.
 
-The 95% confidence interval for a mean was obtained using a percentile bootstrap over the **30 process means**, with 10,000 resamples and NumPy's default random generator seeded with 106. Throughput intervals similarly resampled the 30 process throughput rates. Individual calls within one process were not treated as independent experimental replications. Intervals are pointwise; no multiple-comparison correction or significance ranking was applied. Percentile estimates describe the pooled empirical distribution; no percentile confidence interval was inferred. For cases with 20 samples per run, p99 rests on 600 total observations and should be interpreted with that resolution in mind. No observations were removed as outliers and no winsorization or minimum-only selection was used.
+The 95% confidence interval for a mean was obtained using a percentile bootstrap over the **30 process means**, with 10,000 resamples and NumPy's default random generator seeded with 106. Throughput intervals similarly resampled the 30 process throughput rates. Individual calls within one process were not treated as independent experimental replications. Intervals are pointwise; no multiple-comparison correction or significance ranking was applied. The median 95% interval uses a cluster bootstrap of all 30 processes, recomputing the pooled median for each draw. Weighted empirical order statistics exactly reproduce the linear median of the selected process samples without expanding repeated arrays. Dart/Rust ratios divide mean process latencies and bootstrap the matched trial IDs together. These ratios include the declared call scopes. Tables show p90 only at N ≥100, p95 at N ≥200, and p99 at N ≥1000; the raw observations remain complete. Per-case frequency and temperature ranges summarize case-end snapshots. These do not establish throttling, and no automatic thermal exclusion is applied. No observations were removed as outliers and no winsorization or minimum-only selection was used.
 
 Peak resident memory was measured in a separate fresh process for each case and layer after fixture construction, correctness controls and ten calls. It is an **absolute process high-water mark**, including runtime, shared-library pages and fixtures. One RSS observation per case was collected; it is not a confidence interval, allocation count, per-call increment or leak estimate.
 
@@ -62,19 +65,15 @@ The raw JSONL gzip records, per-run summaries, analysis sources, CSV/JSON summar
     (OUT / 'paper-methodology.md').write_text(methods)
     lines = ['# Experimental results: Quantum-Crypto 0.1.0', '',
              f'The complete dataset comprises {len(rows)} case/layer summaries, 30 process runs per summary and {total:,} timed calls. All registered cases completed with workload validation. No latency samples were excluded.', '',
-             'The table below reports selected public Dart AOT/FFI paths. Values are in microseconds; the standard deviation describes individual call durations, while the 95% interval resamples process means.', '',
-             '| Workload | Mean ± SD (µs) | Mean 95% CI (µs) | p50 (µs) | p90 (µs) | p95 (µs) | p99 (µs) | ops/s |',
-             '|---|---:|---:|---:|---:|---:|---:|---:|']
-    selected = [('kem', 'ML-KEM-768', 'Encapsulate', 0), ('signature', 'ML-DSA-65', 'Sign', 1024),
-                ('signature', 'SLH-DSA-SHAKE-128f', 'Sign', 1024),
-                ('aead', 'XChaCha20-Poly1305', 'Encrypt', 1048576),
-                ('hash', 'SHA-256', 'Digest', 1048576),
-                ('messaging', 'Sign-then-Encrypt-v3', 'Protect', 1024)]
-    for family, algorithm, operation, size in selected:
-        r = next(r for r in rows if r['layer'] == 'dart_aot' and (r['family'], r['algorithm'], r['operation'], r['size']) == (family, algorithm, operation, size))
+             'The table reports 12 preselected public Dart AOT/FFI paths. Latency units are microseconds. SD describes call variation; intervals resample independent processes, preserving trial pairing for ratios.', '',
+             '| Workload | Mean ± SD | Mean 95% CI | p50 [95% CI] | p90 | p95 | p99 | Dart/Rust [95% CI] | Calls / processes |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+    for r in highlights(rows):
         low, high = [v / 1000 for v in r['mean_ci95_ns']]
-        lines.append(f"| {algorithm} · {operation} · {size} B | {mean_ns(r)} ± {r['sd_ns'] / 1000:,.3f} | [{low:,.3f}, {high:,.3f}] | " +
-                     ' | '.join(f"{r[k] / 1000:,.3f}" for k in ('p50_ns', 'p90_ns', 'p95_ns', 'p99_ns')) + f" | {r['ops_per_second']:,.1f} |")
+        median_low, median_high = [v / 1000 for v in r['median_ci95_ns']]
+        ratio_low, ratio_high = r['dart_rust_mean_ratio_ci95']
+        lines.append(f"| {r['algorithm']} · {r['operation']} · {r['size']} B | {mean_ns(r)} ± {r['sd_ns'] / 1000:,.3f} | [{low:,.3f}, {high:,.3f}] | {latency(r,'p50_ns')} [{median_low:,.3f}, {median_high:,.3f}] | " +
+                     ' | '.join(latency(r,k) for k in ('p90_ns', 'p95_ns', 'p99_ns')) + f" | {r['dart_rust_mean_ratio']:.3f} [{ratio_low:.3f}, {ratio_high:.3f}] | {r['samples_total']} / {r['process_runs']} |")
     lines += ['', 'Complete results: [Rust release](tables/rust.md), [Dart AOT/FFI](tables/dart_aot.md), [CSV](summary.csv), [JSON](summary.json), [per-run CSV](per-run.csv).', '',
               '![Mean latency and confidence intervals](figures/latency-overview.svg)', '',
               'Figure 1. Mean latency for KEM encapsulation and signature generation. Horizontal bars show process-bootstrap 95% confidence intervals. The x-axis is logarithmic; both compiled execution paths are shown separately.', '',

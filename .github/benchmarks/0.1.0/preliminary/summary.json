@@ -25,7 +25,10 @@
     "p99_ns": 35820.44,
     "iqr_ns": 461.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__Encapsulate__0__0",
@@ -53,7 +56,10 @@
     "p99_ns": 33000.8,
     "iqr_ns": 50.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__Decapsulate__0__0",
@@ -81,7 +87,10 @@
     "p99_ns": 45975.2,
     "iqr_ns": 50.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__Roundtrip__0__0",
@@ -109,7 +118,10 @@
     "p99_ns": 113096.56,
     "iqr_ns": 240.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__SeededKeyGen__0__0",
@@ -137,7 +149,10 @@
     "p99_ns": 27391.56,
     "iqr_ns": 70.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__KeyGen__0__0",
@@ -165,7 +180,10 @@
     "p99_ns": 52465.24,
     "iqr_ns": 540.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__Encapsulate__0__0",
@@ -193,7 +211,10 @@
     "p99_ns": 56981.72,
     "iqr_ns": 1283.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__Decapsulate__0__0",
@@ -221,7 +242,10 @@
     "p99_ns": 74157.6,
     "iqr_ns": 660.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__Roundtrip__0__0",
@@ -249,7 +273,10 @@
     "p99_ns": 193031.0,
     "iqr_ns": 893.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__SeededKeyGen__0__0",
@@ -277,7 +304,10 @@
     "p99_ns": 49300.68,
     "iqr_ns": 270.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__KeyGen__0__0",
@@ -305,7 +335,10 @@
     "p99_ns": 83017.32,
     "iqr_ns": 340.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__Encapsulate__0__0",
@@ -333,7 +366,10 @@
     "p99_ns": 79181.24,
     "iqr_ns": 1472.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__Decapsulate__0__0",
@@ -361,7 +397,10 @@
     "p99_ns": 104762.8,
     "iqr_ns": 952.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__Roundtrip__0__0",
@@ -389,7 +428,10 @@
     "p99_ns": 276464.56,
     "iqr_ns": 6333.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__SeededKeyGen__0__0",
@@ -417,7 +459,10 @@
     "p99_ns": 73467.12,
     "iqr_ns": 922.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-44__KeyGen__1024__0",
@@ -445,7 +490,10 @@
     "p99_ns": 216420.48,
     "iqr_ns": 3548.0,
     "signature_bytes": 2420,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-44__Sign__1024__0",
@@ -473,7 +521,10 @@
     "p99_ns": 803206.0,
     "iqr_ns": 178917.0,
     "signature_bytes": 2420,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-44__Verify__1024__0",
@@ -501,7 +552,10 @@
     "p99_ns": 92638.4,
     "iqr_ns": 161.0,
     "signature_bytes": 2420,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-44__Roundtrip__1024__0",
@@ -529,7 +583,10 @@
     "p99_ns": 827540.28,
     "iqr_ns": 308461.0,
     "signature_bytes": 2420,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__KeyGen__1024__0",
@@ -557,7 +614,10 @@
     "p99_ns": 256427.76,
     "iqr_ns": 4929.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__Sign__1024__0",
@@ -585,7 +645,10 @@
     "p99_ns": 552966.0,
     "iqr_ns": 85050.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__Verify__1024__0",
@@ -613,7 +676,10 @@
     "p99_ns": 152844.48,
     "iqr_ns": 781.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__Roundtrip__1024__0",
@@ -641,7 +707,10 @@
     "p99_ns": 1432321.48,
     "iqr_ns": 573159.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-87__KeyGen__1024__0",
@@ -669,7 +738,10 @@
     "p99_ns": 375323.88,
     "iqr_ns": 4408.0,
     "signature_bytes": 4627,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-87__Sign__1024__0",
@@ -697,7 +769,10 @@
     "p99_ns": 680783.64,
     "iqr_ns": 229713.0,
     "signature_bytes": 4627,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-87__Verify__1024__0",
@@ -725,7 +800,10 @@
     "p99_ns": 248834.2,
     "iqr_ns": 1623.0,
     "signature_bytes": 4627,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-87__Roundtrip__1024__0",
@@ -753,7 +831,10 @@
     "p99_ns": 1170615.2,
     "iqr_ns": 1703.0,
     "signature_bytes": 4627,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128f__KeyGen__1024__0",
@@ -781,7 +862,10 @@
     "p99_ns": 476085.96,
     "iqr_ns": 1533.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128f__Sign__1024__0",
@@ -809,7 +893,10 @@
     "p99_ns": 12156713.48,
     "iqr_ns": 71394.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128f__Verify__1024__0",
@@ -837,7 +924,10 @@
     "p99_ns": 668693.0,
     "iqr_ns": 4628.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128f__Roundtrip__1024__0",
@@ -865,7 +955,10 @@
     "p99_ns": 13109211.36,
     "iqr_ns": 43401.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128s__KeyGen__1024__0",
@@ -893,7 +986,10 @@
     "p99_ns": 29315360.56,
     "iqr_ns": 36778.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128s__Sign__1024__0",
@@ -921,7 +1017,10 @@
     "p99_ns": 262108115.76,
     "iqr_ns": 2591840.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128s__Verify__1024__0",
@@ -949,7 +1048,10 @@
     "p99_ns": 196964.0,
     "iqr_ns": 31.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128s__Roundtrip__1024__0",
@@ -977,7 +1079,10 @@
     "p99_ns": 294044066.16,
     "iqr_ns": 1175012.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192f__KeyGen__1024__0",
@@ -1005,7 +1110,10 @@
     "p99_ns": 799483.72,
     "iqr_ns": 4989.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192f__Sign__1024__0",
@@ -1033,7 +1141,10 @@
     "p99_ns": 24467385.12,
     "iqr_ns": 88446.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192f__Verify__1024__0",
@@ -1061,7 +1172,10 @@
     "p99_ns": 1251817.72,
     "iqr_ns": 1953.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192f__Roundtrip__1024__0",
@@ -1089,7 +1203,10 @@
     "p99_ns": 26587548.64,
     "iqr_ns": 1723.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192s__KeyGen__1024__0",
@@ -1117,7 +1234,10 @@
     "p99_ns": 49462722.0,
     "iqr_ns": 150364.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192s__Sign__1024__0",
@@ -1145,7 +1265,10 @@
     "p99_ns": 612001590.56,
     "iqr_ns": 3604125.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192s__Verify__1024__0",
@@ -1173,7 +1296,10 @@
     "p99_ns": 499603.36,
     "iqr_ns": 34715.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192s__Roundtrip__1024__0",
@@ -1201,7 +1327,10 @@
     "p99_ns": 656492495.76,
     "iqr_ns": 999804.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256f__KeyGen__1024__0",
@@ -1229,7 +1358,10 @@
     "p99_ns": 1930084.0,
     "iqr_ns": 49593.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256f__Sign__1024__0",
@@ -1257,7 +1389,10 @@
     "p99_ns": 48520019.16,
     "iqr_ns": 662278.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256f__Verify__1024__0",
@@ -1285,7 +1420,10 @@
     "p99_ns": 1242600.2,
     "iqr_ns": 2675.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256f__Roundtrip__1024__0",
@@ -1313,7 +1451,10 @@
     "p99_ns": 51175087.16,
     "iqr_ns": 187424.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256s__KeyGen__1024__0",
@@ -1341,7 +1482,10 @@
     "p99_ns": 31241274.04,
     "iqr_ns": 166174.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256s__Sign__1024__0",
@@ -1369,7 +1513,10 @@
     "p99_ns": 549129140.04,
     "iqr_ns": 802201.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256s__Verify__1024__0",
@@ -1397,7 +1544,10 @@
     "p99_ns": 691257.68,
     "iqr_ns": 2004.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256s__Roundtrip__1024__0",
@@ -1425,7 +1575,10 @@
     "p99_ns": 574992929.16,
     "iqr_ns": 759539.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__KeyGen__1024__0",
@@ -1453,7 +1606,10 @@
     "p99_ns": 3060782.24,
     "iqr_ns": 12934.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__Sign__1024__0",
@@ -1481,7 +1637,10 @@
     "p99_ns": 74490123.44,
     "iqr_ns": 71655.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__Verify__1024__0",
@@ -1509,7 +1668,10 @@
     "p99_ns": 4256175.96,
     "iqr_ns": 21601.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__Roundtrip__1024__0",
@@ -1537,7 +1699,10 @@
     "p99_ns": 82418554.44,
     "iqr_ns": 815154.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128s__KeyGen__1024__0",
@@ -1565,7 +1730,10 @@
     "p99_ns": 193868351.6,
     "iqr_ns": 476176.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128s__Sign__1024__0",
@@ -1593,7 +1761,10 @@
     "p99_ns": 1681662572.36,
     "iqr_ns": 2708377.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128s__Verify__1024__0",
@@ -1621,7 +1792,10 @@
     "p99_ns": 1433497.16,
     "iqr_ns": 6392.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128s__Roundtrip__1024__0",
@@ -1649,7 +1823,10 @@
     "p99_ns": 1867141906.24,
     "iqr_ns": 565797.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192f__KeyGen__1024__0",
@@ -1677,7 +1854,10 @@
     "p99_ns": 4471891.72,
     "iqr_ns": 96292.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192f__Sign__1024__0",
@@ -1705,7 +1885,10 @@
     "p99_ns": 120327563.76,
     "iqr_ns": 529106.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192f__Verify__1024__0",
@@ -1733,7 +1916,10 @@
     "p99_ns": 6080429.12,
     "iqr_ns": 6783.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192f__Roundtrip__1024__0",
@@ -1761,7 +1947,10 @@
     "p99_ns": 130427698.92,
     "iqr_ns": 334490.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192s__KeyGen__1024__0",
@@ -1789,7 +1978,10 @@
     "p99_ns": 282806871.2,
     "iqr_ns": 567789.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192s__Sign__1024__0",
@@ -1817,7 +2009,10 @@
     "p99_ns": 2850246794.8,
     "iqr_ns": 2028058.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192s__Verify__1024__0",
@@ -1845,7 +2040,10 @@
     "p99_ns": 1995893.24,
     "iqr_ns": 63129.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192s__Roundtrip__1024__0",
@@ -1873,7 +2071,10 @@
     "p99_ns": 3157990240.88,
     "iqr_ns": 14135310.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256f__KeyGen__1024__0",
@@ -1901,7 +2102,10 @@
     "p99_ns": 11661515.76,
     "iqr_ns": 9729.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256f__Sign__1024__0",
@@ -1929,7 +2133,10 @@
     "p99_ns": 247032319.68,
     "iqr_ns": 473532.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256f__Verify__1024__0",
@@ -1957,7 +2164,10 @@
     "p99_ns": 5993375.08,
     "iqr_ns": 49254.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256f__Roundtrip__1024__0",
@@ -1985,7 +2195,10 @@
     "p99_ns": 265095137.08,
     "iqr_ns": 453424.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256s__KeyGen__1024__0",
@@ -2013,7 +2226,10 @@
     "p99_ns": 186717391.52,
     "iqr_ns": 255200.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256s__Sign__1024__0",
@@ -2041,7 +2257,10 @@
     "p99_ns": 2423952699.56,
     "iqr_ns": 2586527.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256s__Verify__1024__0",
@@ -2069,7 +2288,10 @@
     "p99_ns": 2986151.28,
     "iqr_ns": 4298.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256s__Roundtrip__1024__0",
@@ -2097,7 +2319,10 @@
     "p99_ns": 2610041366.52,
     "iqr_ns": 833425.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__SeededKeyGen__1024__0",
@@ -2125,7 +2350,10 @@
     "p99_ns": 243575.2,
     "iqr_ns": 4309.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__SignDeterministic__1024__0",
@@ -2153,7 +2381,10 @@
     "p99_ns": 569062.88,
     "iqr_ns": 9398.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__SignPrehashed__1024__0",
@@ -2181,7 +2412,10 @@
     "p99_ns": 1100432.68,
     "iqr_ns": 402508.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__VerifyPrehashed__1024__0",
@@ -2209,7 +2443,10 @@
     "p99_ns": 147819.68,
     "iqr_ns": 351.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__SeededKeyGen__1024__0",
@@ -2237,7 +2474,10 @@
     "p99_ns": 3081897.36,
     "iqr_ns": 6804.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__SignDeterministic__1024__0",
@@ -2265,7 +2505,10 @@
     "p99_ns": 74518492.8,
     "iqr_ns": 586445.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__SignPrehashed__1024__0",
@@ -2293,7 +2536,10 @@
     "p99_ns": 74361098.36,
     "iqr_ns": 14597.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__VerifyPrehashed__1024__0",
@@ -2321,7 +2567,10 @@
     "p99_ns": 4350891.88,
     "iqr_ns": 36780.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-512+X25519__KeyGen__0__0",
@@ -2349,7 +2598,10 @@
     "p99_ns": 45776.8,
     "iqr_ns": 150.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-512+X25519__Encapsulate__0__0",
@@ -2377,7 +2629,10 @@
     "p99_ns": 98684.52,
     "iqr_ns": 300.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-512+X25519__Decapsulate__0__0",
@@ -2405,7 +2660,10 @@
     "p99_ns": 113221.52,
     "iqr_ns": 350.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-512+X25519__Roundtrip__0__0",
@@ -2433,7 +2691,10 @@
     "p99_ns": 257288.88,
     "iqr_ns": 3176.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-768+X25519__KeyGen__0__0",
@@ -2461,7 +2722,10 @@
     "p99_ns": 65265.0,
     "iqr_ns": 180.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-768+X25519__Encapsulate__0__0",
@@ -2489,7 +2753,10 @@
     "p99_ns": 118096.64,
     "iqr_ns": 221.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-768+X25519__Decapsulate__0__0",
@@ -2517,7 +2784,10 @@
     "p99_ns": 139138.08,
     "iqr_ns": 662.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-768+X25519__Roundtrip__0__0",
@@ -2545,7 +2815,10 @@
     "p99_ns": 349662.36,
     "iqr_ns": 3636.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-1024+X25519__KeyGen__0__0",
@@ -2573,7 +2846,10 @@
     "p99_ns": 96074.4,
     "iqr_ns": 822.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-1024+X25519__Encapsulate__0__0",
@@ -2601,7 +2877,10 @@
     "p99_ns": 138148.0,
     "iqr_ns": 271.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-1024+X25519__Decapsulate__0__0",
@@ -2629,7 +2908,10 @@
     "p99_ns": 170614.56,
     "iqr_ns": 2745.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-1024+X25519__Roundtrip__0__0",
@@ -2657,7 +2939,10 @@
     "p99_ns": 410664.2,
     "iqr_ns": 3487.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Encrypt__64__0",
@@ -2685,7 +2970,10 @@
     "p99_ns": 901.16,
     "iqr_ns": 20.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Decrypt__64__0",
@@ -2713,7 +3001,10 @@
     "p99_ns": 290.6,
     "iqr_ns": 11.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Encrypt__1024__0",
@@ -2741,7 +3032,10 @@
     "p99_ns": 1652.2,
     "iqr_ns": 50.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Decrypt__1024__0",
@@ -2769,7 +3063,10 @@
     "p99_ns": 940.64,
     "iqr_ns": 0.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Encrypt__65536__0",
@@ -2797,7 +3094,10 @@
     "p99_ns": 75242.76,
     "iqr_ns": 5560.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Decrypt__65536__0",
@@ -2825,7 +3125,10 @@
     "p99_ns": 45080.56,
     "iqr_ns": 20.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Encrypt__1048576__0",
@@ -2853,7 +3156,10 @@
     "p99_ns": 1470540.64,
     "iqr_ns": 349468.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Decrypt__1048576__0",
@@ -2881,7 +3187,10 @@
     "p99_ns": 1048513.44,
     "iqr_ns": 2494.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__AES-256-GCM__Encrypt__1048576__4096",
@@ -2909,7 +3218,10 @@
     "p99_ns": 1081130.04,
     "iqr_ns": 3075.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__AES-256-GCM__Decrypt__1048576__4096",
@@ -2937,7 +3249,10 @@
     "p99_ns": 1194892.4,
     "iqr_ns": 18214.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__AES-256-GCM__Encrypt__1048576__65536",
@@ -2965,7 +3280,10 @@
     "p99_ns": 808133.68,
     "iqr_ns": 44333.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__AES-256-GCM__Decrypt__1048576__65536",
@@ -2993,7 +3311,10 @@
     "p99_ns": 1209498.0,
     "iqr_ns": 29907.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__AES-256-GCM__Encrypt__1024__0",
@@ -3021,7 +3342,10 @@
     "p99_ns": 1931.2,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__AES-256-GCM__Decrypt__1024__0",
@@ -3049,7 +3373,10 @@
     "p99_ns": 1012.0,
     "iqr_ns": 40.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__AES-256-GCM__Encrypt__1048576__0",
@@ -3077,7 +3404,10 @@
     "p99_ns": 1713856.3599999999,
     "iqr_ns": 303362.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__AES-256-GCM__Decrypt__1048576__0",
@@ -3105,7 +3435,10 @@
     "p99_ns": 1028767.2,
     "iqr_ns": 2404.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Encrypt__64__0",
@@ -3133,7 +3466,10 @@
     "p99_ns": 2153.2,
     "iqr_ns": 70.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Decrypt__64__0",
@@ -3161,7 +3497,10 @@
     "p99_ns": 1618.6,
     "iqr_ns": 30.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Encrypt__1024__0",
@@ -3189,7 +3528,10 @@
     "p99_ns": 2911.16,
     "iqr_ns": 50.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Decrypt__1024__0",
@@ -3217,7 +3559,10 @@
     "p99_ns": 2074.0,
     "iqr_ns": 20.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Encrypt__65536__0",
@@ -3245,7 +3590,10 @@
     "p99_ns": 46356.72,
     "iqr_ns": 381.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Decrypt__65536__0",
@@ -3273,7 +3621,10 @@
     "p99_ns": 43805.2,
     "iqr_ns": 601.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Encrypt__1048576__0",
@@ -3301,7 +3652,10 @@
     "p99_ns": 1349802.1199999999,
     "iqr_ns": 345962.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Decrypt__1048576__0",
@@ -3329,7 +3683,10 @@
     "p99_ns": 985968.32,
     "iqr_ns": 14747.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__ChaCha20-Poly1305__Encrypt__1048576__4096",
@@ -3357,7 +3714,10 @@
     "p99_ns": 1006352.36,
     "iqr_ns": 24266.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__ChaCha20-Poly1305__Decrypt__1048576__4096",
@@ -3385,7 +3745,10 @@
     "p99_ns": 1458710.92,
     "iqr_ns": 25148.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__ChaCha20-Poly1305__Encrypt__1048576__65536",
@@ -3413,7 +3776,10 @@
     "p99_ns": 669322.8,
     "iqr_ns": 7844.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__ChaCha20-Poly1305__Decrypt__1048576__65536",
@@ -3441,7 +3807,10 @@
     "p99_ns": 1090527.08,
     "iqr_ns": 5189.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ChaCha20-Poly1305__Encrypt__1024__0",
@@ -3469,7 +3838,10 @@
     "p99_ns": 2995.0,
     "iqr_ns": 19.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ChaCha20-Poly1305__Decrypt__1024__0",
@@ -3497,7 +3869,10 @@
     "p99_ns": 2220.4,
     "iqr_ns": 20.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ChaCha20-Poly1305__Encrypt__1048576__0",
@@ -3525,7 +3900,10 @@
     "p99_ns": 1700465.1199999999,
     "iqr_ns": 288974.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ChaCha20-Poly1305__Decrypt__1048576__0",
@@ -3553,7 +3931,10 @@
     "p99_ns": 1039244.08,
     "iqr_ns": 8787.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Encrypt__64__0",
@@ -3581,7 +3962,10 @@
     "p99_ns": 2264.16,
     "iqr_ns": 60.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Decrypt__64__0",
@@ -3609,7 +3993,10 @@
     "p99_ns": 1652.2,
     "iqr_ns": 50.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Encrypt__1024__0",
@@ -3637,7 +4024,10 @@
     "p99_ns": 2924.2,
     "iqr_ns": 19.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Decrypt__1024__0",
@@ -3665,7 +4055,10 @@
     "p99_ns": 2203.2,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Encrypt__65536__0",
@@ -3693,7 +4086,10 @@
     "p99_ns": 46225.76,
     "iqr_ns": 861.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Decrypt__65536__0",
@@ -3721,7 +4117,10 @@
     "p99_ns": 44110.16,
     "iqr_ns": 131.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Encrypt__1048576__0",
@@ -3749,7 +4148,10 @@
     "p99_ns": 1245394.64,
     "iqr_ns": 324491.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Decrypt__1048576__0",
@@ -3777,7 +4179,10 @@
     "p99_ns": 959317.5599999999,
     "iqr_ns": 11541.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__XChaCha20-Poly1305__Encrypt__1048576__4096",
@@ -3805,7 +4210,10 @@
     "p99_ns": 1006387.56,
     "iqr_ns": 21931.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__XChaCha20-Poly1305__Decrypt__1048576__4096",
@@ -3833,7 +4241,10 @@
     "p99_ns": 1455027.88,
     "iqr_ns": 8686.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__XChaCha20-Poly1305__Encrypt__1048576__65536",
@@ -3861,7 +4272,10 @@
     "p99_ns": 649227.24,
     "iqr_ns": 3276.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__XChaCha20-Poly1305__Decrypt__1048576__65536",
@@ -3889,7 +4303,10 @@
     "p99_ns": 1175689.88,
     "iqr_ns": 13465.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__XChaCha20-Poly1305__Encrypt__1024__0",
@@ -3917,7 +4334,10 @@
     "p99_ns": 3183.2,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__XChaCha20-Poly1305__Decrypt__1024__0",
@@ -3945,7 +4365,10 @@
     "p99_ns": 2291.6,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__XChaCha20-Poly1305__Encrypt__1048576__0",
@@ -3973,7 +4396,10 @@
     "p99_ns": 1662688.84,
     "iqr_ns": 297741.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__XChaCha20-Poly1305__Decrypt__1048576__0",
@@ -4001,7 +4427,10 @@
     "p99_ns": 1006885.0,
     "iqr_ns": 6361.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hkdf__HKDF-SHA256__Derive__32__0",
@@ -4029,7 +4458,10 @@
     "p99_ns": 480.6,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hkdf__HKDF-SHA384__Derive__32__0",
@@ -4057,7 +4489,10 @@
     "p99_ns": 1951.6,
     "iqr_ns": 11.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hkdf__HKDF-SHA512__Derive__32__0",
@@ -4085,7 +4520,10 @@
     "p99_ns": 1903.96,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-224__Digest__1024__0",
@@ -4113,7 +4551,10 @@
     "p99_ns": 601.0,
     "iqr_ns": 9.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-224__Digest__1048576__0",
@@ -4141,7 +4582,10 @@
     "p99_ns": 525436.4,
     "iqr_ns": 4139.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-256__Digest__1024__0",
@@ -4169,7 +4613,10 @@
     "p99_ns": 591.0,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-256__Digest__1048576__0",
@@ -4197,7 +4644,10 @@
     "p99_ns": 526925.52,
     "iqr_ns": 5130.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-384__Digest__1024__0",
@@ -4225,7 +4675,10 @@
     "p99_ns": 1832.64,
     "iqr_ns": 31.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-384__Digest__1048576__0",
@@ -4253,7 +4706,10 @@
     "p99_ns": 1581872.16,
     "iqr_ns": 9648.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512__Digest__1024__0",
@@ -4281,7 +4737,10 @@
     "p99_ns": 1938.24,
     "iqr_ns": 21.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512__Digest__1048576__0",
@@ -4309,7 +4768,10 @@
     "p99_ns": 1569146.92,
     "iqr_ns": 3366.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512-224__Digest__1024__0",
@@ -4337,7 +4799,10 @@
     "p99_ns": 1813.96,
     "iqr_ns": 20.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512-224__Digest__1048576__0",
@@ -4365,7 +4830,10 @@
     "p99_ns": 1569062.12,
     "iqr_ns": 4037.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512-256__Digest__1024__0",
@@ -4393,7 +4861,10 @@
     "p99_ns": 1842.36,
     "iqr_ns": 19.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512-256__Digest__1048576__0",
@@ -4421,7 +4892,10 @@
     "p99_ns": 1579689.72,
     "iqr_ns": 10079.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-224__Digest__1024__0",
@@ -4449,7 +4923,10 @@
     "p99_ns": 2584.96,
     "iqr_ns": 19.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-224__Digest__1048576__0",
@@ -4477,7 +4954,10 @@
     "p99_ns": 2291019.96,
     "iqr_ns": 1152.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-256__Digest__1024__0",
@@ -4505,7 +4985,10 @@
     "p99_ns": 2604.2,
     "iqr_ns": 0.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-256__Digest__1048576__0",
@@ -4533,7 +5016,10 @@
     "p99_ns": 2438831.88,
     "iqr_ns": 15879.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-384__Digest__1024__0",
@@ -4561,7 +5047,10 @@
     "p99_ns": 3253.2,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-384__Digest__1048576__0",
@@ -4589,7 +5078,10 @@
     "p99_ns": 3176469.72,
     "iqr_ns": 12755.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-512__Digest__1024__0",
@@ -4617,7 +5109,10 @@
     "p99_ns": 4865.0,
     "iqr_ns": 10.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-512__Digest__1048576__0",
@@ -4645,7 +5140,10 @@
     "p99_ns": 4582120.72,
     "iqr_ns": 110067.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHAKE128__Digest__1024__0",
@@ -4673,7 +5171,10 @@
     "p99_ns": 2603.64,
     "iqr_ns": 20.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHAKE128__Digest__1048576__0",
@@ -4701,7 +5202,10 @@
     "p99_ns": 1989909.56,
     "iqr_ns": 13526.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHAKE256__Digest__1024__0",
@@ -4729,7 +5233,10 @@
     "p99_ns": 2953.6,
     "iqr_ns": 11.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHAKE256__Digest__1048576__0",
@@ -4757,7 +5264,10 @@
     "p99_ns": 2452672.44,
     "iqr_ns": 12183.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "messaging__Sign-then-Encrypt-v3__Protect__1024__0",
@@ -4785,7 +5295,10 @@
     "p99_ns": 1454270.04,
     "iqr_ns": 563240.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "messaging__Sign-then-Encrypt-v3__Open__1024__0",
@@ -4813,7 +5326,10 @@
     "p99_ns": 306006.2,
     "iqr_ns": 4528.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "messaging__Encrypt-then-Sign-v3__Protect__1024__0",
@@ -4841,7 +5357,10 @@
     "p99_ns": 1234611.48,
     "iqr_ns": 156865.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "messaging__Encrypt-then-Sign-v3__Open__1024__0",
@@ -4869,7 +5388,10 @@
     "p99_ns": 291120.0,
     "iqr_ns": 2745.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ML-DSA-65__Sign__1024__0",
@@ -4897,7 +5419,10 @@
     "p99_ns": 1191529.64,
     "iqr_ns": 495874.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ML-DSA-65__SignDeterministic__1024__0",
@@ -4925,7 +5450,10 @@
     "p99_ns": 1530743.96,
     "iqr_ns": 11251.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ML-DSA-65__SignPrehashed__1024__0",
@@ -4953,7 +5481,10 @@
     "p99_ns": 868254.2,
     "iqr_ns": 166754.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__OS-CSPRNG__Generate__32__0",
@@ -4981,7 +5512,10 @@
     "p99_ns": 621.96,
     "iqr_ns": 30.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__HKDF-SHA256__DeriveBytes__32__0",
@@ -5009,7 +5543,10 @@
     "p99_ns": 470.2,
     "iqr_ns": 0.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__ML-KEM-768__DeriveKeyPair__0__0",
@@ -5037,7 +5574,10 @@
     "p99_ns": 49557.16,
     "iqr_ns": 952.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__ML-DSA-65__DeriveKeyPair__0__0",
@@ -5065,7 +5605,10 @@
     "p99_ns": 242823.52,
     "iqr_ns": 2815.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__SLH-DSA-SHAKE-128f__DeriveKeyPair__0__0",
@@ -5093,7 +5636,10 @@
     "p99_ns": 3058848.16,
     "iqr_ns": 7785.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__KeyGen__0__0",
@@ -5121,7 +5667,10 @@
     "p99_ns": 65040.12,
     "iqr_ns": 3126.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__Encapsulate__0__0",
@@ -5149,7 +5698,10 @@
     "p99_ns": 63040.48,
     "iqr_ns": 2906.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__Decapsulate__0__0",
@@ -5177,7 +5729,10 @@
     "p99_ns": 75183.96,
     "iqr_ns": 2234.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__Roundtrip__0__0",
@@ -5205,7 +5760,10 @@
     "p99_ns": 228432.48,
     "iqr_ns": 5681.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-512__SeededKeyGen__0__0",
@@ -5233,7 +5791,10 @@
     "p99_ns": 79346.2,
     "iqr_ns": 1383.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__KeyGen__0__0",
@@ -5261,7 +5822,10 @@
     "p99_ns": 98459.48,
     "iqr_ns": 6243.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__Encapsulate__0__0",
@@ -5289,7 +5853,10 @@
     "p99_ns": 85417.0,
     "iqr_ns": 2585.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__Decapsulate__0__0",
@@ -5317,7 +5884,10 @@
     "p99_ns": 102017.16,
     "iqr_ns": 1903.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__Roundtrip__0__0",
@@ -5345,7 +5915,10 @@
     "p99_ns": 620474.48,
     "iqr_ns": 6162.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-768__SeededKeyGen__0__0",
@@ -5373,7 +5946,10 @@
     "p99_ns": 77418.28,
     "iqr_ns": 502.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__KeyGen__0__0",
@@ -5401,7 +5977,10 @@
     "p99_ns": 116905.76,
     "iqr_ns": 2254.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__Encapsulate__0__0",
@@ -5429,7 +6008,10 @@
     "p99_ns": 103419.96,
     "iqr_ns": 1944.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__Decapsulate__0__0",
@@ -5457,7 +6039,10 @@
     "p99_ns": 133051.8,
     "iqr_ns": 1463.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__Roundtrip__0__0",
@@ -5485,7 +6070,10 @@
     "p99_ns": 358963.0,
     "iqr_ns": 8546.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "kem__ML-KEM-1024__SeededKeyGen__0__0",
@@ -5513,7 +6101,10 @@
     "p99_ns": 100482.72,
     "iqr_ns": 1873.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-44__KeyGen__1024__0",
@@ -5541,7 +6132,10 @@
     "p99_ns": 201960.36,
     "iqr_ns": 963.0,
     "signature_bytes": 2420,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-44__Sign__1024__0",
@@ -5569,7 +6163,10 @@
     "p99_ns": 565245.52,
     "iqr_ns": 151686.0,
     "signature_bytes": 2420,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-44__Verify__1024__0",
@@ -5597,7 +6194,10 @@
     "p99_ns": 127694.56,
     "iqr_ns": 2845.0,
     "signature_bytes": 2420,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-44__Roundtrip__1024__0",
@@ -5625,7 +6225,10 @@
     "p99_ns": 744477.16,
     "iqr_ns": 67676.0,
     "signature_bytes": 2420,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__KeyGen__1024__0",
@@ -5653,7 +6256,10 @@
     "p99_ns": 319138.6,
     "iqr_ns": 12133.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__Sign__1024__0",
@@ -5681,7 +6287,10 @@
     "p99_ns": 759544.24,
     "iqr_ns": 171212.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__Verify__1024__0",
@@ -5709,7 +6318,10 @@
     "p99_ns": 181679.96,
     "iqr_ns": 641.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__Roundtrip__1024__0",
@@ -5737,7 +6349,10 @@
     "p99_ns": 1834919.2,
     "iqr_ns": 362784.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-87__KeyGen__1024__0",
@@ -5765,7 +6380,10 @@
     "p99_ns": 642644.5599999999,
     "iqr_ns": 6442.0,
     "signature_bytes": 4627,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-87__Sign__1024__0",
@@ -5793,7 +6411,10 @@
     "p99_ns": 1713403.92,
     "iqr_ns": 913640.0,
     "signature_bytes": 4627,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-87__Verify__1024__0",
@@ -5821,7 +6442,10 @@
     "p99_ns": 301880.64,
     "iqr_ns": 4599.0,
     "signature_bytes": 4627,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-87__Roundtrip__1024__0",
@@ -5849,7 +6473,10 @@
     "p99_ns": 2549628.4,
     "iqr_ns": 262774.0,
     "signature_bytes": 4627,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128f__KeyGen__1024__0",
@@ -5877,7 +6504,10 @@
     "p99_ns": 486446.84,
     "iqr_ns": 260.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128f__Sign__1024__0",
@@ -5905,7 +6535,10 @@
     "p99_ns": 11390226.4,
     "iqr_ns": 195008.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128f__Verify__1024__0",
@@ -5933,7 +6566,10 @@
     "p99_ns": 719537.92,
     "iqr_ns": 7444.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128f__Roundtrip__1024__0",
@@ -5961,7 +6597,10 @@
     "p99_ns": 12676953.84,
     "iqr_ns": 117872.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128s__KeyGen__1024__0",
@@ -5989,7 +6628,10 @@
     "p99_ns": 29270044.12,
     "iqr_ns": 253939.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128s__Sign__1024__0",
@@ -6017,7 +6659,10 @@
     "p99_ns": 256272958.08,
     "iqr_ns": 2442190.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128s__Verify__1024__0",
@@ -6045,7 +6690,10 @@
     "p99_ns": 276722.68,
     "iqr_ns": 3627.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-128s__Roundtrip__1024__0",
@@ -6073,7 +6721,10 @@
     "p99_ns": 282266427.76,
     "iqr_ns": 1313212.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192f__KeyGen__1024__0",
@@ -6101,7 +6752,10 @@
     "p99_ns": 796167.2,
     "iqr_ns": 1002.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192f__Sign__1024__0",
@@ -6129,7 +6783,10 @@
     "p99_ns": 24617924.36,
     "iqr_ns": 362222.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192f__Verify__1024__0",
@@ -6157,7 +6814,10 @@
     "p99_ns": 1308654.96,
     "iqr_ns": 3977.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192f__Roundtrip__1024__0",
@@ -6185,7 +6845,10 @@
     "p99_ns": 27566960.88,
     "iqr_ns": 639403.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192s__KeyGen__1024__0",
@@ -6213,7 +6876,10 @@
     "p99_ns": 48851599.6,
     "iqr_ns": 800888.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192s__Sign__1024__0",
@@ -6241,7 +6907,10 @@
     "p99_ns": 601613013.92,
     "iqr_ns": 561938.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192s__Verify__1024__0",
@@ -6269,7 +6938,10 @@
     "p99_ns": 514109.12,
     "iqr_ns": 19126.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-192s__Roundtrip__1024__0",
@@ -6297,7 +6969,10 @@
     "p99_ns": 662200887.08,
     "iqr_ns": 2162934.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256f__KeyGen__1024__0",
@@ -6325,7 +7000,10 @@
     "p99_ns": 2001736.56,
     "iqr_ns": 11632.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256f__Sign__1024__0",
@@ -6353,7 +7031,10 @@
     "p99_ns": 49791531.92,
     "iqr_ns": 513307.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256f__Verify__1024__0",
@@ -6381,7 +7062,10 @@
     "p99_ns": 1371044.32,
     "iqr_ns": 10699.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256f__Roundtrip__1024__0",
@@ -6409,7 +7093,10 @@
     "p99_ns": 53207691.52,
     "iqr_ns": 676363.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256s__KeyGen__1024__0",
@@ -6437,7 +7124,10 @@
     "p99_ns": 30803467.88,
     "iqr_ns": 634134.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256s__Sign__1024__0",
@@ -6465,7 +7155,10 @@
     "p99_ns": 557879590.44,
     "iqr_ns": 2018943.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256s__Verify__1024__0",
@@ -6493,7 +7186,10 @@
     "p99_ns": 746170.56,
     "iqr_ns": 290.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHA2-256s__Roundtrip__1024__0",
@@ -6521,7 +7217,10 @@
     "p99_ns": 596221217.96,
     "iqr_ns": 989643.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__KeyGen__1024__0",
@@ -6549,7 +7248,10 @@
     "p99_ns": 3110902.52,
     "iqr_ns": 18525.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__Sign__1024__0",
@@ -6577,7 +7279,10 @@
     "p99_ns": 74563179.56,
     "iqr_ns": 332957.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__Verify__1024__0",
@@ -6605,7 +7310,10 @@
     "p99_ns": 4235048.2,
     "iqr_ns": 10901.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__Roundtrip__1024__0",
@@ -6633,7 +7341,10 @@
     "p99_ns": 81785826.48,
     "iqr_ns": 165202.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128s__KeyGen__1024__0",
@@ -6661,7 +7372,10 @@
     "p99_ns": 193466210.36,
     "iqr_ns": 202782.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128s__Sign__1024__0",
@@ -6689,7 +7403,10 @@
     "p99_ns": 1669568428.76,
     "iqr_ns": 1120682.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128s__Verify__1024__0",
@@ -6717,7 +7434,10 @@
     "p99_ns": 1557809.04,
     "iqr_ns": 8927.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128s__Roundtrip__1024__0",
@@ -6745,7 +7465,10 @@
     "p99_ns": 1876698608.48,
     "iqr_ns": 5769883.0,
     "signature_bytes": 7856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192f__KeyGen__1024__0",
@@ -6773,7 +7496,10 @@
     "p99_ns": 4481602.92,
     "iqr_ns": 21561.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192f__Sign__1024__0",
@@ -6801,7 +7527,10 @@
     "p99_ns": 119545179.24,
     "iqr_ns": 156284.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192f__Verify__1024__0",
@@ -6829,7 +7558,10 @@
     "p99_ns": 6166808.92,
     "iqr_ns": 114595.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192f__Roundtrip__1024__0",
@@ -6857,7 +7589,10 @@
     "p99_ns": 130069976.64,
     "iqr_ns": 350800.0,
     "signature_bytes": 35664,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192s__KeyGen__1024__0",
@@ -6885,7 +7620,10 @@
     "p99_ns": 284723973.28,
     "iqr_ns": 369245.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192s__Sign__1024__0",
@@ -6913,7 +7651,10 @@
     "p99_ns": 2863462674.32,
     "iqr_ns": 11079246.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192s__Verify__1024__0",
@@ -6941,7 +7682,10 @@
     "p99_ns": 2129212.32,
     "iqr_ns": 9739.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-192s__Roundtrip__1024__0",
@@ -6969,7 +7713,10 @@
     "p99_ns": 3125447797.36,
     "iqr_ns": 2256244.0,
     "signature_bytes": 16224,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256f__KeyGen__1024__0",
@@ -6997,7 +7744,10 @@
     "p99_ns": 11773447.52,
     "iqr_ns": 9508.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256f__Sign__1024__0",
@@ -7025,7 +7775,10 @@
     "p99_ns": 249319009.52,
     "iqr_ns": 894465.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256f__Verify__1024__0",
@@ -7053,7 +7806,10 @@
     "p99_ns": 6534203.76,
     "iqr_ns": 21832.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256f__Roundtrip__1024__0",
@@ -7081,7 +7837,10 @@
     "p99_ns": 266879175.92,
     "iqr_ns": 540498.0,
     "signature_bytes": 49856,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256s__KeyGen__1024__0",
@@ -7109,7 +7868,10 @@
     "p99_ns": 187912165.72,
     "iqr_ns": 1080675.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256s__Sign__1024__0",
@@ -7137,7 +7899,10 @@
     "p99_ns": 2450587389.16,
     "iqr_ns": 4542402.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256s__Verify__1024__0",
@@ -7165,7 +7930,10 @@
     "p99_ns": 3211672.72,
     "iqr_ns": 29636.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-256s__Roundtrip__1024__0",
@@ -7193,7 +7961,10 @@
     "p99_ns": 2631756300.72,
     "iqr_ns": 1523924.0,
     "signature_bytes": 29792,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__SeededKeyGen__1024__0",
@@ -7221,7 +7992,10 @@
     "p99_ns": 324966.4,
     "iqr_ns": 8776.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__SignDeterministic__1024__0",
@@ -7249,7 +8023,10 @@
     "p99_ns": 312669.04,
     "iqr_ns": 3888.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__SignPrehashed__1024__0",
@@ -7277,7 +8054,10 @@
     "p99_ns": 3121593.8,
     "iqr_ns": 302319.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__ML-DSA-65__VerifyPrehashed__1024__0",
@@ -7305,7 +8085,10 @@
     "p99_ns": 190851.68,
     "iqr_ns": 1754.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__SeededKeyGen__1024__0",
@@ -7333,7 +8116,10 @@
     "p99_ns": 3081602.64,
     "iqr_ns": 75833.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__SignDeterministic__1024__0",
@@ -7361,7 +8147,10 @@
     "p99_ns": 74130149.72,
     "iqr_ns": 190007.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__SignPrehashed__1024__0",
@@ -7389,7 +8178,10 @@
     "p99_ns": 74187853.44,
     "iqr_ns": 70503.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "signature__SLH-DSA-SHAKE-128f__VerifyPrehashed__1024__0",
@@ -7417,7 +8209,10 @@
     "p99_ns": 4367938.12,
     "iqr_ns": 11992.0,
     "signature_bytes": 17088,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-512+X25519__KeyGen__0__0",
@@ -7445,7 +8240,10 @@
     "p99_ns": 84038.96,
     "iqr_ns": 6442.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-512+X25519__Encapsulate__0__0",
@@ -7473,7 +8271,10 @@
     "p99_ns": 149491.8,
     "iqr_ns": 3907.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-512+X25519__Decapsulate__0__0",
@@ -7501,7 +8302,10 @@
     "p99_ns": 146478.48,
     "iqr_ns": 1002.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-512+X25519__Roundtrip__0__0",
@@ -7529,7 +8333,10 @@
     "p99_ns": 389821.76,
     "iqr_ns": 2996.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-768+X25519__KeyGen__0__0",
@@ -7557,7 +8364,10 @@
     "p99_ns": 98700.28,
     "iqr_ns": 2134.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-768+X25519__Encapsulate__0__0",
@@ -7585,7 +8395,10 @@
     "p99_ns": 153642.2,
     "iqr_ns": 1192.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-768+X25519__Decapsulate__0__0",
@@ -7613,7 +8426,10 @@
     "p99_ns": 171071.56,
     "iqr_ns": 3586.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-768+X25519__Roundtrip__0__0",
@@ -7641,7 +8457,10 @@
     "p99_ns": 421891.2,
     "iqr_ns": 5370.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-1024+X25519__KeyGen__0__0",
@@ -7669,7 +8488,10 @@
     "p99_ns": 128004.96,
     "iqr_ns": 3587.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-1024+X25519__Encapsulate__0__0",
@@ -7697,7 +8519,10 @@
     "p99_ns": 174952.36,
     "iqr_ns": 2725.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-1024+X25519__Decapsulate__0__0",
@@ -7725,7 +8550,10 @@
     "p99_ns": 208933.72,
     "iqr_ns": 4108.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hybrid__ML-KEM-1024+X25519__Roundtrip__0__0",
@@ -7753,7 +8581,10 @@
     "p99_ns": 521076.92,
     "iqr_ns": 6963.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Encrypt__64__0",
@@ -7781,7 +8612,10 @@
     "p99_ns": 21105.2,
     "iqr_ns": 351.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Decrypt__64__0",
@@ -7809,7 +8643,10 @@
     "p99_ns": 20687.76,
     "iqr_ns": 361.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Encrypt__1024__0",
@@ -7837,7 +8674,10 @@
     "p99_ns": 30724.079999999998,
     "iqr_ns": 1342.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Decrypt__1024__0",
@@ -7865,7 +8705,10 @@
     "p99_ns": 25049.4,
     "iqr_ns": 352.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Encrypt__65536__0",
@@ -7893,7 +8736,10 @@
     "p99_ns": 268279.88,
     "iqr_ns": 4959.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Decrypt__65536__0",
@@ -7921,7 +8767,10 @@
     "p99_ns": 254144.36,
     "iqr_ns": 1702.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Encrypt__1048576__0",
@@ -7949,7 +8798,10 @@
     "p99_ns": 4802879.32,
     "iqr_ns": 127841.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__AES-256-GCM__Decrypt__1048576__0",
@@ -7977,7 +8829,10 @@
     "p99_ns": 5660574.48,
     "iqr_ns": 487939.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__AES-256-GCM__Encrypt__1048576__4096",
@@ -8005,7 +8860,10 @@
     "p99_ns": 5871864.36,
     "iqr_ns": 219855.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__AES-256-GCM__Decrypt__1048576__4096",
@@ -8033,7 +8891,10 @@
     "p99_ns": 4722914.24,
     "iqr_ns": 239120.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__AES-256-GCM__Encrypt__1048576__65536",
@@ -8061,7 +8922,10 @@
     "p99_ns": 4981301.44,
     "iqr_ns": 197522.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__AES-256-GCM__Decrypt__1048576__65536",
@@ -8089,7 +8953,10 @@
     "p99_ns": 5452541.52,
     "iqr_ns": 108654.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__AES-256-GCM__Encrypt__1024__0",
@@ -8117,7 +8984,10 @@
     "p99_ns": 26775.56,
     "iqr_ns": 400.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__AES-256-GCM__Decrypt__1024__0",
@@ -8145,7 +9015,10 @@
     "p99_ns": 24786.0,
     "iqr_ns": 400.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__AES-256-GCM__Encrypt__1048576__0",
@@ -8173,7 +9046,10 @@
     "p99_ns": 5668098.8,
     "iqr_ns": 81143.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__AES-256-GCM__Decrypt__1048576__0",
@@ -8201,7 +9077,10 @@
     "p99_ns": 5308308.92,
     "iqr_ns": 381709.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Encrypt__64__0",
@@ -8229,7 +9108,10 @@
     "p99_ns": 21869.96,
     "iqr_ns": 381.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Decrypt__64__0",
@@ -8257,7 +9139,10 @@
     "p99_ns": 20987.0,
     "iqr_ns": 420.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Encrypt__1024__0",
@@ -8285,7 +9170,10 @@
     "p99_ns": 25506.76,
     "iqr_ns": 210.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Decrypt__1024__0",
@@ -8313,7 +9201,10 @@
     "p99_ns": 24222.8,
     "iqr_ns": 130.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Encrypt__65536__0",
@@ -8341,7 +9232,10 @@
     "p99_ns": 272122.76,
     "iqr_ns": 3536.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Decrypt__65536__0",
@@ -8369,7 +9263,10 @@
     "p99_ns": 260239.0,
     "iqr_ns": 862.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Encrypt__1048576__0",
@@ -8397,7 +9294,10 @@
     "p99_ns": 5168213.6,
     "iqr_ns": 392048.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__ChaCha20-Poly1305__Decrypt__1048576__0",
@@ -8425,7 +9325,10 @@
     "p99_ns": 5538974.12,
     "iqr_ns": 151697.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__ChaCha20-Poly1305__Encrypt__1048576__4096",
@@ -8453,7 +9356,10 @@
     "p99_ns": 5081664.92,
     "iqr_ns": 143340.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__ChaCha20-Poly1305__Decrypt__1048576__4096",
@@ -8481,7 +9387,10 @@
     "p99_ns": 5131170.64,
     "iqr_ns": 211218.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__ChaCha20-Poly1305__Encrypt__1048576__65536",
@@ -8509,7 +9418,10 @@
     "p99_ns": 5280551.4,
     "iqr_ns": 611732.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__ChaCha20-Poly1305__Decrypt__1048576__65536",
@@ -8537,7 +9449,10 @@
     "p99_ns": 4800031.36,
     "iqr_ns": 149322.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ChaCha20-Poly1305__Encrypt__1024__0",
@@ -8565,7 +9480,10 @@
     "p99_ns": 28544.0,
     "iqr_ns": 692.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ChaCha20-Poly1305__Decrypt__1024__0",
@@ -8593,7 +9511,10 @@
     "p99_ns": 26934.2,
     "iqr_ns": 171.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ChaCha20-Poly1305__Encrypt__1048576__0",
@@ -8621,7 +9542,10 @@
     "p99_ns": 5007223.56,
     "iqr_ns": 227258.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ChaCha20-Poly1305__Decrypt__1048576__0",
@@ -8649,7 +9573,10 @@
     "p99_ns": 12242304.32,
     "iqr_ns": 548202.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Encrypt__64__0",
@@ -8677,7 +9604,10 @@
     "p99_ns": 21787.4,
     "iqr_ns": 592.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Decrypt__64__0",
@@ -8705,7 +9635,10 @@
     "p99_ns": 58034.44,
     "iqr_ns": 2124.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Encrypt__1024__0",
@@ -8733,7 +9666,10 @@
     "p99_ns": 25595.6,
     "iqr_ns": 581.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Decrypt__1024__0",
@@ -8761,7 +9697,10 @@
     "p99_ns": 31461.079999999998,
     "iqr_ns": 1061.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Encrypt__65536__0",
@@ -8789,7 +9728,10 @@
     "p99_ns": 281914.52,
     "iqr_ns": 17032.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Decrypt__65536__0",
@@ -8817,7 +9759,10 @@
     "p99_ns": 254401.76,
     "iqr_ns": 3226.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Encrypt__1048576__0",
@@ -8845,7 +9790,10 @@
     "p99_ns": 4993689.2,
     "iqr_ns": 48592.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "aead__XChaCha20-Poly1305__Decrypt__1048576__0",
@@ -8873,7 +9821,10 @@
     "p99_ns": 4645157.08,
     "iqr_ns": 129193.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__XChaCha20-Poly1305__Encrypt__1048576__4096",
@@ -8901,7 +9852,10 @@
     "p99_ns": 5269231.32,
     "iqr_ns": 336924.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__XChaCha20-Poly1305__Decrypt__1048576__4096",
@@ -8929,7 +9883,10 @@
     "p99_ns": 5720732.56,
     "iqr_ns": 337165.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__XChaCha20-Poly1305__Encrypt__1048576__65536",
@@ -8957,7 +9914,10 @@
     "p99_ns": 4719253.72,
     "iqr_ns": 168117.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "stream__XChaCha20-Poly1305__Decrypt__1048576__65536",
@@ -8985,7 +9945,10 @@
     "p99_ns": 5048067.84,
     "iqr_ns": 270870.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__XChaCha20-Poly1305__Encrypt__1024__0",
@@ -9013,7 +9976,10 @@
     "p99_ns": 27874.16,
     "iqr_ns": 651.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__XChaCha20-Poly1305__Decrypt__1024__0",
@@ -9041,7 +10007,10 @@
     "p99_ns": 27233.52,
     "iqr_ns": 641.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__XChaCha20-Poly1305__Encrypt__1048576__0",
@@ -9069,7 +10038,10 @@
     "p99_ns": 5530579.4,
     "iqr_ns": 127981.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__XChaCha20-Poly1305__Decrypt__1048576__0",
@@ -9097,7 +10069,10 @@
     "p99_ns": 4781948.56,
     "iqr_ns": 555917.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hkdf__HKDF-SHA256__Derive__32__0",
@@ -9125,7 +10100,10 @@
     "p99_ns": 30704.36,
     "iqr_ns": 7904.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hkdf__HKDF-SHA384__Derive__32__0",
@@ -9153,7 +10131,10 @@
     "p99_ns": 28596.0,
     "iqr_ns": 211.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hkdf__HKDF-SHA512__Derive__32__0",
@@ -9181,7 +10162,10 @@
     "p99_ns": 20693.36,
     "iqr_ns": 70.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-224__Digest__1024__0",
@@ -9209,7 +10193,10 @@
     "p99_ns": 20003.8,
     "iqr_ns": 39.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-224__Digest__1048576__0",
@@ -9237,7 +10224,10 @@
     "p99_ns": 1974476.8,
     "iqr_ns": 4208.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-256__Digest__1024__0",
@@ -9265,7 +10255,10 @@
     "p99_ns": 21205.96,
     "iqr_ns": 631.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-256__Digest__1048576__0",
@@ -9293,7 +10286,10 @@
     "p99_ns": 1970591.84,
     "iqr_ns": 5911.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-384__Digest__1024__0",
@@ -9321,7 +10317,10 @@
     "p99_ns": 20386.96,
     "iqr_ns": 401.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-384__Digest__1048576__0",
@@ -9349,7 +10348,10 @@
     "p99_ns": 2981478.72,
     "iqr_ns": 13806.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512__Digest__1024__0",
@@ -9377,7 +10379,10 @@
     "p99_ns": 23504.72,
     "iqr_ns": 612.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512__Digest__1048576__0",
@@ -9405,7 +10410,10 @@
     "p99_ns": 3002674.2,
     "iqr_ns": 128262.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512-224__Digest__1024__0",
@@ -9433,7 +10441,10 @@
     "p99_ns": 22949.0,
     "iqr_ns": 371.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512-224__Digest__1048576__0",
@@ -9461,7 +10472,10 @@
     "p99_ns": 2992983.36,
     "iqr_ns": 38423.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512-256__Digest__1024__0",
@@ -9489,7 +10503,10 @@
     "p99_ns": 24112.6,
     "iqr_ns": 972.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA-512-256__Digest__1048576__0",
@@ -9517,7 +10534,10 @@
     "p99_ns": 2917869.24,
     "iqr_ns": 76966.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-224__Digest__1024__0",
@@ -9545,7 +10565,10 @@
     "p99_ns": 29396.08,
     "iqr_ns": 5260.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-224__Digest__1048576__0",
@@ -9573,7 +10596,10 @@
     "p99_ns": 3716929.08,
     "iqr_ns": 23414.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-256__Digest__1024__0",
@@ -9601,7 +10627,10 @@
     "p99_ns": 22906.6,
     "iqr_ns": 611.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-256__Digest__1048576__0",
@@ -9629,7 +10658,10 @@
     "p99_ns": 3865518.8,
     "iqr_ns": 26510.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-384__Digest__1024__0",
@@ -9657,7 +10689,10 @@
     "p99_ns": 23377.56,
     "iqr_ns": 79.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-384__Digest__1048576__0",
@@ -9685,7 +10720,10 @@
     "p99_ns": 4543949.0,
     "iqr_ns": 63129.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-512__Digest__1024__0",
@@ -9713,7 +10751,10 @@
     "p99_ns": 26125.72,
     "iqr_ns": 640.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHA3-512__Digest__1048576__0",
@@ -9741,7 +10782,10 @@
     "p99_ns": 5897528.8,
     "iqr_ns": 123281.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHAKE128__Digest__1024__0",
@@ -9769,7 +10813,10 @@
     "p99_ns": 21892.16,
     "iqr_ns": 140.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHAKE128__Digest__1048576__0",
@@ -9797,7 +10844,10 @@
     "p99_ns": 3366047.84,
     "iqr_ns": 5971.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHAKE256__Digest__1024__0",
@@ -9825,7 +10875,10 @@
     "p99_ns": 28497.24,
     "iqr_ns": 1502.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "hash__SHAKE256__Digest__1048576__0",
@@ -9853,7 +10906,10 @@
     "p99_ns": 3898684.32,
     "iqr_ns": 72596.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "messaging__Sign-then-Encrypt-v3__Protect__1024__0",
@@ -9881,7 +10937,10 @@
     "p99_ns": 1264853.96,
     "iqr_ns": 583730.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "messaging__Sign-then-Encrypt-v3__Open__1024__0",
@@ -9909,7 +10968,10 @@
     "p99_ns": 353688.56,
     "iqr_ns": 6311.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "messaging__Encrypt-then-Sign-v3__Protect__1024__0",
@@ -9937,7 +10999,10 @@
     "p99_ns": 963674.96,
     "iqr_ns": 271691.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "messaging__Encrypt-then-Sign-v3__Open__1024__0",
@@ -9965,7 +11030,10 @@
     "p99_ns": 350241.36,
     "iqr_ns": 5882.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ML-DSA-65__Sign__1024__0",
@@ -9993,7 +11061,10 @@
     "p99_ns": 1250162.76,
     "iqr_ns": 486517.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ML-DSA-65__SignDeterministic__1024__0",
@@ -10021,7 +11092,10 @@
     "p99_ns": 572625.56,
     "iqr_ns": 5020.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "native__ML-DSA-65__SignPrehashed__1024__0",
@@ -10049,7 +11123,10 @@
     "p99_ns": 1042298.28,
     "iqr_ns": 290788.0,
     "signature_bytes": 3309,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__OS-CSPRNG__Generate__32__0",
@@ -10077,7 +11154,10 @@
     "p99_ns": 18860.36,
     "iqr_ns": 160.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__HKDF-SHA256__DeriveBytes__32__0",
@@ -10105,7 +11185,10 @@
     "p99_ns": 20154.8,
     "iqr_ns": 1022.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__ML-KEM-768__DeriveKeyPair__0__0",
@@ -10133,7 +11216,10 @@
     "p99_ns": 74824.56,
     "iqr_ns": 2896.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__ML-DSA-65__DeriveKeyPair__0__0",
@@ -10161,7 +11247,10 @@
     "p99_ns": 293036.0,
     "iqr_ns": 4238.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   },
   {
     "id": "seed__SLH-DSA-SHAKE-128f__DeriveKeyPair__0__0",
@@ -10189,6 +11278,9 @@
     "p99_ns": 3058678.36,
     "iqr_ns": 8236.0,
     "signature_bytes": 0,
-    "status": "preliminary pilot"
+    "status": "preliminary pilot",
+    "p90_eligible": false,
+    "p95_eligible": false,
+    "p99_eligible": false
   }
 ]

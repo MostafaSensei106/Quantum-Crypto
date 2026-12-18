@@ -40,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1987572428;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1401842819;
 
 // Section: executor
 
@@ -1700,6 +1700,136 @@ fn wire__crate__api__benchmark_api__benchmark_slh_dsa_by_name_impl(
                     std::result::Result::Ok(output_ok)
                 })())
             }
+        },
+    )
+}
+fn wire__crate__api__benchmark_api__boundary_echo_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "boundary_echo",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_input = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::benchmark_api::boundary_echo(api_input))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__benchmark_api__boundary_echo_sync_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "boundary_echo_sync",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_input = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::benchmark_api::boundary_echo_sync(api_input))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__benchmark_api__boundary_noop_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "boundary_noop",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::benchmark_api::boundary_noop();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__benchmark_api__boundary_noop_sync_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "boundary_noop_sync",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>({
+                    crate::api::benchmark_api::boundary_noop_sync();
+                })?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -4560,223 +4690,229 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        34 => wire__crate__api__key_serialization_api__bytes_to_base64_impl(
+        34 => {
+            wire__crate__api__benchmark_api__boundary_echo_impl(port, ptr, rust_vec_len, data_len)
+        }
+        36 => {
+            wire__crate__api__benchmark_api__boundary_noop_impl(port, ptr, rust_vec_len, data_len)
+        }
+        38 => wire__crate__api__key_serialization_api__bytes_to_base64_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        35 => wire__crate__api__key_serialization_api__bytes_to_base64_url_safe_impl(
+        39 => wire__crate__api__key_serialization_api__bytes_to_base64_url_safe_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        36 => wire__crate__api__key_serialization_api__bytes_to_hex_impl(
+        40 => wire__crate__api__key_serialization_api__bytes_to_hex_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        37 => wire__crate__api__secure_messaging_api__decrypt_then_verify_impl(
+        41 => wire__crate__api__secure_messaging_api__decrypt_then_verify_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        38 => wire__crate__api__seed_keygen_api__derive_aead_key_from_seed_impl(
+        42 => wire__crate__api__seed_keygen_api__derive_aead_key_from_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        39 => wire__crate__api__seed_keygen_api__derive_key_from_seed_impl(
+        43 => wire__crate__api__seed_keygen_api__derive_key_from_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        40 => wire__crate__api__seed_keygen_api__derive_x25519_from_seed_impl(
+        44 => wire__crate__api__seed_keygen_api__derive_x25519_from_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        41 => {
+        45 => {
             wire__crate__api__dsa_api__dsa_keypair_from_seed_impl(port, ptr, rust_vec_len, data_len)
         }
-        42 => wire__crate__api__dsa_api__dsa_metadata_impl(port, ptr, rust_vec_len, data_len),
-        43 => wire__crate__api__dsa_api__dsa_public_key_impl(port, ptr, rust_vec_len, data_len),
-        44 => wire__crate__api__dsa_api__dsa_sign_impl(port, ptr, rust_vec_len, data_len),
-        45 => wire__crate__api__dsa_api__dsa_sign_prehashed_impl(port, ptr, rust_vec_len, data_len),
-        46 => {
+        46 => wire__crate__api__dsa_api__dsa_metadata_impl(port, ptr, rust_vec_len, data_len),
+        47 => wire__crate__api__dsa_api__dsa_public_key_impl(port, ptr, rust_vec_len, data_len),
+        48 => wire__crate__api__dsa_api__dsa_sign_impl(port, ptr, rust_vec_len, data_len),
+        49 => wire__crate__api__dsa_api__dsa_sign_prehashed_impl(port, ptr, rust_vec_len, data_len),
+        50 => {
             wire__crate__api__dsa_api__dsa_sign_with_options_impl(port, ptr, rust_vec_len, data_len)
         }
-        47 => wire__crate__api__dsa_api__dsa_verify_impl(port, ptr, rust_vec_len, data_len),
-        48 => {
+        51 => wire__crate__api__dsa_api__dsa_verify_impl(port, ptr, rust_vec_len, data_len),
+        52 => {
             wire__crate__api__dsa_api__dsa_verify_prehashed_impl(port, ptr, rust_vec_len, data_len)
         }
-        49 => wire__crate__api__dsa_api__dsa_verify_with_context_impl(
+        53 => wire__crate__api__dsa_api__dsa_verify_with_context_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        50 => wire__crate__api__secure_messaging_api__encrypt_then_sign_impl(
+        54 => wire__crate__api__secure_messaging_api__encrypt_then_sign_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        51 => {
+        55 => {
             wire__crate__api__dsa_api__generate_dsa_keypair_impl(port, ptr, rust_vec_len, data_len)
         }
-        52 => wire__crate__api__hybrid_kem_api__generate_hybrid_kem_keypair_impl(
+        56 => wire__crate__api__hybrid_kem_api__generate_hybrid_kem_keypair_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        53 => {
+        57 => {
             wire__crate__api__kem_api__generate_kem_keypair_impl(port, ptr, rust_vec_len, data_len)
         }
-        54 => wire__crate__api__seed_keygen_api__generate_master_seed_impl(
+        58 => wire__crate__api__seed_keygen_api__generate_master_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        55 => wire__crate__api__native_keys_api__generate_native_key_impl(
+        59 => wire__crate__api__native_keys_api__generate_native_key_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        56 => wire__crate__api__slh_dsa_api__generate_slh_dsa_keypair_impl(
+        60 => wire__crate__api__slh_dsa_api__generate_slh_dsa_keypair_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        57 => wire__crate__api__hash_api__hash_data_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__key_serialization_api__hex_to_bytes_impl(
+        61 => wire__crate__api__hash_api__hash_data_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__key_serialization_api__hex_to_bytes_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        59 => wire__crate__api__kdf_api__hkdf_derive_impl(port, ptr, rust_vec_len, data_len),
-        60 => wire__crate__api__kdf_api__hkdf_derive_multi_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__crate__api__kdf_api__hkdf_derive_multi_with_hash_impl(
+        63 => wire__crate__api__kdf_api__hkdf_derive_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__crate__api__kdf_api__hkdf_derive_multi_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__crate__api__kdf_api__hkdf_derive_multi_with_hash_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        62 => {
+        66 => {
             wire__crate__api__kdf_api__hkdf_derive_with_hash_impl(port, ptr, rust_vec_len, data_len)
         }
-        63 => wire__crate__api__hybrid_kem_api__hybrid_kem_decapsulate_impl(
+        67 => wire__crate__api__hybrid_kem_api__hybrid_kem_decapsulate_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        64 => wire__crate__api__hybrid_kem_api__hybrid_kem_encapsulate_impl(
+        68 => wire__crate__api__hybrid_kem_api__hybrid_kem_encapsulate_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        65 => wire__crate__api__native_keys_api__import_native_key_impl(
+        69 => wire__crate__api__native_keys_api__import_native_key_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        66 => wire__crate__api__kem_api__kem_decapsulate_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__crate__api__kem_api__kem_encapsulate_impl(port, ptr, rust_vec_len, data_len),
-        68 => {
+        70 => wire__crate__api__kem_api__kem_decapsulate_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__crate__api__kem_api__kem_encapsulate_impl(port, ptr, rust_vec_len, data_len),
+        72 => {
             wire__crate__api__kem_api__kem_keypair_from_seed_impl(port, ptr, rust_vec_len, data_len)
         }
-        69 => wire__crate__api__native_keys_api__native_encapsulate_impl(
+        73 => wire__crate__api__native_keys_api__native_encapsulate_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        70 => wire__crate__api__native_keys_api__native_key_from_seed_impl(
+        74 => wire__crate__api__native_keys_api__native_key_from_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        71 => wire__crate__api__benchmark_api__run_benchmark_suite_impl(
+        75 => wire__crate__api__benchmark_api__run_benchmark_suite_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        72 => wire__crate__api__secure_messaging_api__sign_then_encrypt_impl(
+        76 => wire__crate__api__secure_messaging_api__sign_then_encrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        73 => wire__crate__api__slh_dsa_api__slh_dsa_keypair_from_seed_impl(
+        77 => wire__crate__api__slh_dsa_api__slh_dsa_keypair_from_seed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        74 => {
+        78 => {
             wire__crate__api__slh_dsa_api__slh_dsa_metadata_impl(port, ptr, rust_vec_len, data_len)
         }
-        75 => wire__crate__api__slh_dsa_api__slh_dsa_public_key_impl(
+        79 => wire__crate__api__slh_dsa_api__slh_dsa_public_key_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        76 => wire__crate__api__slh_dsa_api__slh_dsa_sign_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__slh_dsa_api__slh_dsa_sign_prehashed_impl(
+        80 => wire__crate__api__slh_dsa_api__slh_dsa_sign_impl(port, ptr, rust_vec_len, data_len),
+        81 => wire__crate__api__slh_dsa_api__slh_dsa_sign_prehashed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        78 => wire__crate__api__slh_dsa_api__slh_dsa_sign_with_options_impl(
+        82 => wire__crate__api__slh_dsa_api__slh_dsa_sign_with_options_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        79 => wire__crate__api__slh_dsa_api__slh_dsa_verify_impl(port, ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__slh_dsa_api__slh_dsa_verify_prehashed_impl(
+        83 => wire__crate__api__slh_dsa_api__slh_dsa_verify_impl(port, ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__slh_dsa_api__slh_dsa_verify_prehashed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        81 => wire__crate__api__slh_dsa_api__slh_dsa_verify_with_context_impl(
+        85 => wire__crate__api__slh_dsa_api__slh_dsa_verify_with_context_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        82 => wire__crate__api__streaming_api__stream_aead_decrypt_impl(
+        86 => wire__crate__api__streaming_api__stream_aead_decrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        83 => wire__crate__api__streaming_api__stream_aead_encrypt_impl(
+        87 => wire__crate__api__streaming_api__stream_aead_encrypt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        84 => wire__crate__api__secure_messaging_api__verify_then_decrypt_impl(
+        88 => wire__crate__api__secure_messaging_api__verify_then_decrypt_impl(
             port,
             ptr,
             rust_vec_len,
@@ -4800,6 +4936,8 @@ fn pde_ffi_dispatcher_sync_impl(
 4 => wire__crate__api__native_keys_api__NativeEncapsulationDto_auto_accessor_set_ciphertext_impl(ptr, rust_vec_len, data_len),
 5 => wire__crate__api__native_keys_api__NativeEncapsulationDto_auto_accessor_set_shared_secret_impl(ptr, rust_vec_len, data_len),
 6 => wire__crate__api__native_keys_api__NativeEncapsulationDto_auto_accessor_set_x25519_ephemeral_pk_impl(ptr, rust_vec_len, data_len),
+35 => wire__crate__api__benchmark_api__boundary_echo_sync_impl(ptr, rust_vec_len, data_len),
+37 => wire__crate__api__benchmark_api__boundary_noop_sync_impl(ptr, rust_vec_len, data_len),
                         _ => unreachable!(),
                     }
 }

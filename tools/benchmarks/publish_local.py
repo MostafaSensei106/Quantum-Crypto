@@ -14,47 +14,20 @@ FAMILIES = {'kem': 'ML-KEM', 'signature': 'ML-DSA & SLH-DSA', 'hybrid': 'Hybrid 
 
 
 def section(rows):
+    from presentation import highlights, latency
     lines = [START, '', '## ⚡ Performance Benchmarks', '',
-        '**Quantum-Crypto 0.1.0 · AMD Ryzen 7 5800H · CachyOS Linux x86-64**', '',
-        'The campaign measures **182 workloads**, with **30 independent process runs per workload and execution path**. '
-        'Rust release and **Dart AOT / FFI** are measured separately. The tables below report the public Dart path; native results and raw observations accompany the dataset.', '',
-        '![Native and Dart AOT latency](.github/benchmarks/0.1.0/figures/latency-overview.svg)', '',
-        'Points show mean call latency; bars show **95% bootstrap confidence intervals over process means**. '
-        'The Rust and Dart paths include different orchestration work; their difference describes the measured call paths.', '',
-        '### 📊 Dart AOT / FFI Results', '',
-        'Latency values are in **µs**. **SD** describes the pooled call distribution. '
-        '**ops/s** comes from separate timed batches. Payload and chunk sizes are bytes (1 KiB = 1024 B; 1 MiB = 1048576 B).', '']
-    for family, title in FAMILIES.items():
-        lines += [f'<details>\n<summary><strong>{title}</strong></summary>', '',
-                  '| Algorithm · input / chunk | Operation | Mean ± SD | Mean 95% CI | p50 | p90 | p95 | p99 | ops/s |',
-                  '| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
-        for r in rows:
-            if r['layer'] != 'dart_aot' or r['family'] != family: continue
-            name = r['algorithm']
-            if r['size']: name += f" · {r['size']:,} B"
-            if r['chunk']: name += f" / {r['chunk']:,} B"
-            lo, hi = [v / 1000 for v in r['mean_ci95_ns']]
-            values = ' | '.join(f"{r[k] / 1000:,.3f}" for k in ('p50_ns', 'p90_ns', 'p95_ns', 'p99_ns'))
-            lines.append(f"| **{name}** | {r['operation']} | {r['mean_ns'] / 1000:,.3f} ± {r['sd_ns'] / 1000:,.3f} | [{lo:,.3f}, {hi:,.3f}] | {values} | {r['ops_per_second']:,.1f} |")
-        lines += ['', '</details>', '']
-    lines += ['### 📈 Throughput & Distributions', '',
-        '![AEAD throughput by payload size](.github/benchmarks/0.1.0/figures/aead-throughput.svg)', '',
-        'Three independent throughput batches per process include output consumption and cleanup. '
-        'Shading shows 95% confidence intervals; solid lines denote encryption and dashed lines decryption.', '',
-        '| Research artifacts | Files |', '| :--- | :--- |',
-        '| Complete statistics | [CSV](.github/benchmarks/0.1.0/summary.csv) · [JSON](.github/benchmarks/0.1.0/summary.json) · [Per-run CSV](.github/benchmarks/0.1.0/per-run.csv) |',
-        '| Full tables | [Rust release](.github/benchmarks/0.1.0/tables/rust.md) · [Dart AOT / FFI](.github/benchmarks/0.1.0/tables/dart_aot.md) |',
-        '| Paper text | [Experimental methodology](.github/benchmarks/0.1.0/paper-methodology.md) · [Results & captions](.github/benchmarks/0.1.0/paper-results.md) |',
-        '| LaTeX | [Rust](.github/benchmarks/0.1.0/tables/rust.tex) · [Dart AOT / FFI](.github/benchmarks/0.1.0/tables/dart_aot.tex) |',
-        '| Figures | [Vector PDF / SVG and 300 DPI PNG](.github/benchmarks/0.1.0/figures/) |',
-        '| Provenance | [Environment & source fingerprints](.github/benchmarks/0.1.0/manifest.json) · [Checksums](.github/benchmarks/0.1.0/checksums.json) · [Raw samples](.github/benchmarks/0.1.0/raw/) |', '',
-        'The full dataset also includes minimum/maximum, variance, coefficient of variation, p25/p75, IQR, '
-        'median absolute deviation, per-run sample counts, MiB/s for bulk workloads and separate absolute process peak RSS observations. '
-        'All measured samples are retained. Cases with the smallest sampling budget contain 600 calls across 30 runs; the methods describe percentile resolution and host conditions.', '',
-        '### 🔬 Reproduce the Campaign', '', '```bash',
-        'python3 tools/benchmarks/build.py', 'python3 tools/benchmarks/campaign.py all',
-        'python3 tools/benchmarks/analyze.py', 'python3 tools/benchmarks/publish_local.py', '```', '',
-        'See the [benchmark guide](tools/benchmarks/README.md) and [methodology](doc/benchmarks.md) for build requirements, resume behavior and statistical definitions.', '', '---', '', '']
+        '**0.1.0 · Ryzen 7 5800H · CachyOS Linux · Rust release and Dart AOT / FFI**', '',
+        'Each workload completed **30 independent process runs per path**. This summary selects 12 workloads in advance; the complete matrix and call boundaries are in the [benchmark report](doc/benchmarks.md).', '',
+        '![Mean latency and 95% confidence intervals](.github/benchmarks/0.1.0/figures/latency-overview.svg)', '',
+        'Public Dart AOT latency in **µs**. Mean ± SD describes calls; median CI resamples whole processes. Dart/Rust is the ratio of mean process latencies with a paired 95% CI, including the stated orchestration boundaries.', '',
+        '| Workload · bytes | Mean ± SD | p50 [95% CI] | p99 | Dart/Rust [95% CI] | Calls / processes |',
+        '| :--- | ---: | ---: | ---: | ---: | ---: |']
+    for row in highlights(rows):
+        low, high = [v / 1000 for v in row['median_ci95_ns']]
+        ratio_low, ratio_high = row['dart_rust_mean_ratio_ci95']
+        lines.append(f"| {row['algorithm']} · {row['operation']} · {row['size']:,} | {latency(row,'mean_ns')} ± {latency(row,'sd_ns')} | {latency(row,'p50_ns')} [{low:,.3f}, {high:,.3f}] | {latency(row,'p99_ns')} | {row['dart_rust_mean_ratio']:.2f} [{ratio_low:.2f}, {ratio_high:.2f}] | {row['samples_total']:,} / {row['process_runs']} |")
+    lines += ['', 'Tail quantiles are displayed only with enough observations: p90 ≥100, p95 ≥200, p99 ≥1000. Raw samples remain complete. Roundtrip measurements are retained in the detailed report.', '',
+        '[Full tables and methods](doc/benchmarks.md) · [CSV](.github/benchmarks/0.1.0/summary.csv) · [JSON](.github/benchmarks/0.1.0/summary.json) · [Paper text](.github/benchmarks/0.1.0/paper-results.md) · [Vector / 300 DPI figures](.github/benchmarks/0.1.0/figures/) · [Boundary diagnostics](doc/benchmarks-boundary.md) · [Reproduce](tools/benchmarks/README.md)', '', '---', '', '']
     return '\n'.join(lines)
 
 
@@ -92,6 +65,9 @@ The current campaign measures 182 workloads through Rust release and Dart AOT/FF
 
 Means and 95% confidence intervals use independent process runs as the statistical unit. Percentiles and SD describe the pooled call distribution; no samples are discarded. Throughput uses separate timed batches. Peak RSS is measured in fresh processes and includes runtime and fixtures. Quoted research results should retain these definitions and the recorded hardware/software conditions.
 ''')
+    from analyze import table
+    with (ROOT / 'doc/benchmarks.md').open('a') as guide:
+        guide.write('\n## Rust release\n\n' + table(rows, 'rust') + '\n## Dart AOT / FFI\n\n' + table(rows, 'dart_aot'))
     (ROOT / 'doc/benchmarks-legacy.md').write_text('''# Benchmark history
 
 The current performance dataset is [Quantum-Crypto 0.1.0](benchmarks.md). Its Rust release and Dart AOT/FFI measurements replace the earlier 0.0.2 and Flutter-test/JIT tables. Earlier documentation remains available in Git history.

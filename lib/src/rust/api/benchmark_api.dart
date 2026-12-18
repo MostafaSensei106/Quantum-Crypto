@@ -8,6 +8,22 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `bench`, `benchmark_aead_set`, `benchmark_dsa_set`, `benchmark_hash_set`, `benchmark_hybrid_set`, `benchmark_kem_set`, `benchmark_slh_dsa_set`, `dsa_strategy`, `get_platform_info`, `human_size`, `kem_strategy`, `resolve_aead`, `resolve_dsa`, `resolve_hash`, `resolve_hybrid`, `resolve_kem`, `resolve_slh_dsa`
 
+/// Complete asynchronous bridge call without cryptographic work.
+Future<void> boundaryNoop() =>
+    RustLib.instance.api.crateApiBenchmarkApiBoundaryNoop();
+
+/// Move owned bytes through the asynchronous bridge without transforming them.
+Future<Uint8List> boundaryEcho({required List<int> input}) =>
+    RustLib.instance.api.crateApiBenchmarkApiBoundaryEcho(input: input);
+
+/// Synchronous diagnostic counterpart of `boundary_noop`.
+void boundaryNoopSync() =>
+    RustLib.instance.api.crateApiBenchmarkApiBoundaryNoopSync();
+
+/// Synchronous diagnostic counterpart of `boundary_echo`.
+Uint8List boundaryEchoSync({required List<int> input}) =>
+    RustLib.instance.api.crateApiBenchmarkApiBoundaryEchoSync(input: input);
+
 /// Run the full benchmark suite covering KEM, DSA, SLH-DSA, hybrid KEM,
 /// AEAD, and hashing.
 ///

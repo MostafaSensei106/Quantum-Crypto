@@ -38,9 +38,11 @@ def prepare():
         target.write_bytes(data)
     paths = {**campaign.BINARIES, 'shared_library':campaign.LIBRARY}
     for name, source in paths.items():
+        target = SNAPSHOT/source.relative_to(REPOSITORY)
+        if target.exists() and digest(target.read_bytes()) == expected['binaries'][name]:
+            continue
         if digest(source.read_bytes()) != expected['binaries'][name]:
             raise RuntimeError(f'Registered binary changed: {name}')
-        target = SNAPSHOT/source.relative_to(REPOSITORY)
         target.parent.mkdir(parents=True,exist_ok=True)
         if not target.exists() or digest(target.read_bytes()) != expected['binaries'][name]:
             shutil.copy2(source,target)

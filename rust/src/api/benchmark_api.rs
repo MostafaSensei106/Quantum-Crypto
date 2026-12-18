@@ -15,6 +15,47 @@ use crate::core::traits::{DsaStrategy, KemStrategy};
 use crate::factory::dsa_factory::{DsaAlgorithm, DsaFactory};
 use crate::factory::kem_factory::{KemAlgorithm, KemFactory};
 
+/// Complete asynchronous bridge call without cryptographic work.
+#[inline(never)]
+pub fn boundary_noop() {}
+
+/// Move owned bytes through the asynchronous bridge without transforming them.
+#[inline(never)]
+pub fn boundary_echo(input: Vec<u8>) -> Vec<u8> {
+    input
+}
+
+/// Synchronous diagnostic counterpart of `boundary_noop`.
+#[flutter_rust_bridge::frb(sync)]
+#[inline(never)]
+pub fn boundary_noop_sync() {}
+
+/// Synchronous diagnostic counterpart of `boundary_echo`.
+#[flutter_rust_bridge::frb(sync)]
+#[inline(never)]
+pub fn boundary_echo_sync(input: Vec<u8>) -> Vec<u8> {
+    input
+}
+
+#[cfg(test)]
+mod boundary_tests {
+    use super::*;
+
+    #[test]
+    fn boundary_echo_preserves_owned_buffer() {
+        for size in [0, 1024, 65536, 1048576] {
+            let input: Vec<u8> = (0..size).map(|i| (i % 251) as u8).collect();
+            let pointer = input.as_ptr();
+            let output = boundary_echo(input.clone());
+            assert_eq!(output, input);
+            let output = boundary_echo_sync(input);
+            assert_eq!(output.as_ptr(), pointer);
+        }
+        boundary_noop();
+        boundary_noop_sync();
+    }
+}
+
 /// Result of a single benchmark operation.
 pub struct BenchmarkResult {
     /// Name of the operation benchmarked.

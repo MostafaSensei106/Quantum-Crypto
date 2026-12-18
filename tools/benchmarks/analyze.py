@@ -13,7 +13,9 @@ from pathlib import Path
 
 import numpy as np
 
-from bench_stats import mean_interval, summarize
+from bench_stats import mean_interval, paired_ratio, summarize
+from presentation import latency, scope
+from artifacts import archive_analysis
 from campaign import OUT, ROOT, LAYERS, fingerprint, write_json
 
 
@@ -88,31 +90,45 @@ def write_csv(path, rows):
     flat = [flatten(row) for row in rows]
     fields = list(dict.fromkeys(key for row in flat for key in row))
     with path.open('w', newline='') as target:
-        writer = csv.DictWriter(target, fieldnames=fields)
+        writer = csv.DictWriter(target, fieldnames=fields, lineterminator='\n')
         writer.writeheader()
         writer.writerows(flat)
 
 
 def table(rows, layer, latex=False):
     selected = [row for row in rows if row['layer'] == layer]
+    boundary = any(row['family']=='boundary' for row in selected)
+    if boundary and any(row['family']!='boundary' for row in selected):
+        raise ValueError('Boundary and cryptographic datasets must be tabulated separately')
+    ratio_key = 'path_rust_mean_ratio' if boundary else 'dart_rust_mean_ratio'
+    ratio_label = 'Path/Rust' if boundary else 'Dart/Rust'
     if latex:
-        lines = [r'\begin{longtable}{llrrrrrr}', r'\caption{Quantum-Crypto 0.1.0: ' + layer.replace('_', r'\_') + r'. Latencies in $\mu$s; 30 process runs per case.}\\',
-                 r'\toprule Algorithm / bytes & Operation & Mean & SD & p50 & p90 & p95 & p99 \\', r'\midrule\endhead']
+        lines = [r'\begin{longtable}{llrrrrrrl}', r'\caption{Quantum-Crypto 0.1.0: ' + layer.replace('_', r'\_') + r'. Latencies in $\mu$s; 30 process runs per case. Median includes its cluster-bootstrap 95\% CI.}\\',
+                 r'\toprule Algorithm / bytes & Operation & Mean & SD & p50 [CI] & p90 & p95 & p99 & Scope \\', r'\midrule\endhead']
     else:
         lines = ['All latency values are in **microseconds**. SD describes pooled call durations; CI resamples process means. See summary.csv for every statistic.', '',
-                 '| Family | Algorithm | Operation | Bytes / chunk | Mean ± SD | Mean 95% CI | p50 | p90 | p95 | p99 | ops/s |',
-                 '|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+                 f'| Family | Algorithm | Operation | Bytes / chunk | Mean ± SD | Mean 95% CI | p50 [95% CI] | p90 | p95 | p99 | Calls / processes | ops/s | {ratio_label} [95% CI] | Scope |',
+                 '|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|']
     for r in selected:
-        number = lambda key: f'{r[key] / 1000:.3f}'
+        number = lambda key: latency(r, key)
         if latex:
-            label = f"{r['algorithm']} / {r['size']}".replace('_', r'\_')
+            label = f"{r['family']}: {r['algorithm']} / {r['size']}".replace('_', r'\_')
             if r['chunk']: label += f" (chunk {r['chunk']})"
-            lines.append(f"{label} & {r['operation']} & " + ' & '.join(number(k) for k in ('mean_ns', 'sd_ns', 'p50_ns', 'p90_ns', 'p95_ns', 'p99_ns')) + r' \\')
+            low, high = [v/1000 for v in r['median_ci95_ns']]
+            scope_code = ('D-sync' if layer.endswith('_sync') else 'D-async' if layer.endswith('_async') else
+                          'D-public' if layer.startswith('dart') else 'R-diag' if r['family']=='boundary' else
+                          'R-owned' if r['family'] in ('native','messaging','hkdf') or r['operation']=='DeriveKeyPair' else 'R-core')
+            cells = [number('mean_ns'),number('sd_ns'),f"{number('p50_ns')} [{low:.3f}, {high:.3f}]",
+                     *[number(k) for k in ('p90_ns','p95_ns','p99_ns')],scope_code]
+            lines.append(f"{label} & {r['operation']} & " + ' & '.join(cells) + r' \\')
         else:
             lo, hi = [v / 1000 for v in r['mean_ci95_ns']]
-            lines.append(f"| {r['family']} | {r['algorithm']} | {r['operation']} | {r['size']} / {r['chunk']} | {number('mean_ns')} ± {number('sd_ns')} | [{lo:.3f}, {hi:.3f}] | " +
-                         ' | '.join(number(k) for k in ('p50_ns', 'p90_ns', 'p95_ns', 'p99_ns')) + f" | {r['ops_per_second']:.1f} |")
-    if latex: lines += [r'\bottomrule', r'\end{longtable}']
+            median_low, median_high = [v / 1000 for v in r['median_ci95_ns']]
+            ratio_low, ratio_high = r[ratio_key+'_ci95']
+            lines.append(f"| {r['family']} | {r['algorithm']} | {r['operation']} | {r['size']} / {r['chunk']} | {number('mean_ns')} ± {number('sd_ns')} | [{lo:.3f}, {hi:.3f}] | {number('p50_ns')} [{median_low:.3f}, {median_high:.3f}] | " +
+                         ' | '.join(number(k) for k in ('p90_ns', 'p95_ns', 'p99_ns')) + f" | {r['samples_total']} / {r['process_runs']} | {r['ops_per_second']:.1f} | {r[ratio_key]:.3f} [{ratio_low:.3f}, {ratio_high:.3f}] | {r.get('call_scope', scope(r, layer))} |")
+    if latex: lines += [r'\bottomrule', r'\end{longtable}',
+        r'\noindent D-public: bridge conversion and public call orchestration; D-sync/D-async: generated synchronous/asynchronous diagnostic bridge; R-diag: native diagnostic with echo input ownership construction; R-owned: owned input construction/cloning and Rust API orchestration; R-core: cached core call. Per-case scope details and sample counts accompany the CSV/Markdown tables.']
     return '\n'.join(lines) + '\n'
 
 
@@ -151,6 +167,21 @@ def main():
                 warmups_per_run=counts[case['id']]['warmups'],
                 ops_per_second=float(rates.mean()), ops_per_second_sd=float(rates.std(ddof=1)),
                 ops_per_second_ci95=mean_interval(rates), peak_rss_bytes=memory[0]['peak_rss_bytes'])
+            paired = {}
+            for paired_layer in LAYERS:
+                paired[paired_layer] = {run['trial']:float(run['samples'].mean())
+                                        for run in grouped[paired_layer, case['id']]}
+                if set(paired[paired_layer]) != set(range(1,31)):
+                    raise ValueError('Incomplete paired trial identities')
+            row.update(paired_ratio([paired['rust'][t] for t in range(1,31)],
+                                    [paired['dart_aot'][t] for t in range(1,31)]),
+                       call_scope=scope(case, layer))
+            snapshots = [r['environment'] for r in per_run if r['layer']==layer and r['case_id']==case['id']]
+            frequencies = [int(e['frequency_khz']) for e in snapshots if str(e.get('frequency_khz','')).isdigit()]
+            temperatures = [v for e in snapshots for v in e.get('cpu_temperature_c',{}).values()]
+            row.update(frequency_khz_min=min(frequencies,default=None), frequency_khz_max=max(frequencies,default=None),
+                       temperature_c_min=min(temperatures,default=None), temperature_c_max=max(temperatures,default=None),
+                       environment_observation='case-end snapshots; no automatic thermal exclusion or throttling inference')
             if case['family'] in ('aead', 'stream', 'hash') or (case['family'] == 'native' and case['operation'] in ('Encrypt', 'Decrypt')):
                 factor = case['size'] / 1048576
                 row.update(mib_per_second=float(rates.mean() * factor),
@@ -169,11 +200,11 @@ def main():
     os.environ.setdefault('MPLCONFIGDIR', '/tmp/quantum-crypto-matplotlib')
     os.environ.setdefault('SOURCE_DATE_EPOCH', str(int(datetime.fromisoformat(manifest['registered_utc']).timestamp())))
     import matplotlib
+    analysis_sources = archive_analysis(OUT/'sources/analysis-source.tar.gz')
     write_json(OUT / 'analysis-environment.json', dict(python=platform.python_version(),
         numpy=np.__version__, matplotlib=matplotlib.__version__, bootstrap='percentile; process run means; 10000 resamples; seed 106',
         quantile_method='linear', exclusions='none',
-        analysis_sources={'tools/benchmarks/' + p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                          for p in Path(__file__).parent.glob('*.py')}))
+        analysis_sources=analysis_sources))
     from plots import render
     render(rows, grouped)
     from report import write_report
