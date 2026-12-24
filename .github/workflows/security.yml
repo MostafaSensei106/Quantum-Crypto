@@ -168,7 +168,7 @@ jobs:
           python-version: '3.12'
       - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
       - run: python tools/run_conformance.py --backend ${{ matrix.backend }}
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: conformance-${{ matrix.backend }}
@@ -197,7 +197,7 @@ jobs:
           SECONDS_TO_RUN=60
           if [ "$EVENT" = schedule ] || [ "$EVENT" = workflow_dispatch ]; then SECONDS_TO_RUN=3600; fi
           cargo +nightly-2026-12-11 fuzz run "$TARGET" -- -max_total_time="$SECONDS_TO_RUN" -max_len=8192 > "fuzz-$TARGET.log" 2>&1
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: fuzz-${{ matrix.target }}
