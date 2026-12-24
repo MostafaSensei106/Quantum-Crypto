@@ -10,7 +10,7 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 [dependencies]
 flutter_rust_bridge = "=2.13.0"
 fips203 = "=0.5.0"
-fips204 = "=0.5.1"
+fips204 = "=0.5.2"
 fips205 = "=0.5.0"
 zeroize = { version = "1.9.0", features = ["zeroize_derive"] }
 x25519-dalek = { version = "=3.0.0", features = ["static_secrets"] }
