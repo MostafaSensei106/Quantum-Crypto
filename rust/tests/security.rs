@@ -335,16 +335,178 @@ proptest::proptest! {
 }
 
 #[cfg(target_os = "linux")]
+mod openssl_interop {
+    use std::os::raw::{c_char, c_int, c_void};
+
+    #[link(name = "crypto")]
+    extern "C" {
+        fn EVP_CIPHER_CTX_new() -> *mut c_void;
+        fn EVP_CIPHER_CTX_free(ctx: *mut c_void);
+        fn EVP_get_cipherbyname(name: *const c_char) -> *const c_void;
+        fn EVP_DecryptInit_ex(
+            ctx: *mut c_void,
+            cipher: *const c_void,
+            engine: *const c_void,
+            key: *const u8,
+            iv: *const u8,
+        ) -> c_int;
+        fn EVP_DecryptUpdate(
+            ctx: *mut c_void,
+            out: *mut u8,
+            outl: *mut c_int,
+            input: *const u8,
+            inl: c_int,
+        ) -> c_int;
+        fn EVP_DecryptFinal_ex(
+            ctx: *mut c_void,
+            outm: *mut u8,
+            outl: *mut c_int,
+        ) -> c_int;
+        fn EVP_CIPHER_CTX_ctrl(
+            ctx: *mut c_void,
+            type_: c_int,
+            arg: c_int,
+            ptr: *mut c_void,
+        ) -> c_int;
+    }
+
+    fn decrypt(
+        algorithm: i32,
+        key: &[u8],
+        nonce: &[u8],
+        ciphertext: &[u8],
+        aad: &[u8],
+    ) -> Vec<u8> {
+        assert!(algorithm == 0 || algorithm == 1);
+        assert_eq!(nonce.len(), 12);
+        assert!(ciphertext.len() >= 16);
+        let name: &[u8] = if algorithm == 0 {
+            b"aes-256-gcm\0"
+        } else {
+            b"chacha20-poly1305\0"
+        };
+        unsafe {
+            let ctx = EVP_CIPHER_CTX_new();
+            assert!(!ctx.is_null());
+            let cipher = EVP_get_cipherbyname(name.as_ptr() as *const c_char);
+            assert!(!cipher.is_null());
+            let mut size: c_int = 0;
+            assert_eq!(
+                EVP_DecryptInit_ex(ctx, cipher, std::ptr::null(), key.as_ptr(), nonce.as_ptr()),
+                1
+            );
+            assert_eq!(
+                EVP_DecryptUpdate(ctx, std::ptr::null_mut(), &mut size, aad.as_ptr(), aad.len() as c_int),
+                1
+            );
+            let (body, tag) = ciphertext.split_at(ciphertext.len() - 16);
+            let mut output = vec![0u8; body.len() + 16];
+            assert_eq!(
+                EVP_DecryptUpdate(
+                    ctx,
+                    output.as_mut_ptr(),
+                    &mut size,
+                    body.as_ptr(),
+                    body.len() as c_int
+                ),
+                1
+            );
+            let mut written = size as usize;
+            let mut tag_buffer = tag.to_vec();
+            assert_eq!(
+                EVP_CIPHER_CTX_ctrl(
+                    ctx,
+                    0x11,
+                    16,
+                    tag_buffer.as_mut_ptr() as *mut c_void
+                ),
+                1
+            );
+            assert_eq!(
+                EVP_DecryptFinal_ex(ctx, output.as_mut_ptr().add(written), &mut size),
+                1
+            );
+            written += size as usize;
+            EVP_CIPHER_CTX_free(ctx);
+            output.truncate(written);
+            output
+        }
+    }
+
+    fn hmac_sha256(key: &[u8], message: &[u8]) -> [u8; 32] {
+        use sha2::{Digest, Sha256};
+        let mut block = [0u8; 64];
+        if key.len() > 64 {
+            block[..32].copy_from_slice(&Sha256::digest(key));
+        } else {
+            block[..key.len()].copy_from_slice(key);
+        }
+        let mut inner = Sha256::new();
+        inner.update(block.map(|b| b ^ 0x36));
+        inner.update(message);
+        let inner = inner.finalize();
+        let mut outer = Sha256::new();
+        outer.update(block.map(|b| b ^ 0x5c));
+        outer.update(inner);
+        outer.finalize().into()
+    }
+
+    fn decode_stream(key: &[u8], wire: &[u8]) -> Vec<u8> {
+        assert!(wire.len() >= 65 && wire[0] == 2 && wire[1] <= 1);
+        let algorithm = wire[1] as i32;
+        let chunk = u32::from_be_bytes(wire[2..6].try_into().unwrap()) as usize;
+        let length = u32::from_be_bytes(wire[6..10].try_into().unwrap()) as usize;
+        assert!((1..=1_048_576).contains(&chunk) && length <= 64 * 1024 * 1024);
+        let count = std::cmp::max(1, length.div_ceil(chunk));
+        let header = &wire[..49];
+        assert_eq!(wire.len(), 49 + length + count * 16);
+        let prk = hmac_sha256(&header[10..42], key);
+        let mut mode = Vec::from(&b"Quantum-Crypto/STREAM-BE32/v2/"[..]);
+        mode.extend_from_slice(&[algorithm as u8, 1]);
+        let derived = hmac_sha256(&prk, &mode);
+        let mut output = Vec::new();
+        let mut offset = 49;
+        for index in 0..count {
+            let last = index == count - 1;
+            let body = if last {
+                length - index * chunk
+            } else {
+                chunk
+            };
+            let size = body + 16;
+            let mut nonce = Vec::with_capacity(12);
+            nonce.extend_from_slice(&header[42..49]);
+            nonce.extend_from_slice(&(index as u32).to_be_bytes());
+            nonce.push(last as u8);
+            output.extend(decrypt(
+                algorithm,
+                &derived,
+                &nonce,
+                &wire[offset..offset + size],
+                header,
+            ));
+            offset += size;
+        }
+        output
+    }
+
+    pub fn verify(algorithm: i32, key: &[u8], wire: &[u8], aad: &[u8], expected: &[u8], stream: bool) {
+        let actual = if stream {
+            decode_stream(key, wire)
+        } else {
+            decrypt(algorithm, key, &wire[..12], &wire[12..], aad)
+        };
+        assert_eq!(actual, expected, "independent OpenSSL plaintext mismatch");
+    }
+}
+
+#[cfg(target_os = "linux")]
 #[test]
 fn independent_openssl_interoperability() {
-    use quantum_crypto::{
-        api::key_serialization_api::bytes_to_hex,
-        core::{
-            aead::{AeadAlgorithmVariant as V, AeadEngine},
-            streaming::*,
-        },
+    use quantum_crypto::core::{
+        aead::{AeadAlgorithmVariant as V, AeadEngine},
+        streaming::*,
     };
-    let hex = |data| bytes_to_hex(data).unwrap();
     for (id, variant) in [(0, V::Aes256Gcm), (1, V::ChaCha20Poly1305)] {
         for message in [vec![], vec![0x21; 257]] {
             let key = vec![0x6b; 32];
@@ -357,26 +519,7 @@ fn independent_openssl_interoperability() {
                         .encrypt_with_aad(&key, &message, &aad)
                         .unwrap()
                 };
-                let output = std::process::Command::new("python3")
-                    .arg(concat!(
-                        env!("CARGO_MANIFEST_DIR"),
-                        "/../tools/openssl_interop.py"
-                    ))
-                    .args([
-                        if stream { "stream" } else { "aead" },
-                        &id.to_string(),
-                        &hex(key.clone()),
-                        &hex(ct),
-                        &hex(aad.clone()),
-                        &hex(message.clone()),
-                    ])
-                    .output()
-                    .unwrap();
-                assert!(
-                    output.status.success(),
-                    "{}",
-                    String::from_utf8_lossy(&output.stderr)
-                );
+                openssl_interop::verify(id, &key, &ct, &aad, &message, stream);
             }
         }
     }
